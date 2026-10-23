@@ -15,7 +15,10 @@ c2 is the cost of overestimating the success of a star.
 Ideal:
 gender
 age
-occupation
+athlete
+actor
+musician
+influencer
 popularity
 pro
 hotness
@@ -33,36 +36,33 @@ import statsmodels.formula.api as smf
 rng = np.random.default_rng(42)
 
 # Specify a function to simulate data
-def sim_data(n, beta_0, beta_gender, beta_age, beta_occupation, beta_popularity, beta_pro, beta_hotness):
+def sim_data(n, beta_0, beta_gender, beta_age, beta_athlete, beta_actor, beta_musician, beta_popularity, beta_influencer, beta_pro, beta_hotness):
   gender = rng.binomial(1, 0.5, size=n)
-  age = rng.normal(10, 3, size=n)
-  occupation = rng.normal(10, 3, size=n)
-  popularity = rng.normal(10, 3, size=n)
-  pro = rng.normal(10, 3, size=n)
-  hotness = rng.normal(10, 3, size=n)
+  age = rng.normal(40, 12, size=n)
+  athlete = rng.binomial(1, 0.2, size=n)
+  actor = rng.binomial(1, 0.3, size=n)
+  musician = rng.binomial(1, 0.2, size=n)
+  influencer = rng.binomial(1, 0.1, size=n)
+  popularity = rng.normal(5, 2, size=n)
+  pro = rng.binomial(10, 0.3, size=n)
+  hotness = rng.normal(5.5, 1.5, size=n)
   prob_finale = (
-    np.exp(beta_0 + beta_gender * gender + beta_age * age + beta_occupation * occupation + beta_popularity * popularity + beta_pro * pro + beta_hotness * hotness) / 
-    (1 + np.exp(beta_0 + beta_gender * gender + beta_age * age + beta_occupation * occupation + beta_popularity * popularity + beta_pro * pro + beta_hotness * hotness))
+    np.exp(beta_0 + beta_gender * gender + beta_age * age + beta_athlete * athlete + beta_actor * actor + beta_musician * musician + beta_influencer * influencer + beta_popularity * popularity + beta_pro * pro + beta_hotness * hotness) / 
+    (1 + np.exp(beta_0 + beta_gender * gender + beta_age * age + beta_athlete * athlete + beta_actor * actor + beta_musician * musician + beta_influencer * influencer + beta_popularity * popularity + beta_pro * pro + beta_hotness * hotness))
   )
   finale = rng.binomial(1, prob_finale, size=n)
-  return finale, gender, age, occupation, popularity, pro, hotness
+  return finale, gender, age, athlete, actor, musician, influencer, popularity, pro, hotness
 
-data_arr = sim_data(n = 500, beta_0 = 0.25, beta_gender = -0.15, beta_age = 0.75, beta_occupation = -0.15, beta_popularity = 0.75, beta_pro = -0.15, beta_hotness = 0.75)
+data_arr = sim_data(n = 500, beta_0 = -4.0, beta_gender = 0.15, beta_age = 0.025, beta_athlete = 0.25, beta_actor = 0.1, beta_musician = 0.1, beta_influencer = 0.2, beta_popularity = 2.0, beta_pro = 0.15, beta_hotness = 0.2)
 ```
 
 
 ```{python}
 # Convert array to a dataframe
-data_df = pl.DataFrame(data_arr, schema = ['finale', 'gender', 'age', 'occupation', 'popularity', 'pro', 'hotness']).to_pandas()
+data_df = pl.DataFrame(data_arr, schema = ['finale', 'gender', 'age', 'athlete', 'actor', 'musician', 'influencer', 'popularity', 'pro', 'hotness']).to_pandas()
 
 # Fit a frequentist logistic regression
-fr_fit = smf.glm('finale ~ gender + age + occupation + popularity + pro + hotness', data = data_df, family = sm.families.Binomial()).fit()
+fr_fit = smf.glm('finale ~ gender + age + athlete + actor + musician + influencer + popularity + pro + hotness', data = data_df, family = sm.families.Binomial()).fit()
 fr_fit.conf_int()
 ```
 
-
-```{python}
-# Fit a Bayesian logistic regression
-ba_fit = bmb.Model('finale ~ gender + age + occupation + popularity + pro + hotness', data = data_df, family = 'bernoulli').fit(progressbar=False)
-az.summary(ba_fit, ci_kind = 'hdi', ci_prob = 0.95)
-```
