@@ -1,4 +1,20 @@
+# Loss function
+$$
+\ell(a,\theta)=
+\begin{cases}
+c_1(\theta-a), & \text{if } a<\theta\\
+c_2(a-\theta), & \text{if } a\geq\theta
+\end{cases}
+$$
 
+a represents the outcome of the model, the predicted probability of success (making the finale or not) for a given star. 
+theta represents the observed outcome, whether or not the star actually finds success (0 for failure to make the finale and 1 for success)
+c1 is the cost of underestimating the success of a star.
+c2 is the cost of overestimating the success of a star. 
+
+Ideal:
+
+# Simulated Data
 ```{python}
 import arviz as az
 import bambi as bmb
