@@ -23,3 +23,20 @@ def sim_data(n, beta_0, beta_x1, beta_x2):
 
 data_arr = sim_data(n = 500, beta_0 = 0.25, beta_x1 = -0.15, beta_x2 = 0.75)
 ```
+
+
+```{python}
+# Convert array to a dataframe
+data_df = pl.DataFrame(data_arr, schema = ['y', 'x1', 'x2']).to_pandas()
+
+# Fit a frequentist logistic regression
+fr_fit = smf.glm('y ~ x1 + x2', data = data_df, family = sm.families.Binomial()).fit()
+fr_fit.conf_int()
+```
+
+
+```{python}
+# Fit a Bayesian logistic regression
+ba_fit = bmb.Model('y ~ x1 + x2', data = data_df, family = 'bernoulli').fit(progressbar=False)
+az.summary(ba_fit, ci_kind = 'hdi', ci_prob = 0.95)
+```
