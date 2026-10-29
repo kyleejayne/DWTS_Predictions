@@ -1,0 +1,110 @@
+# Milestone 15
+
+Run initial Model:
+
+Interpretation:
+
+What story is starting to take place? 
+
+
+```{python}
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_auc_score, log_loss
+
+dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
+
+# FameScore is left untouched (no data collected yet), so it is not used below
+for col in ["celebrity_age_during_season", "week1_avg_judge_score"]:
+    dwts_data[col] = pd.to_numeric(dwts_data[col], errors="coerce")
+
+dwts_data["Finalist"] = dwts_data["Finalist"].replace({True: 1, False: 0, "Yes": 1, "No": 0}).astype(int)
+dwts_data["dance_experience"] = dwts_data["dance_experience"].replace({True: 1, False: 0, "Yes": 1, "No": 0}).astype(int)
+
+dwts_data["age_decade"] = dwts_data["celebrity_age_during_season"] / 10
+
+# Collapse rare industries into "Other"
+top_ind = dwts_data["celebrity_industry"].value_counts().loc[lambda s: s >= 10].index
+dwts_data["industry"] = np.where(dwts_data["celebrity_industry"].isin(top_ind), dwts_data["celebrity_industry"], "Other")
+
+print(dwts_data.shape, dwts_data["Finalist"].mean())
+```
+
+# Train/test split (80/20)
+
+Stratifying on `Finalist` keeps the finalist rate similar in both sets. The seed is fixed so results are reproducible.
+
+```{python}
+# FameScore stays in dwts_data but is ignored for now (column is empty)
+needed = ["Finalist", "Gender", "age_decade", "week1_avg_judge_score",
+          "dance_experience", "industry"]
+model_dwts_data = dwts_data.dropna(subset=needed)
+
+train, test = train_test_split(model_dwts_data, test_size=0.2, random_state=42,
+                               stratify=model_dwts_data["Finalist"])
+print(len(train), len(test), train["Finalist"].mean(), test["Finalist"].mean())
+```
+
+# Fit the MLE on the training set
+
+```{python}
+formula = ("Finalist ~ C(Gender) + age_decade + week1_avg_judge_score "
+           "+ dance_experience + C(industry)")
+
+fit = smf.glm(formula, data=train, family=sm.families.Binomial()).fit()
+print(fit.summary())
+```
+
+```{python}
+ci = fit.conf_int()
+results = pd.DataFrame({
+    "coef": fit.params,
+    "odds_ratio": np.exp(fit.params),
+    "OR_lower": np.exp(ci[0]),
+    "OR_upper": np.exp(ci[1]),
+    "p_value": fit.pvalues,
+}).round(3)
+results
+```
+
+# Evaluate on the test set
+
+```{python}
+def evaluate(data, name):
+    p = fit.predict(data)
+    y = data["Finalist"]
+    # Loss function from the earlier assignment (set c1, c2 to your costs)
+    c1, c2 = 1, 1
+    loss = np.where(p < y, c1 * (y - p), c2 * (p - y)).mean()
+    return pd.Series({
+        "AUC": roc_auc_score(y, p),
+        "log_loss": log_loss(y, p),
+        "accuracy@0.5": ((p >= 0.5).astype(int) == y).mean(),
+        "avg_asymmetric_loss": loss,
+    }, name=name)
+
+pd.concat([evaluate(train, "train"), evaluate(test, "test")], axis=1).round(3)
+```
+
+```{python}
+# Baseline: always predict the training finalist rate
+base = train["Finalist"].mean()
+print("Baseline accuracy:", max(test["Finalist"].mean(), 1 - test["Finalist"].mean()))
+print("Baseline log loss:", log_loss(test["Finalist"], np.full(len(test), base)))
+```
+
+# Interpretation
+
+- **Week 1 judge score:** Odds ratio per additional point of week 1 average score, holding the other predictors fixed.
+- **Age (per decade), gender, dance experience, industry:** Compare each to its reference category and look at whether the confidence interval spans 1.
+- **Out-of-sample performance:** If test AUC and log loss are close to the training values and clearly better than the baseline, the story holds up on unseen contestants.
+- **Story taking shape:** One or two sentences on what separates finalists.
+
+# Caveats
+
+- FameScore is not in this model because the data has not been collected yet. Add it back once it is filled in.
+- With a few hundred contestants, an 80/20 split leaves a small test set, so test metrics will be noisy. Repeated cross-validation would be steadier.
+- Contestants within a season and with the same ballroom partner are not independent. A season effect is a natural next step for the Bayesian model.
