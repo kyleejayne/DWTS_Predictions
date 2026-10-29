@@ -15,7 +15,7 @@ import statsmodels.formula.api as smf
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
-dwts_data = pd.read_csv(r"data5600-project2/project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
+dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_cleaned.csv")
 
 # FameScore is left untouched (no data collected yet), so it is not used below
 for col in ["celebrity_age_during_season", "week1_avg_judge_score"]:
@@ -259,6 +259,9 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 # Independence (Residual Sequence Plot)
 ```{python}
 # Sequential residuals plot
+train['observation'] = range(len(train))
+train['residuals_02'] = fit_lpm.resid
+
 (
     ggplot(train, aes(x='observation', y='residuals_02'))
     + geom_line(alpha=0.5)
@@ -273,18 +276,25 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 # Identifiability (Multicollinearity/VIF)
 ```{python}
 # VIF table
-X_train = train.select(predictors)
+import patsy
 
-vif_table = pl.DataFrame({
-    'predictor': predictors,
+# Build design matrix matching your model's predictors (omits target and handles categorical encoding)
+y, X_mat = patsy.dmatrices(formula, data=train, return_type="dataframe")
+
+vif_table = pd.DataFrame({
+    'predictor': X_mat.columns,
     'VIF': [
-        variance_inflation_factor(X_train, 1) for 1 in range(X_train.shape[1])
+        variance_inflation_factor(X_mat.values, i) 
+        for i in range(X_mat.shape[1])
     ]
-}).sort('VIF', descendingn=True)
+})
 
-vif_table
-```
+# Drop Intercept and sort descending
+vif_table = (
+    vif_table[vif_table['predictor'] != 'Intercept']
+    .sort_values('VIF', ascending=False)
+    .reset_index(drop=True)
+)
 
-```{python}
-vif_table.select('VIF').mean()
+vif_table.round(2)
 ```
