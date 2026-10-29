@@ -1303,7 +1303,7 @@ df['Gender'] = (df['Gender'] == 'Male').astype(int)
 ########################################################################################################
 
 # saving the CSV making sure that all the columns get added properly and saved to the correct place
-output_path = Path("/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
+output_path = Path("project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
 
 df.to_csv(output_path, index=False)
 
