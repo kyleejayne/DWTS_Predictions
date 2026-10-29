@@ -15,7 +15,7 @@ import statsmodels.formula.api as smf
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
-dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
+dwts_data = pd.read_csv(r"data5600-project2/project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
 
 # FameScore is left untouched (no data collected yet), so it is not used below
 for col in ["celebrity_age_during_season", "week1_avg_judge_score"]:
@@ -108,3 +108,176 @@ print("Baseline log loss:", log_loss(test["Finalist"], np.full(len(test), base))
 - FameScore is not in this model because the data has not been collected yet. Add it back once it is filled in.
 - With a few hundred contestants, an 80/20 split leaves a small test set, so test metrics will be noisy. Repeated cross-validation would be steadier.
 - Contestants within a season and with the same ballroom partner are not independent. A season effect is a natural next step for the Bayesian model.
+
+# Simulated Data
+```{python}
+import arviz as az
+import bambi as bmb
+import numpy as np
+import polars as pl
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+# Set randomization seed
+rng = np.random.default_rng(42)
+
+# Specify a function to simulate data
+def sim_data(n, beta_0, beta_gender, beta_age, beta_athlete, beta_actor, beta_musician, beta_popularity, beta_influencer, beta_pro, beta_hotness):
+  gender = rng.binomial(1, 0.5, size=n)
+  age = rng.normal(40, 12, size=n)
+  athlete = rng.binomial(1, 0.2, size=n)
+  actor = rng.binomial(1, 0.3, size=n)
+  musician = rng.binomial(1, 0.2, size=n)
+  influencer = rng.binomial(1, 0.1, size=n)
+  popularity = rng.normal(5, 2, size=n)
+  pro = rng.binomial(10, 0.3, size=n)
+  hotness = rng.normal(5.5, 1.5, size=n)
+  prob_finale = (
+    np.exp(beta_0 + beta_gender * gender + beta_age * age + beta_athlete * athlete + beta_actor * actor + beta_musician * musician + beta_influencer * influencer + beta_popularity * popularity + beta_pro * pro + beta_hotness * hotness) / 
+    (1 + np.exp(beta_0 + beta_gender * gender + beta_age * age + beta_athlete * athlete + beta_actor * actor + beta_musician * musician + beta_influencer * influencer + beta_popularity * popularity + beta_pro * pro + beta_hotness * hotness))
+  )
+  finale = rng.binomial(1, prob_finale, size=n)
+  return finale, gender, age, athlete, actor, musician, influencer, popularity, pro, hotness
+
+data_arr = sim_data(n = 500, beta_0 = -4.0, beta_gender = 0.15, beta_age = 0.025, beta_athlete = 0.25, beta_actor = 0.1, beta_musician = 0.1, beta_influencer = 0.2, beta_popularity = 2.0, beta_pro = 0.15, beta_hotness = 0.2)
+```
+
+
+```{python}
+# Convert array to a dataframe
+data_df = pl.DataFrame(data_arr, schema = ['finale', 'gender', 'age', 'athlete', 'actor', 'musician', 'influencer', 'popularity', 'pro', 'hotness']).to_pandas()
+
+# Fit a frequentist logistic regression
+fr_fit = smf.glm('finale ~ gender + age + athlete + actor + musician + influencer + popularity + pro + hotness', data = data_df, family = sm.families.Binomial()).fit()
+fr_fit.conf_int()
+```
+
+# Milestone 14
+
+Load Data:
+
+# Validity:
+
+```{python}
+import pandas as pd
+from plotnine import ggplot, aes, geom_bar, geom_point, geom_hline, geom_smooth, labs
+# Convert outcome variables to matching string scales for plotnine
+sim_df = data_df.copy()
+sim_df['finale_str'] = sim_df['finale'].astype(str)
+
+real_df = dwts_data.copy()
+real_df['Finalist_str'] = real_df['Finalist'].astype(str)
+
+(ggplot()
+  + geom_bar(sim_df, aes(x = 'finale_str'), fill = 'red', alpha = 0.5)
+  + geom_bar(real_df, aes(x = 'Finalist_str'), fill = 'blue', alpha = 0.5)
+  + labs(
+    title = 'Validity: Simulated (Red) vs. Real (Blue) Outcomes',
+    x = 'Outcome (0 = Non-Finalist, 1 = Finalist)',
+    y = 'Count'
+  )
+)
+```
+
+I would say that validity is a fail. However, we're not sure that our simulated data still matches our real data, so we will not change anything due to validity today. 
+
+
+# Representativeness:
+
+```{python}
+# Extract DFFITS array
+dwts_diag = dwts_data.copy()
+
+dwts_diag["dffits"] = fit_lpm.get_influence().dffits[0]
+dwts_diag["abs_dffits"] = dwts_diag["dffits"].abs()
+dwts_diag["observation"] = np.arange(len(dwts_diag))
+
+# Calculate DFFITS cutoff
+n = len(dwts_diag)
+p = len(fit_lpm.params)
+dffits_cutoff = 1 if n <= 30 else 2 * np.sqrt(p / n)
+
+# Plot DFFITS
+(ggplot(dwts_diag, aes(x="observation", y="abs_dffits"))
+ + geom_point(alpha=0.25)
+ + geom_hline(
+     yintercept=dffits_cutoff,
+     color="red",
+     linetype="dashed"
+ )
+ + labs(
+     title="Representativeness: DFFITS Diagnostics",
+     x="Observation Index",
+     y="Absolute DFFITS"
+ )
+)
+
+```
+
+
+# Linearity:
+
+
+```{python}
+# Extract residuals and fitted values
+dwts_diag = dwts_diag.copy()
+
+dwts_diag["residuals"] = fit_lpm.resid
+dwts_diag["fitted_values"] = fit_lpm.fittedvalues
+
+# Residuals vs. Fitted Plot
+(ggplot(dwts_diag, aes(x = 'fitted_values', y = 'residuals'))
+  + geom_point(alpha = 0.25)
+  + geom_smooth(method = 'lowess', color = 'red')
+  + labs(
+    title = 'Linearity: Residuals vs. Fitted Values',
+    x = 'Fitted Values',
+    y = 'Residuals'
+  )
+)
+```
+
+# Independence
+
+```{python}
+import numpy as np
+import polars as pl
+from pyprojroot.here import here
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from plotnine import *
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+```
+
+# Independence (Residual Sequence Plot)
+```{python}
+# Sequential residuals plot
+(
+    ggplot(train, aes(x='observation', y='residuals_02'))
+    + geom_line(alpha=0.5)
+    + geom_hline(yintercept=0, color='red')
+    + labs(
+        title='Independence: Sequential Residuals',
+        subtitle='Look for a trend in mean or variance',
+    )
+)
+```
+
+# Identifiability (Multicollinearity/VIF)
+```{python}
+# VIF table
+X_train = train.select(predictors)
+
+vif_table = pl.DataFrame({
+    'predictor': predictors,
+    'VIF': [
+        variance_inflation_factor(X_train, 1) for 1 in range(X_train.shape[1])
+    ]
+}).sort('VIF', descendingn=True)
+
+vif_table
+```
+
+```{python}
+vif_table.select('VIF').mean()
+```
