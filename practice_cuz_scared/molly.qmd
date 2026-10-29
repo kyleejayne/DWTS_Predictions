@@ -284,6 +284,8 @@ train['residuals_02'] = fit_lpm.resid
 )
 ```
 
+No fanning or funneling. The plot behaves as expected, demonstrating that sequential independence is not violated along the observation index.
+
 # Identifiability (Multicollinearity/VIF)
 ```{python}
 # VIF table
@@ -309,3 +311,5 @@ vif_table = (
 
 vif_table.round(2)
 ```
+
+No multicollinearity concerns. The maximum VIG is 1.46 and all other predictors hovering near 1.12-1.38, non of the variables share strong linear redundancies.
