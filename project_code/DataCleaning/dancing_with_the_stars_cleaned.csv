@@ -1,409 +1,409 @@
 celebrity_name,ballroom_partner,celebrity_industry,celebrity_homecountry,celebrity_age_during_season,season,week1_avg_judge_score,week1_total_judge_score,week2_avg_judge_score,week2_total_judge_score,week3_avg_judge_score,week3_total_judge_score,week4_avg_judge_score,week4_total_judge_score,week5_avg_judge_score,week5_total_judge_score,week6_avg_judge_score,week6_total_judge_score,week7_avg_judge_score,week7_total_judge_score,week8_avg_judge_score,week8_total_judge_score,week9_avg_judge_score,week9_total_judge_score,week10_avg_judge_score,week10_total_judge_score,week11_avg_judge_score,week11_total_judge_score,results,placement,Gender,Finalist,FameScore,dance_experience
-Trista Sutter,Louis van Amstel,TV Personality,United States,32,1,6,18,6.0,19,,0.0,,0.0,,0.0,,0.0,,,,,,,,,,,Eliminated Week 2,6,Female,False,,0
-Evander Holyfield,Edyta Sliwinska,Athlete,United States,42,1,6,18,5.0,14,4.0,13.0,,0.0,,0.0,,0.0,,,,,,,,,,,Eliminated Week 3,5,Male,False,,0
-Rachel Hunter,Jonathan Roberts,Model,New Zealand,35,1,7,20,8.0,24,9.0,26.0,8.0,25.0,,0.0,,0.0,,,,,,,,,,,Eliminated Week 4,4,Female,False,,0
-Joey McIntyre,Ashly DelGrosso,Singer/Rapper,United States,32,1,7,20,7.0,21,7.0,22.0,7.0,20.0,8.0,23.0,,0.0,,,,,,,,,,,3rd Place,3,Male,False,,0
-John O'Hurley,Charlotte Jorgensen,Actor/Actress,United States,50,1,7,20,9.0,26,8.0,24.0,7.0,21.0,9.0,27.0,9.0,27.0,,,,,,,,,,,2nd Place,2,Male,True,,0
-Kelly Monaco,Alec Mazo,Actor/Actress,United States,29,1,4,13,6.0,17,7.0,21.0,9.0,26.0,8.0,24.0,9.0,28.0,,,,,,,,,,,1st Place,1,Female,True,,0
-Kenny Mayne,Andrea Hale,Sports Broadcaster,United States,46,2,4,13,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 1,10,Male,False,,0
-Tatum O'Neal,Nick Kosovich,Actor/Actress,United States,42,2,8,23,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 2,9,Female,False,,0
-Giselle Fernandez,Jonathan Roberts,News Anchor,Mexico,44,2,8,23,8.0,24,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 3,8,Female,False,,0
-Master P,Ashly DelGrosso,Singer/Rapper,United States,35,2,4,12,5.0,16,5.0,14.0,3.0,8.0,,0.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 4,7,Male,False,,0
-Tia Carrere,Maksim Chmerkoskiy,Actor/Actress,United States,39,2,7,20,7.0,22,9.0,26.0,8.0,25.0,7.0,22.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 5,6,Female,False,,0
-George Hamilton,Edyta Sliwinska,Actor/Actress,United States,66,2,6,18,7.0,22,7.0,22.0,7.0,21.0,8.0,24.0,8.0,23.0,,0.0,,0.0,,,,,,,Eliminated Week 6,5,Male,False,,0
-Lisa Rinna,Louis van Amstel,Actor/Actress,United States,42,2,6,19,7.0,20,8.0,25.0,9.0,26.0,8.0,25.0,9.0,27.0,9.0,27.0,,0.0,,,,,,,Eliminated Week 7,4,Female,False,,0
-Stacy Keibler,Tony Dovolani,Athlete,United States,26,2,7,22,10.0,29,9.0,27.0,9.0,26.0,10.0,30.0,10.0,30.0,9.0,28.0,10.0,29.0,,,,,,,3rd Place,3,Female,True,,1
-Jerry Rice,Anna Trebunskaya,Athlete,United States,43,2,7,21,8.0,23,6.0,19.0,8.0,24.0,8.0,23.0,8.0,23.0,7.0,21.0,9.0,27.0,,,,,,,2nd Place,2,Male,True,,0
-Drew Lachey,Cheryl Burke,Singer/Rapper,United States,29,2,8,24,9.0,27,9.0,27.0,9.0,28.0,9.0,27.0,10.0,30.0,9.0,28.0,10.0,29.0,,,,,,,1st Place,1,Male,True,,0
-Tucker Carlson,Elena Grinenko,TV Personality,United States,37,3,4,12,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,11,Male,False,,0
-Shanna Moakler,Jesse DeSoto,Model,United States,31,3,6,18,7.0,22,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,10,Female,False,,0
-Harry Hamlin,Ashly DelGrosso,Actor/Actress,United States,54,3,6,17,7.0,21,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,9,Male,False,,0
-Vivica A. Fox,Nick Kosovich,Actor/Actress,United States,42,3,7,22,8.0,24,9.0,27.0,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,8,Female,False,,0
-Willa Ford,Maksim Chmerkoskiy,Singer/Rapper,United States,25,3,7,22,8.0,23,7.0,22.0,9.0,28.0,9.0,27.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,7,Female,False,,0
-Sara Evans,Tony Dovolani,Singer/Rapper,United States,35,3,5,15,7.0,21,8.0,25.0,7.0,20.0,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,6,Female,False,,0
-Jerry Springer,Kym Johnson,TV Personality,England,62,3,5,16,6.0,19,7.0,21.0,7.0,22.0,8.0,24.0,6.0,18.0,8.0,23.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,5,Male,False,,0
-Monique Coleman,Louis van Amstel,Actor/Actress,United States,25,3,6,19,9.0,26,9.0,27.0,8.0,24.0,9.0,27.0,8.0,23.0,9.0,27.0,9.0,27.0,,0.0,,0.0,,,Eliminated Week 8,4,Female,False,,0
-Joey Lawrence,Edyta Sliwinska,Actor/Actress,United States,30,3,7,21,10.0,29,7.0,22.0,9.0,27.0,8.0,25.0,8.0,24.0,10.0,29.0,9.0,27.0,10.0,30.0,,0.0,,,3rd Place,3,Male,False,,0
-Mario Lopez,Karina Smirnoff,Actor/Actress,United States,32,3,9,26,7.0,21,7.0,22.0,10.0,29.0,9.0,27.0,9.0,28.0,9.0,28.0,10.0,29.0,10.0,30.0,10.0,30.0,,,2nd Place,2,Male,True,,1
-Emmitt Smith,Cheryl Burke,Athlete,United States,37,3,8,24,8.0,24,6.0,19.0,8.0,24.0,9.0,27.0,8.0,25.0,10.0,29.0,9.0,27.0,10.0,30.0,10.0,30.0,,,1st Place,1,Male,True,,0
-Paulina Porizkova,Alec Mazo,Model,Czechoslovakia,41,4,6,19,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Female,False,,0
-Shandi Finnessey,Brian Fortuna,Beauty Pagent,United States,28,4,6,19,7.0,20,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,Female,False,,0
-Leeza Gibbons,Tony Dovolani,TV Personality,United States,50,4,5,15,7.0,21,8.0,24.0,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,Female,False,,0
-Clyde Drexler,Elena Grinenko,Athlete,United States,44,4,5,16,6.0,18,5.0,16.0,5.0,15.0,4.0,13.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,Male,False,,0
-Heather Mills,Jonathan Roberts,Model,England,39,4,6,18,8.0,24,8.0,24.0,8.0,23.0,7.0,21.0,8.0,23.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,Female,False,,0
-John Ratzenberger,Edyta Sliwinska,Actor/Actress,United States,59,4,6,17,7.0,21,7.0,20.0,5.0,16.0,6.0,18.0,6.0,19.0,8.0,23.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Male,False,,0
-Billy Ray Cyrus,Karina Smirnoff,Singer/Rapper,United States,45,4,4,13,7.0,21,7.0,21.0,7.0,21.0,6.0,17.0,7.0,21.0,6.0,19.0,6.0,19.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Ian Ziering,Cheryl Burke,Actor/Actress,United States,42,4,7,21,7.0,22,8.0,24.0,8.0,24.0,8.0,24.0,8.0,24.0,9.0,27.0,8.0,24.0,10.0,29.0,,0.0,,,Eliminated Week 9,4,Male,False,,0
-Laila Ali,Maksim Chmerkoskiy,Athlete,United States,29,4,8,23,9.0,27,7.0,21.0,7.0,21.0,9.0,28.0,9.0,28.0,10.0,30.0,9.0,27.0,10.0,30.0,9.0,28.0,,,3rd Place,3,Female,True,,0
-Joey Fatone,Kym Johnson,Singer/Rapper,United States,30,4,8,24,8.0,24,8.0,24.0,9.0,28.0,8.0,25.0,9.0,27.0,10.0,30.0,9.0,28.0,10.0,30.0,10.0,29.0,,,2nd Place,2,Male,True,,0
-Apolo Anton Ohno,Julianne Hough,Athlete,United States,24,4,7,21,9.0,26,8.0,23.0,9.0,26.0,10.0,30.0,9.0,28.0,9.0,27.0,10.0,29.0,10.0,30.0,10.0,29.0,,,1st Place,1,Male,True,,0
-Josie Maran,Alec Mazo,Model,United States,29,5,5,16,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,12,Female,False,,0
-Albert Reed,Anna Trebunskaya,Model,United States,22,5,7,21,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Male,False,,0
-Wayne Newton,Cheryl Burke,Singer/Rapper,United States,65,5,6,19,5.0,15,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,Male,False,,0
-Floyd Mayweather Jr. ,Karina Smirnoff,Athlete,United States,30,5,6,18,7.0,21,7.0,21.0,8.0,23.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,Male,False,,0
-Mark Cuban,Kym Johnson,TV Personality,United States,49,5,7,21,6.0,18,7.0,20.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,Male,False,,0
-Sabrina Bryan,Mark Ballas,Actor/Actress,United States,23,5,9,26,9.0,26,9.0,27.0,10.0,30.0,9.0,28.0,8.0,25.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,Female,False,,1
-Jane Seymour,Tony Dovolani,Actor/Actress,England,56,5,8,24,7.0,21,9.0,27.0,9.0,26.0,9.0,26.0,7.0,22.0,8.0,25.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Female,False,,1
-Cameron Mathison,Edyta Sliwinska,Actor/Actress,Canada,38,5,7,21,7.0,21,8.0,23.0,9.0,27.0,9.0,26.0,8.0,25.0,9.0,26.0,9.0,26.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Jennie Garth,Derek Hough,Actor/Actress,United States,35,5,7,21,7.0,21,9.0,26.0,9.0,27.0,8.0,25.0,9.0,27.0,9.0,27.0,8.0,25.0,10.0,29.0,,0.0,,,Eliminated Week 9,4,Female,False,,0
-Marie Osmond,Jonathan Roberts,Singer/Rapper,United States,47,5,7,21,8.0,24,9.0,26.0,9.0,26.0,7.0,21.0,8.0,23.0,9.0,26.0,8.0,25.0,9.0,28.0,8.0,23.0,,,3rd Place,3,Female,True,,0
-Mel B,Maksim Chmerkoskiy,Singer/Rapper,England,32,5,8,24,8.0,23,9.0,27.0,9.0,26.0,10.0,29.0,10.0,30.0,9.0,27.0,9.0,28.0,10.0,30.0,9.0,28.0,,,2nd Place,2,Female,True,,0
-Helio Castroneves,Julianne Hough,Racing Driver,Brazil,32,5,8,25,9.0,27,8.0,24.0,9.0,27.0,8.0,23.0,9.0,28.0,9.0,26.0,10.0,29.0,10.0,30.0,9.0,28.0,,,1st Place,1,Male,True,,0
-Penn Jillette,Kym Johnson,Magician,United States,53,6,5,16,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,Male,False,,0
-Monica Seles,Jonathan Roberts,Athlete,Yugoslavia,34,6,5,15,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Female,False,,0
-Steve Guttenberg,Anna Trebunskaya,Actor/Actress,United States,49,6,6,18,5.0,16,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,Male,False,,0
-Adam Carolla,Julianne Hough,Radio Personality,United States,43,6,5,15,6.0,19,7.0,21.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,Male,False,,0
-Priscilla Presley,Louis van Amstel,Actor/Actress,United States,62,6,8,24,7.0,21,9.0,26.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,Female,False,,0
-Marlee Matlin,Fabian Sanchez,Actor/Actress,United States,42,6,7,22,8.0,24,7.0,21.0,8.0,24.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,Female,False,,0
-Shannon Elizabeth,Derek Hough,Actor/Actress,United States,34,6,7,21,8.0,24,8.0,24.0,9.0,28.0,8.0,23.0,8.0,24.0,9.0,26.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Female,False,,0
-Mario,Karina Smirnoff,Singer/Rapper,United States,21,6,8,24,9.0,26,7.0,21.0,8.0,24.0,9.0,27.0,9.0,28.0,9.0,26.0,9.0,27.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Marissa Jaret Winokur,Tony Dovolani,Actor/Actress,United States,35,6,6,18,7.0,21,6.0,19.0,8.0,24.0,8.0,24.0,9.0,26.0,9.0,26.0,8.0,25.0,9.0,26.0,,0.0,,,Eliminated Week 9,4,Female,False,,0
-Cristian de la Fuente,Cheryl Burke,Actor/Actress,Chile,34,6,7,21,7.0,20,8.0,25.0,9.0,26.0,8.0,23.0,9.0,27.0,8.0,23.0,10.0,29.0,9.0,28.0,9.0,26.0,,,3rd Place,3,Male,True,,0
-Jason Taylor,Edyta Sliwinska,Athlete,United States,33,6,7,22,9.0,27,8.0,23.0,10.0,29.0,9.0,27.0,8.0,24.0,9.0,28.0,9.0,26.0,9.0,28.0,10.0,29.0,,,2nd Place,2,Male,True,,0
-Kristi Yamaguchi,Mark Ballas,Athlete,United States,36,6,9,27,9.0,27,9.0,27.0,10.0,29.0,10.0,29.0,10.0,30.0,9.0,27.0,9.0,28.0,10.0,29.0,10.0,30.0,,,1st Place,1,Female,True,,1
-Jeffrey Ross,Edyta Sliwinska,Comedian,United States,43,7,4,12,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,13,Male,False,,0
-Ted McGinley,Inna Brayer,Actor/Actress,United States,50,7,6,19,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,12,Male,False,,0
-Kim Kardashian,Mark Ballas,TV Personality,United States,27,7,6,19,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Female,False,,0
-Misty May-Treanor,Maksim Chmerkoskiy,Athlete,United States,31,7,7,21,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,10,Female,False,,0
-Rocco DiSpirito,Karina Smirnoff,TV Personality,United States,41,7,6,18,5.0,16,7.0,20.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,Male,False,,0
-Toni Braxton,Alec Mazo,Singer/Rapper,United States,40,7,8,23,8.0,23,7.0,22.0,7.0,22.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,Female,False,,0
-Cloris Leachman,Corky Ballas,Actor/Actress,United States,82,7,5,16,5.0,15,5.0,16.0,7.0,22.0,7.0,21.0,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,Female,False,,0
-Susan Lucci,Tony Dovolani,Actor/Actress,United States,61,7,6,19,7.0,21,7.0,21.0,8.0,24.0,7.0,22.0,8.0,23.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Female,False,,0
-Maurice Greene,Cheryl Burke,Athlete,United States,34,7,7,20,6.0,19,8.0,24.0,7.0,20.0,9.0,27.0,7.0,21.0,8.0,25.0,8.0,24.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Cody Linley,Julianne Hough,Actor/Actress,United States,18,7,7,21,7.0,21,7.0,21.0,8.0,23.0,9.0,28.0,8.0,23.0,7.0,22.0,8.0,24.0,8.0,23.0,,0.0,,,Eliminated Week 9,4,Male,False,,0
-Lance Bass,Lacey Schwimmer,Singer/Rapper,United States,29,7,7,22,7.0,20,7.0,22.0,9.0,26.0,7.0,21.0,9.0,27.0,8.0,25.0,8.0,25.0,10.0,29.0,9.0,28.0,,,3rd Place,3,Male,True,,0
-Warren Sapp,Kym Johnson,Athlete,United States,35,7,7,22,8.0,24,8.0,25.0,7.0,22.0,8.0,25.0,8.0,25.0,7.0,21.0,9.0,27.0,8.0,25.0,9.0,28.0,,,2nd Place,2,Male,True,,0
-Brooke Burke,Derek Hough,TV Personality,United States,37,7,8,25,8.0,24,9.0,28.0,9.0,26.0,10.0,29.0,9.0,26.0,10.0,30.0,9.0,28.0,8.0,25.0,10.0,30.0,,,1st Place,1,Female,True,,0
-Belinda Carlisle,Jonathan Roberts,Singer/Rapper,United States,50,8,6,17,6.0,18,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,13,Female,False,,0
-Denise Richards,Maksim Chmerkoskiy,Actor/Actress,United States,38,8,6,18,7.0,21,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,12,Female,False,,0
-Holly Madison,Dmitry Chaplin,TV Personality,United States,30,8,6,18,6.0,18,6.0,17.0,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,11,Female,False,,0
-Steve Wozniak,Karina Smirnoff,Entrepreneur,United States,58,8,4,13,6.0,17,3.0,10.0,4.0,12.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,Male,False,,0
-David Alan Grier,Kym Johnson,Actor/Actress,United States,52,8,6,19,6.0,17,8.0,24.0,7.0,22.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 5,9,Male,False,,0
-Steve-O,Lacey Schwimmer,TV Personality,England,34,8,6,17,5.0,14,5.0,15.0,5.0,15.0,6.0,18.0,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,8,Male,False,,0
-Lawrence Taylor,Edyta Sliwinska,Athlete,United States,50,8,5,16,7.0,20,7.0,20.0,6.0,19.0,7.0,20.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,7,Male,False,,0
-Chuck Wicks,Julianne Hough,Singer/Rapper,United States,29,8,7,20,7.0,20,8.0,23.0,7.0,22.0,8.0,23.0,8.0,23.0,9.0,27.0,9.0,26.0,,0.0,,0.0,,0.0,Eliminated Week 8,6,Male,False,,0
-Lil' Kim,Derek Hough,Singer/Rapper,United States,34,8,7,21,8.0,23,8.0,25.0,9.0,27.0,9.0,26.0,9.0,28.0,9.0,26.0,9.0,28.0,9.0,26.0,,0.0,,0.0,Eliminated Week 9,5,Female,False,,0
-Ty Murray,Chelsie Hightower,Athlete,United States,39,8,5,14,7.0,20,8.0,23.0,8.0,25.0,7.0,21.0,6.0,18.0,8.0,24.0,8.0,24.0,8.0,23.0,8.0,24.0,,0.0,Eliminated Week 10,4,Male,False,,0
-Melissa Rycroft,Tony Dovolani,TV Personality,United States,26,8,8,23,9.0,26,9.0,27.0,10.0,29.0,8.0,25.0,9.0,27.0,10.0,29.0,7.0,21.0,10.0,29.0,9.0,28.0,10.0,29.0,3rd Place,3,Female,True,,1
-Gilles Marini,Cheryl Burke,Actor/Actress,France,33,8,8,24,9.0,27,9.0,27.0,10.0,30.0,10.0,29.0,9.0,26.0,9.0,27.0,9.0,27.0,9.0,28.0,10.0,30.0,10.0,29.0,2nd Place,2,Male,True,,0
-Shawn Johnson,Mark Ballas,Athlete,United States,17,8,8,23,8.0,24,9.0,27.0,8.0,25.0,9.0,26.0,9.0,26.0,9.0,28.0,9.0,27.0,9.0,28.0,9.0,28.0,10.0,30.0,1st Place,1,Female,True,,0
-Ashley Hamiliton,Edyta Sliwinska,Actor/Actress,United States,34,9,5,15,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,16,Male,False,,0
-Macy Gray,Jonathan Roberts,Singer/Rapper,United States,42,9,5,15,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,15,Female,False,,0
-Kathy Ireland,Tony Dovolani,Model,United States,46,9,5,16,6.0,18,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,14,Female,False,,0
-Tom DeLay,Cheryl Burke,Politician,United States,62,9,5,16,6.0,18,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,13,Male,False,,0
-Debi Mazar,Maksim Chmerkoskiy,Actor/Actress,United States,45,9,5,16,7.0,21,6.0,17.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,12,Female,False,,0
-Chuck Liddell,Anna Trebunskaya,Athlete,United States,39,9,5,16,6.0,19,6.0,17.0,6.0,17.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,11,Male,False,,0
-Natalie Coughlin,Alec Mazo,Athlete,United States,27,9,6,19,7.0,21,9.0,26.0,8.0,24.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,10,Female,False,,0
-Melissa Joan Hart,Mark Ballas,Actor/Actress,United States,33,9,6,18,6.0,19,6.0,19.0,9.0,28.0,8.0,23.0,7.0,20.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,9,Female,False,,0
-Louie Vito,Chelsie Hightower,Athlete,United States,21,9,6,19,6.0,19,7.0,20.0,5.0,16.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,Male,False,,0
-Michael Irvin,Anna Demidova,Athlete,United States,43,9,4,13,7.0,20,5.0,14.0,5.0,16.0,7.0,21.0,7.0,20.0,8.0,23.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,Male,False,,0
-Mark Dacascos,Lacey Schwimmer,Actor/Actress,United States,45,9,7,21,7.0,21,6.0,18.0,7.0,22.0,9.0,26.0,9.0,26.0,6.0,19.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Male,False,,0
-Aaron Carter,Karina Smirnoff,Singer/Rapper,United States,21,9,7,22,9.0,27,7.0,21.0,6.0,18.0,8.0,24.0,8.0,25.0,10.0,29.0,8.0,25.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Joanna Krupa,Derek Hough,Model,Poland,30,9,8,24,7.0,20,8.0,23.0,9.0,26.0,8.0,24.0,9.0,26.0,9.0,27.0,9.0,26.0,9.0,27.0,,0.0,,,Eliminated Week 9,4,Female,False,,0
-Kelly Osbourne,Louis van Amstel,TV Personality,England,24,9,8,23,6.0,19,7.0,20.0,8.0,23.0,8.0,24.0,7.0,20.0,8.0,24.0,9.0,26.0,9.0,26.0,8.0,25.0,,,3rd Place,3,Female,True,,0
-Mya,Dmitry Chaplin,Singer/Rapper,United States,29,9,7,21,9.0,27,9.0,27.0,9.0,28.0,9.0,27.0,8.0,24.0,8.0,25.0,10.0,30.0,10.0,29.0,9.0,28.0,,,2nd Place,2,Female,True,,0
-Donny Osmond,Kym Johnson,Singer/Rapper,United States,51,9,7,20,8.0,25,7.0,21.0,8.0,24.0,10.0,29.0,8.0,24.0,8.0,24.0,8.0,25.0,8.0,25.0,10.0,29.0,,,1st Place,1,Male,True,,0
-Shannen Doherty,Mark Ballas,Actor/Actress,United States,38,10,6,18,7.0,20,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Female,False,,0
-Buzz Aldrin,Ashly DelGrosso,Astronaut,United States,80,10,5,14,4.0,12,4.0,13.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,Male,False,,0
-Aiden Turner,Edyta Sliwinska,Actor/Actress,England,32,10,5,15,6.0,19,7.0,20.0,6.0,17.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,Male,False,,0
-Kate Gosselin,Tony Dovolani,TV Personality,United States,35,10,5,16,5.0,15,5.0,15.0,5.0,16.0,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,Female,False,,0
-Jake Pavelka,Chelsie Hightower,TV Personality,United States,32,10,7,20,7.0,20,7.0,21.0,6.0,19.0,8.0,23.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,Male,False,,0
-Pamela Anderson,Damian Whitewood,Model,Canada,42,10,7,21,7.0,22,7.0,21.0,8.0,24.0,7.0,21.0,7.0,22.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Female,False,,0
-Niecy Nash,Louis van Amstel,Actor/Actress,United States,40,10,6,18,7.0,21,7.0,21.0,6.0,18.0,6.0,18.0,7.0,21.0,8.0,25.0,7.0,22.0,,0.0,,0.0,,,Eliminated Week 8,5,Female,False,,0
-Chad Ochocinco,Cheryl Burke,Athlete,United States,32,10,6,18,5.0,16,7.0,20.0,7.0,22.0,6.0,18.0,8.0,24.0,8.0,25.0,8.0,23.0,9.0,26.0,,0.0,,,Eliminated Week 9,4,Male,False,,0
-Erin Andrews,Maksim Chmerkoskiy,Sports Broadcaster,United States,32,10,7,21,8.0,23,8.0,23.0,7.0,20.0,7.0,22.0,8.0,25.0,9.0,27.0,9.0,27.0,9.0,28.0,9.0,27.0,,,3rd Place,3,Female,True,,0
-Evan Lysacek,Anna Trebunskaya,Athlete,United States,24,10,8,23,8.0,24,9.0,26.0,9.0,26.0,9.0,27.0,7.0,21.0,10.0,30.0,9.0,27.0,10.0,30.0,9.0,27.0,,,2nd Place,2,Male,True,,0
-Nicole Scherzinger,Derek Hough,Singer/Rapper,United States,31,10,8,25,9.0,28,8.0,23.0,8.0,25.0,10.0,29.0,9.0,26.0,9.0,27.0,10.0,30.0,10.0,30.0,10.0,29.0,,,1st Place,1,Female,True,,1
-David Hasselhoff,Kym Johnson,Actor/Actress,United States,58,11,5,15,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,12,Male,False,,0
-Michael Bolton,Chelsie Hightower,Singer/Rapper,United States,57,11,5,16,4.0,12,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Male,False,,0
-Margaret Cho,Louis van Amstel,Comedian,United States,41,11,5,15,6.0,18,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,Female,False,,0
-The Situation,Karina Smirnoff,TV Personality,United States,28,11,5,15,6.0,18,7.0,20.0,5.0,14.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,Male,False,,0
-Florence Henderson,Corky Ballas,Actor/Actress,United States,76,11,6,18,6.0,19,7.0,20.0,6.0,18.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,Female,False,,0
-Audrina Patridge,Tony Dovolani,TV Personality,United States,25,11,6,19,8.0,23,9.0,26.0,8.0,23.0,8.0,23.0,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,Female,False,,0
-Rick Fox,Cheryl Burke,Athlete,Canada,41,11,7,22,7.0,21,8.0,24.0,7.0,20.0,8.0,24.0,8.0,24.0,9.0,37.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Male,False,,0
-Kurt Warner,Anna Trebunskaya,Athlete,United States,39,11,6,19,7.0,21,8.0,23.0,6.0,17.0,8.0,24.0,6.0,18.0,9.0,34.0,8.0,24.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Brandy,Maksim Chmerkoskiy,Singer/Rapper,United States,31,11,8,23,7.0,21,8.0,24.0,8.0,24.0,9.0,27.0,9.0,26.0,9.0,37.0,10.0,29.0,10.0,29.0,,0.0,,,Eliminated Week 9,4,Female,False,,0
-Bristol Palin,Mark Ballas,TV Personality,United States,19,11,6,18,7.0,22,6.0,19.0,5.0,16.0,6.0,18.0,8.0,23.0,8.0,33.0,8.0,24.0,9.0,27.0,9.0,26.0,,,3rd Place,3,Female,True,,0
-Kyle Massey,Lacey Schwimmer,Actor/Actress,United States,19,11,8,23,7.0,22,8.0,23.0,7.0,20.0,7.0,20.0,8.0,23.0,9.0,35.0,9.0,28.0,10.0,29.0,9.0,27.0,,,2nd Place,2,Male,True,,0
-Jennifer Grey,Derek Hough,Actor/Actress,United States,50,11,8,24,8.0,24,8.0,24.0,9.0,28.0,8.0,25.0,7.0,20.0,9.0,37.0,10.0,29.0,10.0,30.0,10.0,30.0,,,1st Place,1,Female,True,,1
-Mike Catherwood,Lacey Schwimmer,Radio Personality,United States,32,12,4,13,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Male,False,,0
-Wendy Williams,Tony Dovolani,TV Personality,United States,46,12,5,14,6.0,17,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,Female,False,,0
-Sugar Ray Leonard,Anna Trebunskaya,Athlete,United States,54,12,6,17,6.0,17,7.0,20.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,Male,False,,0
-Petra Nemcova,Dmitry Chaplin,Model,Czechoslovakia,31,12,6,18,6.0,18,8.0,25.0,8.0,23.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,Female,False,,0
-Chris Jericho,Cheryl Burke,Athlete,United States,40,12,6,19,8.0,23,7.0,21.0,8.0,23.0,9.0,26.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,Male,False,,0
-Kendra Wilkinson,Louis van Amstel,TV Personality,United States,25,12,6,18,6.0,19,8.0,23.0,6.0,18.0,7.0,22.0,8.0,25.0,8.0,31.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Female,False,,0
-Romeo,Chelsie Hightower,Singer/Rapper,United States,21,12,6,19,8.0,23,7.0,20.0,8.0,23.0,9.0,26.0,9.0,28.0,8.0,30.0,9.0,26.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Ralph Macchio,Karina Smirnoff,Actor/Actress,United States,49,12,8,24,7.0,21,7.0,21.0,8.0,25.0,7.0,22.0,8.0,24.0,9.0,36.0,8.0,23.0,8.0,24.0,,0.0,,,Eliminated Week 9,4,Male,False,,0
-Chelsea Kane,Mark Ballas,Actor/Actress,United States,22,12,7,21,6.0,18,8.0,23.0,9.0,26.0,9.0,26.0,9.0,28.0,9.0,34.0,9.0,28.0,10.0,29.0,10.0,30.0,,,3rd Place,3,Female,True,,0
-Kirstie Alley,Maksim Chmerkoskiy,Actor/Actress,United States,60,12,8,23,7.0,20,7.0,21.0,7.0,22.0,8.0,23.0,9.0,26.0,8.0,30.0,9.0,27.0,9.0,27.0,9.0,28.0,,,2nd Place,2,Female,True,,0
-Hines Ward,Kym Johnson,Athlete,South Korea,35,12,7,21,8.0,23,8.0,25.0,8.0,25.0,9.0,27.0,9.0,27.0,9.0,36.0,9.0,27.0,10.0,30.0,10.0,30.0,,,1st Place,1,Male,True,,0
-Metta World Peace (Ron),Peta Murgatroyd,Athlete,United States,31,13,5,14,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,12,Male,False,,0
-Elisabetta Canalis,Valentin Chmerkovskiy,Actor/Actress,Italy,33,13,5,15,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Female,False,,0
-Kristin Cavallari,Mark Ballas,TV Personality,United States,24,13,6,19,7.0,22,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,Female,False,,0
-Chynna Phillips,Tony Dovolani,Singer/Rapper,United States,43,13,7,22,7.0,21,9.0,26.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,Female,False,,0
-Carson Kressley,Anna Trebunskaya,TV Personality,United States,41,13,6,17,6.0,18,8.0,23.0,7.0,20.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,Male,False,,0
-Chaz Bono,Lacey Schwimmer,TV Personality,United States,42,13,6,17,6.0,17,6.0,18.0,7.0,21.0,7.0,21.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,Male,False,,0
-David Arquette,Kym Johnson,Actor/Actress,United States,40,13,6,18,6.0,18,8.0,24.0,8.0,23.0,8.0,25.0,8.0,23.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Male,False,,0
-Nancy Grace,Tristan MacManus,TV Personality,United States,51,13,5,16,7.0,21,7.0,21.0,7.0,21.0,7.0,22.0,8.0,24.0,7.0,21.0,7.0,22.0,,0.0,,0.0,,,Eliminated Week 8,5,Female,False,,0
-Hope Solo,Maksim Chmerkoskiy,Athlete,United States,30,13,7,21,6.0,19,8.0,24.0,8.0,24.0,8.0,24.0,7.0,20.0,8.0,24.0,9.0,26.0,8.0,23.0,,0.0,,,Eliminated Week 9,4,Female,False,,0
-Ricki Lake,Derek Hough,Actor/Actress,United States,42,13,7,20,8.0,23,9.0,27.0,10.0,29.0,8.0,24.0,10.0,29.0,9.0,27.0,9.0,26.0,10.0,30.0,9.0,28.0,,,3rd Place,3,Female,True,,0
-Rob Kardashian,Cheryl Burke,TV Personality,United States,24,13,5,16,7.0,21,8.0,24.0,8.0,24.0,8.0,25.0,7.0,22.0,8.0,25.0,9.0,26.0,9.0,28.0,9.0,28.0,,,2nd Place,2,Male,True,,0
-J.R. Martinez,Karina Smirnoff,Actor/Actress,United States,28,13,7,22,7.0,22,9.0,26.0,9.0,26.0,9.0,28.0,10.0,29.0,8.0,25.0,10.0,30.0,8.0,25.0,9.0,28.0,,,1st Place,1,Male,True,,0
-Martina Navratilova,Tony Dovolani,Athlete,Czechoslovakia,55,14,7,20,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,Female,False,,0
-Jack Wagner,Anna Trebunskaya,Actor/Actress,United States,52,14,8,23,7.0,21,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,Male,False,,0
-Sherri Sheperd,Valentin Chmerkovskiy,Actor/Actress,United States,44,14,8,23,8.0,23,8.0,24.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,Female,False,,0
-Gavin DeGraw,Karina Smirnoff,Singer/Rapper,United States,35,14,7,20,7.0,21,8.0,24.0,8.0,23.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,Male,False,,0
-Gladys Knight,Tristan MacManus,Singer/Rapper,United States,67,14,8,23,6.0,19,8.0,24.0,7.0,20.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,Female,False,,0
-Jaleel White,Kym Johnson,Actor/Actress,United States,35,14,9,26,7.0,22,8.0,25.0,7.0,22.0,8.0,24.0,10.0,29.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,Male,False,,0
-Roshon Fegan,Chelsie Hightower,Actor/Actress,United States,20,14,8,23,9.0,26,8.0,25.0,9.0,26.0,9.0,26.0,8.0,23.0,8.0,25.0,9.0,28.0,,0.0,,0.0,,,Eliminated Week 8,6,Male,False,,0
-Melissa Gilbert,Maksim Chmerkoskiy,Actor/Actress,United States,47,14,7,20,7.0,20,8.0,24.0,7.0,22.0,7.0,21.0,8.0,24.0,7.0,21.0,9.0,26.0,,0.0,,0.0,,,Eliminated Week 8,5,Female,False,,0
-Maria Menounos,Derek Hough,TV Personality,United States,33,14,7,21,8.0,25,9.0,27.0,9.0,26.0,9.0,27.0,9.0,26.0,10.0,30.0,9.0,27.0,10.0,30.0,,0.0,,,Eliminated Week 9,4,Female,False,,0
-William Levy,Cheryl Burke,Actor/Actress,Cuba,31,14,8,24,8.0,25,9.0,28.0,7.0,22.0,10.0,29.0,9.0,27.0,9.0,27.0,10.0,29.0,10.0,29.0,10.0,30.0,,,3rd Place,3,Male,True,,0
-Katherine Jenkins,Mark Ballas,Singer/Rapper,Wales,31,14,9,26,9.0,26,10.0,29.0,8.0,24.0,10.0,29.0,10.0,29.0,9.0,27.0,9.0,28.0,9.0,28.0,10.0,30.0,,,2nd Place,2,Female,True,,0
-Donald Driver,Peta Murgatroyd,Athlete,United States,37,14,7,21,8.0,24,9.0,26.0,9.0,27.0,9.0,27.0,9.0,27.0,9.0,27.0,9.0,28.0,10.0,29.0,10.0,30.0,,,1st Place,1,Male,True,,0
-Dorothy Hamill,Tristan MacManus,Athlete,United States,56,16,7,21,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,12,Female,False,,0
-Wynonna Judd,Tony Dovolani,Singer/Rapper,United States,48,16,6,18,6.0,18,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,Female,False,,0
-Lisa Vanderpump,Gleb Savchenko,TV Personality,England,52,16,6,18,6.0,18,7.0,21.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,Female,False,,0
-D. L. Hughley,Cheryl Burke,Comedian,United States,50,16,4,12,5.0,16,5.0,16.0,7.0,21.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,Male,False,,0
-Victor Ortiz,Lindsay Arnold,Athlete,United States,26,16,6,18,6.0,18,8.0,23.0,6.0,18.0,7.0,21.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,Male,False,,0
-Andy Dick,Sharna Burgess,Comedian,United States,47,16,6,17,7.0,20,6.0,18.0,7.0,21.0,6.0,18.0,6.0,18.0,6.0,17.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,Male,False,,0
-Sean Lowe,Peta Murgatroyd,TV Personality,United States,29,16,6,19,7.0,20,7.0,21.0,7.0,20.0,8.0,24.0,7.0,21.0,8.0,24.0,7.0,21.0,,0.0,,0.0,,,Eliminated Week 8,6,Male,False,,0
-Ingo Rademacher,Kym Johnson,Actor/Actress,Germany,41,16,7,20,7.0,20,7.0,21.0,8.0,23.0,7.0,21.0,8.0,24.0,7.0,22.0,8.0,24.0,9.0,26.0,,0.0,,,Eliminated Week 9,5,Male,False,,0
-Alexandra Raisman,Mark Ballas,Athlete,United States,18,16,7,21,8.0,24,8.0,23.0,9.0,27.0,8.0,25.0,9.0,27.0,10.0,29.0,9.0,28.0,10.0,30.0,10.0,29.0,,,Eliminated Week 10,4,Female,True,,0
-Jacoby Jones,Karina Smirnoff,Athlete,United States,28,16,7,20,8.0,23,8.0,24.0,8.0,24.0,9.0,26.0,8.0,23.0,9.0,27.0,9.0,26.0,10.0,30.0,9.0,28.0,,,3rd Place,3,Male,True,,0
-Zendaya,Valentin Chmerkovskiy,Actor/Actress,United States,16,16,8,24,9.0,26,8.0,24.0,9.0,26.0,10.0,29.0,10.0,29.0,9.0,27.0,10.0,29.0,9.0,28.0,10.0,30.0,,,2nd Place,2,Female,True,,1
-Kellie Pickler,Derek Hough,Singer/Rapper,United States,26,16,7,21,9.0,26,8.0,25.0,9.0,26.0,9.0,27.0,10.0,29.0,10.0,29.0,9.0,28.0,10.0,29.0,10.0,30.0,,,1st Place,1,Female,True,,0
-Keyshawn Johnson,Sharna Burgess,Athlete,United States,41,17,6,17,6.0,18,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,12,Male,False,,0
-Bill Nye,Tyne Stecklein,TV Personality,United States,57,17,5,14,6.0,17,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,11,Male,False,,0
-Valerie Harper,Tristan MacManus,Actor/Actress,United States,74,17,7,21,6.0,19,5.0,16.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,Female,False,,0
-Christina Milian,Mark Ballas,Singer/Rapper,United States,31,17,7,22,8.0,25,9.0,26.0,8.0,24.0,9.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 5,9,Female,False,,0
-"Nicole ""Snooki"" Polizzi",Sasha Farber,TV Personality,Chile,25,17,8,23,7.0,20,8.0,25.0,8.0,24.0,9.0,27.0,9.0,27.0,9.0,27.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,Female,False,,0
-Brant Daugherty,Peta Murgatroyd,Actor/Actress,United States,28,17,7,22,8.0,23,9.0,27.0,7.0,21.0,9.0,27.0,9.0,28.0,9.0,27.0,9.0,27.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,Male,False,,0
-Elizabeth Berkley Lauren,Valentin Chmerkovskiy,Actor/Actress,United States,39,17,8,24,8.0,25,8.0,25.0,9.0,27.0,9.0,26.0,10.0,30.0,9.0,27.0,8.0,25.0,9.0,28.0,,0.0,,0.0,Eliminated Week 9,6,Female,False,,0
-Leah Remini,Tony Dovolani,Actor/Actress,United States,43,17,7,21,8.0,24,8.0,24.0,8.0,24.0,7.0,22.0,9.0,27.0,9.0,26.0,8.0,25.0,9.0,27.0,8.0,33.0,,0.0,Eliminated Week 10,5,Female,False,,0
-Bill Engvall,Emma Slater,Comedian,United States,56,17,6,18,7.0,21,8.0,24.0,7.0,21.0,8.0,24.0,8.0,23.0,8.0,23.0,8.0,24.0,7.0,21.0,8.0,30.0,8.0,25.0,Eliminated Week 11,4,Male,True,,0
-Jack Osbourne,Cheryl Burke,TV Personality,England,27,17,8,23,8.0,24,7.0,22.0,8.0,24.0,9.0,27.0,8.0,25.0,9.0,27.0,9.0,27.0,9.0,27.0,9.0,36.0,9.0,27.0,3rd Place,3,Male,True,,0
-Corbin Bleu,Karina Smirnoff,Actor/Actress,United States,24,17,8,24,9.0,26,9.0,26.0,9.0,27.0,9.0,28.0,8.0,23.0,10.0,29.0,9.0,27.0,10.0,29.0,9.0,38.0,9.0,28.0,2nd Place,2,Male,True,,1
-Amber Riley,Derek Hough,Actor/Actress,United States,27,17,9,27,8.0,24,8.0,24.0,9.0,27.0,9.0,26.0,9.0,28.0,10.0,29.0,9.0,28.0,9.0,26.0,10.0,40.0,10.0,30.0,1st Place,1,Female,True,,0
-Diana Nyad,Henry Byalikov,Athlete,United States,64,18,6,18,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,Female,False,,0
-Sean Avery,Karina Smirnoff,Athlete,Canada,33,18,7,20,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,Male,False,,0
-Billy Dee Williams,Emma Slater,Actor/Actress,United States,76,18,5,15,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,10,Male,False,,0
-Cody Simpson,Witney Carson,Singer/Rapper,Australia,17,18,7,22,7.0,22,9.0,35.0,8.0,31.0,9.0,34.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,Male,False,,0
-Drew Carey,Cheryl Burke,Comedian,United States,55,18,7,21,7.0,21,8.0,30.0,8.0,33.0,7.0,28.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,Male,False,,0
-NeNe Leakes,Tony Dovolani,TV Personality,United States,46,18,7,21,7.0,21,8.0,31.0,8.0,32.0,9.0,36.0,8.0,33.0,8.0,31.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,Female,False,,0
-Danica McKellar,Valentin Chmerkovskiy,Actor/Actress,United States,39,18,8,24,8.0,24,9.0,36.0,8.0,32.0,10.0,39.0,9.0,36.0,8.0,33.0,10.0,38.0,,0.0,,0.0,,,Eliminated Week 8,6,Female,False,,0
-Charlie White,Sharna Burgess,Athlete,United States,26,18,9,27,8.0,25,9.0,36.0,8.0,33.0,9.0,37.0,9.0,36.0,9.0,36.0,10.0,40.0,10.0,38.0,,0.0,,,Eliminated Week 9,5,Male,False,,0
-James Maslow,Peta Murgatroyd,Actor/Actress,United States,23,18,7,21,8.0,25,9.0,36.0,9.0,35.0,10.0,40.0,9.0,35.0,9.0,35.0,9.0,36.0,10.0,38.0,10.0,29.0,,,Eliminated Week 10,4,Male,True,,0
-Candace Cameron Bure,Mark Ballas,Actor/Actress,United States,37,18,8,25,7.0,21,8.0,32.0,7.0,28.0,9.0,35.0,8.0,32.0,9.0,35.0,9.0,36.0,9.0,36.0,9.0,26.0,,,3rd Place,3,Female,True,,0
-Amy Purdy,Derek Hough,Athlete,United States,34,18,8,24,8.0,24,9.0,36.0,9.0,34.0,9.0,37.0,10.0,38.0,9.0,36.0,10.0,40.0,10.0,39.0,10.0,30.0,,,2nd Place,2,Female,True,,0
-Meryl Davis,Maksim Chmerkoskiy,Athlete,United States,27,18,8,24,8.0,25,10.0,39.0,10.0,39.0,9.0,36.0,10.0,40.0,10.0,39.0,9.0,36.0,10.0,40.0,10.0,30.0,,,1st Place,1,Female,True,,0
-Lolo Jones,Keo Motsepe,Athlete,United States,32,19,6,17,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 1,13,Female,False,,0
-Tavis Smiley,Sharna Burgess,Radio Personality,United States,50,19,7,22,7.0,28,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,12,Male,False,,0
-Randy Couture,Karina Smirnoff,Athlete,United States,51,19,8,23,7.0,28,7.0,26.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,11,Male,False,,0
-Betsey Johnson,Tony Dovolani,Fashion Designer,United States,72,19,5,15,7.0,28,7.0,29.0,7.0,29.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,Female,False,,0
-Jonathan Bennett,Allison Holker,Actor/Actress,United States,33,19,7,22,8.0,30,8.0,32.0,6.0,24.0,6.0,24.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,Male,False,,0
-Antonio Sabato Jr.,Cheryl Burke,Actor/Actress,Italy,42,19,6,18,8.0,31,7.0,29.0,7.0,29.0,7.0,28.0,7.0,28.0,7.0,27.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,Male,False,,0
-Michael Waltrip,Emma Slater,Racing Driver,United States,51,19,6,19,6.0,24,7.0,28.0,6.0,25.0,5.0,20.0,8.0,30.0,5.0,20.0,6.0,25.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,Male,False,,0
-Lea Thompson,Artem Chigvintsev,Actor/Actress,United States,53,19,8,24,9.0,35,8.0,31.0,10.0,39.0,9.0,34.0,8.0,32.0,9.0,34.0,8.0,32.0,9.0,35.0,,0.0,,0.0,Eliminated Week 9,6,Female,False,,1
-Tommy Chong,Peta Murgatroyd,Comedian,Canada,76,19,7,20,7.0,28,9.0,34.0,7.0,28.0,6.0,23.0,7.0,28.0,7.0,28.0,7.0,26.0,7.0,29.0,8.0,31.0,,0.0,Eliminated Week 10,5,Male,False,,0
-Bethany Mota,Derek Hough,Social Media Personality,United States,18,19,8,24,8.0,33,10.0,40.0,8.0,33.0,8.0,32.0,9.0,36.0,10.0,39.0,9.0,37.0,9.0,37.0,10.0,38.0,10.0,38.0,Eliminated Week 11,4,Female,True,,0
-Janel Parrish,Valentin Chmerkovskiy,Actor/Actress,United States,25,19,7,21,9.0,34,10.0,40.0,9.0,36.0,8.0,33.0,8.0,33.0,8.0,31.0,10.0,40.0,10.0,39.0,10.0,39.0,10.0,39.0,3rd Place,3,Female,True,,0
-Sadie Robertson,Mark Ballas,TV Personality,United States,17,19,8,25,8.0,31,8.0,32.0,9.0,37.0,9.0,36.0,9.0,35.0,8.0,30.0,10.0,38.0,9.0,37.0,9.0,37.0,10.0,39.0,2nd Place,2,Female,True,,0
-Alfonso Ribeiro,Witney Carson,Actor/Actress,United States,42,19,9,27,8.0,32,8.0,32.0,10.0,40.0,9.0,34.0,10.0,39.0,9.0,36.0,10.0,38.0,10.0,39.0,9.0,38.0,10.0,40.0,1st Place,1,Male,True,,0
-Redfoo,Emma Slater,Singer/Rapper,United States,39,20,5,16,8.0,31,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,Male,False,,0
-Charlotte McKinney,Keo Motsepe,Model,United States,21,20,5,16,7.0,26,6.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,Female,False,,0
-Michael Sam,Peta Murgatroyd,Athlete,United States,25,20,6,19,7.0,28,6.0,24.0,8.0,30.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,Male,False,,0
-Suzanne Somers,Tony Dovolani,Actor/Actress,United States,68,20,6,18,7.0,28,6.0,25.0,7.0,28.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,Female,False,,0
-Patti LaBelle,Artem Chigvintsev,Singer/Rapper,United States,70,20,6,19,7.0,28,6.0,22.0,8.0,30.0,7.0,27.0,7.0,29.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,Female,False,,0
-Willow Shields,Mark Ballas,Actor/Actress,United States,14,20,6,18,8.0,32,8.0,32.0,10.0,39.0,9.0,34.0,9.0,34.0,9.0,37.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,Female,False,,0
-Robert Herjavec,Kym Johnson,Entrepreneur,Croatia,52,20,7,21,7.0,28,7.0,29.0,9.0,34.0,6.0,24.0,7.0,28.0,8.0,31.0,8.0,31.0,,0.0,,0.0,,,Eliminated Week 8,6,Male,False,,0
-Chris Soules,Witney Carson,TV Personality,United States,33,20,6,19,5.0,21,7.0,28.0,7.0,27.0,7.0,27.0,8.0,31.0,8.0,31.0,8.0,32.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Nastia Liukin,Derek Hough,Athlete,Russia,25,20,7,22,9.0,34,9.0,34.0,9.0,36.0,10.0,38.0,9.0,34.0,10.0,38.0,10.0,38.0,10.0,40.0,,0.0,,,Eliminated Week 9,4,Female,False,,0
-Noah Galloway,Sharna Burgess,Motivational Speaker,United States,33,20,6,19,7.0,27,8.0,30.0,8.0,32.0,7.0,28.0,7.0,29.0,9.0,36.0,8.0,32.0,10.0,38.0,9.0,36.0,,,3rd Place,3,Male,True,,0
-Riker Lynch,Allison Holker,Actor/Actress,United States,23,20,8,23,8.0,32,9.0,34.0,9.0,34.0,10.0,38.0,9.0,37.0,9.0,37.0,10.0,39.0,10.0,40.0,10.0,40.0,,,2nd Place,2,Male,True,,0
-Rumer Willis,Valentin Chmerkovskiy,Actor/Actress,United States,26,20,8,24,8.0,32,8.0,33.0,9.0,35.0,10.0,39.0,8.0,32.0,9.0,35.0,10.0,40.0,10.0,39.0,10.0,40.0,,,1st Place,1,Female,True,,0
-Chaka Khan,Keo Motsepe,Singer/Rapper,United States,62,21,4,13,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,13,Female,False,,0
-Victor Espinoza,Karina Smirnoff,Athlete,Mexico,43,21,5,15,6.0,19,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,12,Male,False,,0
-Kim Zolciak-Biermann,Tony Dovolani,TV Personality,United States,37,21,4,12,6.0,19,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Withdrew,11,Female,False,,0
-Gary Busey,Anna Trebunskaya,Actor/Actress,United States,71,21,5,15,6.0,17,6.0,25.0,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,Male,False,,0
-Paula Deen,Louis van Amstel,TV Personality,United States,68,21,5,15,6.0,19,5.0,20.0,6.0,18.0,7.0,26.0,6.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,Female,False,,0
-Hayes Grier,Emma Slater,Social Media Personality,United States,15,21,7,21,8.0,23,8.0,30.0,9.0,27.0,8.0,30.0,8.0,32.0,9.0,26.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,Male,False,,0
-Andy Grammer,Allison Holker,Singer/Rapper,United States,31,21,7,21,7.0,22,7.0,29.0,8.0,23.0,9.0,36.0,10.0,40.0,9.0,26.0,7.0,22.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,Male,False,,0
-Alexa PenaVega,Mark Ballas,Actor/Actress,United States,27,21,7,22,8.0,23,9.0,36.0,7.0,21.0,10.0,40.0,8.0,30.0,9.0,27.0,8.0,25.0,10.0,30.0,,0.0,,0.0,Eliminated Week 9,6,Female,False,,0
-Tamar Braxton,Valentin Chmerkovskiy,Singer/Rapper,United States,38,21,8,23,8.0,25,8.0,33.0,9.0,27.0,7.0,29.0,10.0,40.0,8.0,24.0,9.0,28.0,7.0,22.0,,0.0,,0.0,Withdrew,5,Female,False,,0
-Carlos PenaVega,Witney Carson,Actor/Actress,United States,26,21,8,23,8.0,23,8.0,31.0,8.0,25.0,10.0,39.0,10.0,38.0,9.0,28.0,9.0,27.0,9.0,27.0,10.0,29.0,10.0,30.0,Eliminated Week 11,4,Male,True,,0
-Alek Skarlatos,Lindsay Arnold,Military,United States,22,21,7,22,8.0,23,8.0,33.0,8.0,24.0,7.0,29.0,8.0,30.0,8.0,25.0,8.0,25.0,8.0,24.0,10.0,29.0,9.0,28.0,3rd Place,3,Male,True,,0
-Nick Carter,Sharna Burgess,Singer/Rapper,United States,35,21,8,24,8.0,23,9.0,36.0,9.0,27.0,9.0,35.0,10.0,39.0,8.0,24.0,10.0,30.0,9.0,28.0,9.0,27.0,10.0,30.0,2nd Place,2,Male,True,,0
-Bindi Irwin,Derek Hough,TV Personality,Australia,17,21,8,24,8.0,24,8.0,32.0,9.0,28.0,9.0,37.0,10.0,40.0,10.0,30.0,9.0,28.0,10.0,30.0,10.0,29.0,10.0,30.0,1st Place,1,Female,True,,0
-Geraldo Rivera,Edyta Sliwinska,Journalist,United States,72,22,4,13,4.0,13,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,Male,False,,0
-Mischa Barton,Artem Chigvintsev,Actor/Actress,England,30,22,5,16,5.0,15,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,Female,False,,0
-Marla Maples,Tony Dovolani,TV Personality,United States,52,22,7,21,7.0,20,7.0,21.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,Female,False,,0
-Doug Flutie,Karina Smirnoff,Athlete,United States,53,22,5,15,7.0,20,7.0,20.0,6.0,24.0,7.0,28.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,9,Male,False,,0
-Kim Fields,Sasha Farber,Actor/Actress,United States,46,22,7,20,6.0,19,7.0,22.0,8.0,32.0,7.0,28.0,8.0,24.0,9.0,27.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,8,Female,False,,0
-Von Miller,Witney Carson,Athlete,United States,27,22,7,21,7.0,20,7.0,20.0,8.0,32.0,7.0,29.0,8.0,24.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,Male,False,,0
-Jodie Sweetin,Keo Motsepe,Actor/Actress,United States,34,22,7,20,7.0,21,8.0,23.0,7.0,27.0,9.0,35.0,8.0,25.0,9.0,26.0,10.0,30.0,,0.0,,0.0,,,Eliminated Week 8,6,Female,False,,0
-Antonio Brown,Sharna Burgess,Athlete,United States,27,22,7,21,6.0,19,7.0,20.0,9.0,35.0,7.0,26.0,9.0,27.0,8.0,24.0,9.0,27.0,9.0,28.0,,0.0,,,Eliminated Week 9,5,Male,False,,0
-Wanya Morris,Lindsay Arnold,Singer/Rapper,United States,42,22,8,23,8.0,24,8.0,24.0,9.0,35.0,8.0,30.0,10.0,29.0,9.0,27.0,8.0,25.0,10.0,30.0,,0.0,,,Eliminated Week 9,4,Male,False,,0
-Ginger Zee,Valentin Chmerkovskiy,News Anchor,United States,35,22,8,23,7.0,21,7.0,21.0,9.0,36.0,8.0,32.0,8.0,24.0,10.0,30.0,10.0,30.0,9.0,28.0,9.0,28.0,,,3rd Place,3,Female,True,,0
-Paige VanZant,Mark Ballas,Athlete,United States,22,22,7,21,8.0,24,8.0,23.0,9.0,36.0,8.0,31.0,9.0,28.0,10.0,30.0,9.0,28.0,10.0,30.0,10.0,30.0,,,2nd Place,2,Female,True,,0
-Nyle DiMarco,Peta Murgatroyd,Model,United States,26,22,8,23,7.0,20,8.0,25.0,9.0,34.0,9.0,37.0,8.0,25.0,9.0,28.0,10.0,29.0,10.0,29.0,10.0,29.0,,,1st Place,1,Male,True,,0
-Jake T. Austin,Jenna Johnson,Actor/Actress,United States,21,23,5,16,6.0,24,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,13,Male,False,,0
-Rick Perry,Emma Slater,Politician,United States,66,23,5,15,6.0,22,6.0,23.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,12,Male,False,,0
-Babyface,Allison Holker,Singer/Rapper,United States,57,23,6,19,8.0,30,6.0,25.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,11,Male,False,,0
-Vanilla Ice,Witney Carson,Singer/Rapper,United States,48,23,6,18,7.0,26,6.0,23.0,8.0,23.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,Male,False,,0
-Amber Rose,Maksim Chmerkoskiy,Model,United States,32,23,6,18,6.0,24,6.0,25.0,8.0,24.0,8.0,24.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,Female,False,,0
-Maureen McCormick,Artem Chigvintsev,Actor/Actress,United States,60,23,5,16,7.0,26,7.0,28.0,8.0,24.0,8.0,24.0,8.0,31.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,Female,False,,0
-Ryan Lochte,Cheryl Burke,Athlete,United States,32,23,6,18,6.0,24,6.0,25.0,7.0,22.0,8.0,24.0,8.0,30.0,7.0,28.0,8.0,23.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,Male,False,,0
-Marilu Henner,Derek Hough,Actor/Actress,United States,64,23,7,20,7.0,27,7.0,28.0,7.0,21.0,9.0,27.0,9.0,34.0,7.0,29.0,8.0,23.0,9.0,36.0,,0.0,,0.0,Eliminated Week 9,6,Female,False,,0
-Terra Jole,Sasha Farber,TV Personality,United States,36,23,6,19,8.0,31,8.0,30.0,8.0,25.0,9.0,27.0,8.0,30.0,9.0,34.0,8.0,24.0,10.0,38.0,10.0,30.0,,0.0,Eliminated Week 10,5,Female,False,,0
-Jana Kramer,Gleb Savchenko,Singer/Rapper,United States,32,23,6,19,7.0,29,7.0,26.0,8.0,23.0,9.0,26.0,10.0,40.0,9.0,34.0,9.0,27.0,10.0,40.0,10.0,29.0,9.0,36.0,Eliminated Week 11,4,Female,True,,0
-Calvin Johnson Jr.,Lindsay Arnold,Athlete,United States,30,23,6,19,7.0,28,8.0,32.0,8.0,23.0,8.0,24.0,9.0,37.0,9.0,36.0,10.0,30.0,9.0,37.0,9.0,28.0,10.0,38.0,3rd Place,3,Male,True,,0
-James Hinchcliffe,Sharna Burgess,Racing Driver,Canada,29,23,8,23,7.0,29,7.0,29.0,9.0,28.0,10.0,29.0,10.0,38.0,9.0,36.0,10.0,30.0,9.0,36.0,10.0,30.0,10.0,39.0,2nd Place,2,Male,True,,0
-Laurie Hernandez,Valentin Chmerkovskiy,Athlete,United States,16,23,8,23,8.0,32,8.0,31.0,10.0,30.0,8.0,25.0,9.0,37.0,9.0,34.0,10.0,30.0,10.0,40.0,10.0,30.0,10.0,39.0,1st Place,1,Female,True,,0
-Chris Kattan,Witney Carson,Comedian,United States,46,24,4,13,6.0,22,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,Male,False,,0
-Charo,Keo Motsepe,Actor/Actress,Spain,66,24,5,16,6.0,25,6.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,Female,False,,0
-Mr. T,Kym Herjavec,Actor/Actress,United States,64,24,5,15,6.0,22,6.0,24.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,Male,False,,0
-Erika Jayne,Gleb Savchenko,Singer/Rapper,United States,45,24,6,18,7.0,28,7.0,26.0,8.0,30.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,Female,False,,0
-Heather Morris,Maksim Chmerkoskiy,Actor/Actress,United States,30,24,7,21,8.0,30,8.0,33.0,9.0,35.0,9.0,34.0,10.0,40.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,Female,False,,1
-Nancy Kerrigan,Artem Chigvintsev,Athlete,United States,47,24,7,21,7.0,28,8.0,33.0,8.0,33.0,9.0,36.0,8.0,33.0,9.0,36.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,Female,False,,0
-Nick Viall,Peta Murgatroyd,TV Personality,United States,36,24,6,18,6.0,25,7.0,26.0,8.0,30.0,9.0,34.0,7.0,28.0,9.0,34.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,Male,False,,0
-Bonner Bolton,Sharna Burgess,Athlete,United States,29,24,5,16,7.0,28,6.0,24.0,8.0,32.0,8.0,30.0,8.0,30.0,7.0,29.0,7.0,29.0,,0.0,,0.0,,,Eliminated Week 8,5,Male,False,,0
-Simone Biles,Sasha Farber,Athlete,United States,20,24,8,24,7.0,29,8.0,32.0,9.0,36.0,10.0,38.0,9.0,35.0,9.0,37.0,9.0,36.0,10.0,40.0,,0.0,,,Eliminated Week 9,4,Female,False,,0
-Normani,Valentin Chmerkovskiy,Singer/Rapper,United States,20,24,7,20,8.0,32,9.0,34.0,8.0,32.0,10.0,39.0,10.0,38.0,10.0,40.0,10.0,40.0,10.0,38.0,10.0,39.0,,,3rd Place,3,Female,True,,1
-David Ross,Lindsay Arnold,Athlete,United States,40,24,7,21,7.0,27,8.0,31.0,8.0,31.0,7.0,29.0,7.0,29.0,8.0,32.0,8.0,33.0,9.0,35.0,9.0,36.0,,,2nd Place,2,Male,True,,0
-Rashad Jennings,Emma Slater,Athlete,United States,32,24,8,23,8.0,32,7.0,28.0,10.0,39.0,8.0,32.0,9.0,37.0,9.0,37.0,9.0,38.0,10.0,39.0,10.0,40.0,,,1st Place,1,Male,True,,0
-Barbara Corcoran,Keo Motsepe,Entrepreneur,United States,68,25,5,14,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,13,Female,False,,0
-Debbie Gibson,Alan Bersten,Singer/Rapper,United States,47,25,6,17,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,Female,False,,0
-Derek Fisher,Sharna Burgess,Athlete,United States,43,25,6,18,6.0,19,7.0,21.0,8.0,23.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,11,Male,False,,0
-Sasha Pieterse,Gleb Savchenko,Actor/Actress,South Africa,21,25,6,18,8.0,23,6.0,19.0,8.0,24.0,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,10,Female,False,,0
-Nick Lachey,Peta Murgatroyd,Singer/Rapper,United States,43,25,6,18,6.0,19,7.0,21.0,7.0,22.0,7.0,22.0,7.0,26.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,9,Male,False,,0
-Nikki Bella,Artem Chigvintsev,Athlete,United States,33,25,7,20,7.0,20,7.0,21.0,8.0,24.0,9.0,27.0,9.0,36.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,8,Female,False,,0
-Vanessa Lachey,Maksim Chmerkoskiy,TV Personality,Philippines,36,25,7,21,8.0,24,8.0,23.0,8.0,24.0,8.0,24.0,9.0,36.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,Female,False,,0
-Terrell Owens,Cheryl Burke,Athlete,United States,43,25,5,15,7.0,20,7.0,21.0,8.0,24.0,8.0,25.0,9.0,37.0,8.0,25.0,9.0,26.0,,0.0,,0.0,,,Eliminated Week 8,6,Male,False,,0
-Victoria Arlen,Valentin Chmerkovskiy,Athlete,United States,22,25,6,19,7.0,22,7.0,22.0,9.0,27.0,9.0,27.0,8.0,31.0,9.0,27.0,8.0,24.0,9.0,28.0,,0.0,,,Eliminated Week 9,5,Female,False,,0
-Drew Scott,Emma Slater,TV Personality,Canada,39,25,5,16,7.0,21,8.0,23.0,8.0,24.0,8.0,25.0,8.0,30.0,9.0,27.0,8.0,24.0,8.0,24.0,9.0,38.0,,,Eliminated Week 10,4,Male,True,,0
-Frankie Muniz,Witney Carson,Actor/Actress,United States,31,25,6,19,8.0,24,7.0,21.0,8.0,24.0,10.0,29.0,8.0,31.0,10.0,30.0,9.0,27.0,9.0,26.0,10.0,38.0,,,3rd Place,3,Male,True,,0
-Lindsey Stirling,Mark Ballas,Musician,United States,31,25,7,22,8.0,23,9.0,27.0,9.0,26.0,9.0,28.0,10.0,40.0,9.0,27.0,9.0,27.0,10.0,29.0,10.0,40.0,,,2nd Place,2,Female,True,,0
-Jordan Fisher,Lindsay Arnold,Actor/Actress,United States,23,25,7,22,8.0,24,8.0,25.0,10.0,29.0,10.0,30.0,10.0,39.0,10.0,30.0,10.0,30.0,10.0,29.0,10.0,40.0,,,1st Place,1,Male,True,,0
-Jamie Anderson,Artem Chigvintsev,Athlete,United States,27,26,6,19,,0,,0.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 1,10,Female,False,,0
-Johnny Damon,Emma Slater,Athlete,United States,44,26,6,18,,0,,0.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 1,9,Male,False,,0
-Kareem Abdul-Jabbar,Lindsay Arnold,Athlete,United States,71,26,6,17,7.0,26,,0.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 2,8,Male,False,,0
-Arike Ogunbowale,Gleb Savchenko,Athlete,United States,21,26,7,20,8.0,33,,0.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 2,7,Female,False,,0
-Jennie Finch Daigle,Keo Motsepe,Athlete,United States,37,26,7,21,7.0,26,7.0,29.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 3,6,Female,False,,0
-Chris Mazdzer,Witney Carson,Athlete,United States,29,26,7,21,8.0,33,8.0,33.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 3,5,Male,False,,0
-Mirai Nagasu,Alan Bersten,Athlete,United States,25,26,8,23,9.0,37,9.0,35.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 3,4,Female,False,,0
-Tonya Harding,Sasha Farber,Athlete,United States,47,26,8,23,8.0,33,8.0,33.0,9.0,28.0,,,,,,,,,,,,,,,3rd Place,3,Female,True,,0
-Josh Norman,Sharna Burgess,Athlete,United States,30,26,8,24,8.0,30,9.0,36.0,10.0,29.0,,,,,,,,,,,,,,,2nd Place,2,Male,True,,0
-Adam Rippon,Jenna Johnson,Athlete,United States,28,26,8,24,9.0,37,10.0,39.0,10.0,29.0,,,,,,,,,,,,,,,1st Place,1,Male,True,,0
-Nikki Glaser,Gleb Savchenko,Comedian,United States,34,27,6,18,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 1,13,Female,False,,0
-Danelle Umstead,Artem Chigvintsev,Athlete,United States,46,27,6,18,6.0,19,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 2,12,Female,False,,0
-Nancy McKeon,Valentin Chmerkovskiy,Actor/Actress,United States,52,27,7,20,7.0,21,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 3,11,Female,False,,0
-Tinashe,Brandon Armstrong,Singer/Rapper,United States,25,27,8,23,9.0,26,9.0,27.0,9.0,26.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 4,10,Female,False,,1
-Mary Lou Retton,Sasha Farber,Athlete,United States,50,27,7,20,8.0,23,8.0,24.0,9.0,26.0,8.0,25.0,8.0,24.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 6,9,Female,False,,0
-John Schneider,Emma Slater,Actor/Actress,United States,58,27,6,18,7.0,22,7.0,21.0,7.0,21.0,8.0,24.0,6.0,19.0,8.0,25.0,,0.0,,0.0,,,,,Eliminated Week 7,8,Male,False,,0
-DeMarcus Ware,Lindsay Arnold,Athlete,United States,36,27,8,23,8.0,24,9.0,26.0,7.0,22.0,9.0,26.0,9.0,26.0,9.0,27.0,,0.0,,0.0,,,,,Eliminated Week 7,7,Male,False,,0
-Joe Amabile,Jenna Johnson,TV Personality,United States,32,27,5,14,6.0,18,6.0,18.0,5.0,15.0,6.0,17.0,7.0,22.0,7.0,21.0,8.0,23.0,,0.0,,,,,Eliminated Week 8,6,Male,False,,0
-Juan Pablo Di Pace,Cheryl Burke,Actor/Actress,Argentina,39,27,7,22,9.0,26,10.0,30.0,8.0,24.0,10.0,29.0,10.0,30.0,10.0,30.0,10.0,30.0,,0.0,,,,,Eliminated Week 8,5,Male,False,,0
-Alexis Ren,Alan Bersten,Social Media Personality,United States,21,27,7,22,8.0,25,9.0,26.0,8.0,25.0,10.0,29.0,9.0,27.0,10.0,29.0,10.0,29.0,10.0,29.0,,,,,4th Place,4,Female,True,,1
-Evanna Lynch,Keo Motsepe,Actor/Actress,Ireland,27,27,6,18,8.0,24,9.0,27.0,8.0,24.0,8.0,24.0,10.0,29.0,10.0,30.0,10.0,29.0,10.0,30.0,,,,,3rd Place,3,Female,True,,0
-Milo Manheim,Witney Carson,Actor/Actress,United States,17,27,7,20,9.0,26,9.0,27.0,10.0,29.0,9.0,27.0,10.0,30.0,10.0,29.0,9.0,28.0,10.0,30.0,,,,,2nd Place,2,Male,True,,0
-Bobby Bones,Sharna Burgess,Radio Personality,United States,38,27,7,20,7.0,20,8.0,23.0,7.0,20.0,7.0,21.0,7.0,22.0,8.0,24.0,8.0,23.0,9.0,27.0,,,,,1st Place,1,Male,True,,0
-Mary Wilson,Brandon Armstrong,Singer/Rapper,United States,75,28,6,17,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,12,Female,False,,0
-Ray Lewis,Cheryl Burke,Athlete,United States,44,28,5,15,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Withdrew,11,Male,False,,0
-Lamar Odom,Peta Murgatroyd,Athlete,United States,39,28,4,11,4.0,12,4.0,12.0,5.0,20.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,Male,False,,0
-Sailor Brinkley-Cook,Valentin Chmerkovskiy,Model,United States,21,28,6,18,6.0,18,8.0,23.0,8.0,31.0,8.0,24.0,9.0,27.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,Female,False,,0
-Karamo Brown,Jenna Johnson,TV Personality,United States,38,28,6,17,6.0,19,5.0,16.0,7.0,28.0,7.0,21.0,8.0,25.0,8.0,25.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,Male,False,,0
-Kate Flannery,Pasha Pashkov,Actor/Actress,United States,55,28,5,15,7.0,21,8.0,24.0,7.0,26.0,8.0,24.0,9.0,27.0,8.0,24.0,8.0,24.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,Female,False,,0
-Sean Spicer,Lindsay Arnold,Politician,United States,48,28,4,12,5.0,16,5.0,15.0,5.0,21.0,6.0,19.0,7.0,21.0,6.0,18.0,7.0,20.0,6.0,25.0,,0.0,,0.0,Eliminated Week 9,6,Male,False,,0
-James Van Der Beek,Emma Slater,Actor/Actress,United States,42,28,7,21,7.0,20,8.0,23.0,7.0,28.0,9.0,26.0,9.0,27.0,9.0,27.0,10.0,30.0,9.0,36.0,9.0,26.0,,0.0,Eliminated Week 10,5,Male,False,,0
-Lauren Alaina,Gleb Savchenko,Singer/Rapper,United States,24,28,6,19,6.0,19,7.0,20.0,8.0,32.0,8.0,23.0,9.0,26.0,9.0,27.0,8.0,24.0,9.0,35.0,9.0,27.0,10.0,29.0,4th Place,4,Female,True,,0
-Ally Brooke,Sasha Farber,Singer/Rapper,United States,26,28,5,16,7.0,20,8.0,24.0,8.0,32.0,9.0,27.0,8.0,25.0,9.0,27.0,10.0,30.0,10.0,40.0,10.0,30.0,10.0,30.0,3rd Place,3,Female,True,,0
-Kel Mitchell,Witney Carson,Actor/Actress,United States,41,28,5,16,7.0,20,7.0,20.0,8.0,32.0,9.0,26.0,9.0,26.0,9.0,27.0,9.0,28.0,9.0,37.0,10.0,29.0,10.0,30.0,2nd Place,2,Male,True,,0
-Hannah Brown,Alan Bersten,TV Personality,United States,24,28,7,20,8.0,24,7.0,21.0,8.0,32.0,8.0,25.0,8.0,24.0,8.0,25.0,10.0,29.0,9.0,36.0,9.0,27.0,10.0,29.0,1st Place,1,Female,True,,1
-Charles Oakley,Emma Slater,Athlete,United States,56,29,4,12,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,15,Male,False,,0
-Carole Baskin,Pasha Pashkov,TV Personality,United States,59,29,4,11,5.0,16,4.0,12.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,14,Female,False,,0
-Anne Heche,Keo Motsepe,Actor/Actress,United States,51,29,6,18,6.0,18,5.0,15.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,13,Female,False,,0
-Jesse Metcalfe,Sharna Burgess,Actor/Actress,United States,41,29,6,18,7.0,20,7.0,20.0,7.0,21.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 5,12,Male,False,,0
-Veron Davis,Peta Murgatroyd,Athlete,United States,36,29,6,17,6.0,18,7.0,22.0,7.0,22.0,7.0,21.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,11,Male,False,,0
-Monica Aldama,Valentin Chmerkovskiy,TV Personality,United States,48,29,6,19,5.0,16,7.0,21.0,8.0,24.0,9.0,26.0,9.0,27.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,10,Female,False,,0
-Jeannie Mai,Brandon Armstrong,TV Personality,United States,41,29,6,18,6.0,18,7.0,22.0,7.0,21.0,8.0,24.0,8.0,25.0,8.0,25.0,,0.0,,0.0,,0.0,,0.0,Withdrew,9,Female,False,,0
-Chrishell Stause,Gleb Savchenko,Actor/Actress,United States,39,29,4,13,6.0,18,7.0,22.0,7.0,22.0,6.0,19.0,8.0,24.0,9.0,26.0,8.0,24.0,,0.0,,0.0,,0.0,Eliminated Week 8,8,Female,False,,0
-AJ McLean,Cheryl Burke,Singer/Rapper,United States,42,29,6,18,6.0,19,7.0,21.0,8.0,24.0,8.0,24.0,9.0,27.0,9.0,26.0,8.0,24.0,8.0,23.0,,0.0,,0.0,Eliminated Week 9,7,Male,False,,0
-Johnny Weir,Britt Stewart,Athlete,United States,36,29,6,18,6.0,18,8.0,24.0,8.0,24.0,10.0,29.0,7.0,22.0,9.0,27.0,9.0,27.0,10.0,30.0,10.0,29.0,,0.0,Eliminated Week 10,6,Male,False,,0
-Skai Jackson,Alan Bersten,Actor/Actress,United States,18,29,7,21,5.0,15,6.0,18.0,9.0,28.0,8.0,24.0,6.0,18.0,9.0,27.0,8.0,25.0,9.0,27.0,10.0,29.0,,0.0,Eliminated Week 10,5,Female,False,,0
-Justina Machado,Sasha Farber,Actor/Actress,United States,48,29,7,21,7.0,21,6.0,19.0,8.0,24.0,8.0,24.0,9.0,27.0,9.0,26.0,9.0,27.0,8.0,24.0,10.0,29.0,10.0,30.0,4th Place,4,Female,True,,0
-Nelly,Daniella Karagach,Singer/Rapper,United States,45,29,5,16,6.0,18,6.0,18.0,7.0,21.0,8.0,24.0,8.0,24.0,9.0,27.0,7.0,21.0,8.0,24.0,9.0,28.0,10.0,29.0,3rd Place,3,Male,True,,0
-Nev Schulman,Jenna Johnson,Producer,United States,35,29,7,20,7.0,21,8.0,24.0,8.0,24.0,9.0,26.0,9.0,26.0,10.0,30.0,9.0,27.0,9.0,27.0,10.0,30.0,10.0,30.0,2nd Place,2,Male,True,,0
-Kaitlyn Bristowe,Artem Chigvintsev,TV Personality,Canada,35,29,7,20,7.0,22,8.0,23.0,8.0,25.0,9.0,27.0,9.0,27.0,8.0,24.0,8.0,25.0,10.0,30.0,10.0,30.0,10.0,30.0,1st Place,1,Female,True,,1
-Martin Kove,Britt Stewart,Actor/Actress,United States,75,30,3,10,4.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,15,Male,False,,0
-Christine Chiu,Pasha Pashkov,TV Personality,Taiwan,38,30,6,19,6.0,24,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,14,Female,False,,0
-Brian Austin Green,Sharna Burgess,Actor/Actress,United States,48,30,6,18,6.0,23,6.0,19.0,7.0,26.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,13,Male,False,,0
-Matt James,Lindsay Arnold,Athlete,United States,29,30,6,18,6.0,22,7.0,20.0,7.0,29.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,12,Male,False,,0
-Melanie C,Gleb Savchenko,Singer/Rapper,England,47,30,7,20,8.0,30,7.0,22.0,8.0,33.0,9.0,36.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,11,Female,False,,0
-Kenya Moore,Brandon Armstrong,TV Personality,United States,50,30,6,19,6.0,24,7.0,21.0,7.0,30.0,9.0,36.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,10,Female,False,,0
-"Mike ""The Miz"" Mizanin",Witney Carson,Athlete,United States,40,30,6,18,7.0,26,7.0,22.0,8.0,33.0,8.0,32.0,9.0,34.0,8.0,32.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,9,Male,False,,0
-Olivia Jade,Valentin Chmerkovskiy,Social Media Personality,United States,21,30,6,19,7.0,27,8.0,24.0,9.0,35.0,9.0,36.0,9.0,36.0,10.0,38.0,9.0,36.0,,0.0,,0.0,,,Eliminated Week 8,8,Female,False,,0
-Jimmie Allen,Emma Slater,Singer/Rapper,United States,36,30,6,17,7.0,27,7.0,20.0,8.0,33.0,9.0,34.0,10.0,38.0,10.0,38.0,8.0,32.0,,0.0,,0.0,,,Eliminated Week 8,7,Male,False,,0
-Melora Hardin,Artem Chigvintsev,Actor/Actress,United States,54,30,7,20,7.0,27,8.0,23.0,9.0,37.0,9.0,36.0,9.0,34.0,9.0,36.0,10.0,40.0,9.0,36.0,,0.0,,,Eliminated Week 9,6,Female,False,,1
-Suni Lee,Sasha Farber,Athlete,United States,18,30,7,21,7.0,28,7.0,21.0,9.0,34.0,9.0,36.0,9.0,36.0,8.0,33.0,10.0,40.0,9.0,38.0,,0.0,,,Eliminated Week 9,5,Female,False,,0
-Amanda Kloots,Alan Bersten,TV Personality,United States,39,30,7,21,8.0,32,8.0,24.0,9.0,34.0,10.0,39.0,10.0,38.0,8.0,33.0,10.0,40.0,10.0,40.0,10.0,39.0,,,4th Place,4,Female,True,,1
-Cody Rigsby,Cheryl Burke,Fitness Instructor,United States,34,30,6,18,6.0,24,6.0,18.0,7.0,29.0,8.0,32.0,9.0,36.0,9.0,34.0,10.0,38.0,9.0,36.0,10.0,38.0,,,3rd Place,3,Male,True,,0
-JoJo Siwa,Jenna Johnson,Social Media Personality,United States,18,30,7,22,8.0,31,8.0,24.0,9.0,35.0,10.0,40.0,10.0,40.0,10.0,39.0,10.0,39.0,10.0,40.0,10.0,40.0,,,2nd Place,2,Female,True,,1
-Iman Shumpert,Daniella Karagach,Athlete,United States,31,30,5,16,6.0,25,6.0,19.0,8.0,32.0,7.0,28.0,10.0,40.0,8.0,32.0,9.0,35.0,9.0,38.0,10.0,40.0,,,1st Place,1,Male,True,,0
-Jason Lewis,Peta Murgatroyd,Actor/Actress,United States,51,31,4,13,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,16,Male,False,,0
-Teresa Giudice,Pasha Pashkov,TV Personality,United States,50,31,5,15,6.0,23,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,15,Female,False,,0
-Cheryl Ladd,Louis van Amstel,Actor/Actress,United States,71,31,5,16,5.0,21,6.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,14,Female,False,,0
-Sam Champion,Cheryl Burke,News Anchor,United States,61,31,5,15,7.0,26,6.0,25.0,6.0,25.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,13,Male,False,,0
-Selma Blair,Sasha Farber,Actor/Actress,United States,50,31,7,21,7.0,28,7.0,28.0,8.0,32.0,10.0,40.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,12,Female,False,,0
-Joseph Baena,Daniella Karagach,Actor/Actress,United States,24,31,6,17,6.0,24,7.0,29.0,7.0,28.0,8.0,33.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,11,Male,False,,0
-Jessie James Decker,Alan Bersten,Singer/Rapper,Italy,34,31,5,15,6.0,25,7.0,26.0,8.0,31.0,8.0,31.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,10,Female,False,,0
-Jordin Sparks,Brandon Armstrong,Singer/Rapper,United States,32,31,6,19,7.0,27,7.0,29.0,9.0,34.0,9.0,34.0,9.0,34.0,9.0,36.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,9,Female,False,,0
-Heidi D'Amelio,Artem Chigvintsev,Social Media Personality,United States,50,31,6,18,7.0,28,8.0,32.0,9.0,34.0,9.0,35.0,9.0,36.0,9.0,37.0,9.0,35.0,,0.0,,0.0,,,Eliminated Week 8,8,Female,False,,1
-Vinny Guadagnino,Koko Iwasaki,TV Personality,United States,34,31,4,13,7.0,27,6.0,23.0,7.0,29.0,8.0,30.0,7.0,28.0,8.0,30.0,7.0,29.0,,0.0,,0.0,,,Eliminated Week 8,7,Male,False,,0
-Trevor Donovan,Emma Slater,Actor/Actress,United States,39,31,5,15,8.0,30,7.0,27.0,7.0,28.0,8.0,32.0,9.0,34.0,10.0,39.0,9.0,34.0,8.0,33.0,,0.0,,,Eliminated Week 9,6,Male,False,,0
-Daniel Durant,Britt Stewart,Actor/Actress,United States,32,31,7,20,7.0,29,8.0,31.0,7.0,29.0,8.0,33.0,9.0,34.0,9.0,34.0,10.0,39.0,9.0,35.0,,0.0,,,Eliminated Week 9,5,Male,False,,0
-Shangela,Gleb Savchenko,TV Personality,United States,40,31,7,21,7.0,28,8.0,30.0,8.0,32.0,8.0,34.0,9.0,36.0,10.0,40.0,9.0,37.0,9.0,37.0,10.0,38.0,,,4th Place,4,Male,True,,0
-Wayne Brady,Witney Carson,Comedian,United States,50,31,7,21,8.0,32,8.0,33.0,9.0,36.0,10.0,39.0,9.0,34.0,9.0,37.0,10.0,40.0,9.0,37.0,10.0,38.0,,,3rd Place,3,Male,True,,0
-Gabby Windey,Valentin Chmerkovskiy,TV Personality,United States,31,31,7,21,8.0,32,8.0,33.0,9.0,36.0,10.0,38.0,9.0,37.0,10.0,38.0,10.0,40.0,10.0,40.0,10.0,40.0,,,2nd Place,2,Female,True,,0
-Charli D'Amelio,Mark Ballas,Social Media Personality,United States,18,31,8,24,8.0,32,8.0,33.0,9.0,36.0,10.0,39.0,10.0,40.0,10.0,39.0,10.0,40.0,10.0,40.0,10.0,40.0,,,1st Place,1,Female,True,,1
-Matt Walsh,Koko Iwasaki,Comedian,United States,58,32,4,12,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 1,14,Male,False,,0
-Jamie Lynn Spears,Alan Bersten,Actor/Actress,United States,32,32,5,15,5.0,16,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,13,Female,False,,0
-Tyson Beckford,Jenna Johnson,Model,United States,52,32,4,12,6.0,18,5.0,20.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,12,Male,False,,0
-Adrian Peterson,Britt Stewart,Athlete,United States,38,32,6,18,5.0,15,6.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,11,Male,False,,0
-Mira Sorvino,Gleb Savchenko,Actor/Actress,United States,55,32,6,17,6.0,18,7.0,26.0,7.0,21.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 5,10,Female,False,,0
-Mauricio Umansky,Emma Slater,TV Personality,Mexico,53,32,5,15,4.0,12,6.0,23.0,6.0,19.0,8.0,24.0,8.0,31.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,Male,False,,0
-Lele Pons,Brandon Armstrong,Social Media Personality,Venezuela,27,32,6,19,7.0,21,7.0,27.0,7.0,22.0,8.0,24.0,8.0,33.0,8.0,33.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,Female,False,,0
-Barry Williams,Peta Murgatroyd,Actor/Actress,United States,68,32,5,16,5.0,15,6.0,25.0,6.0,18.0,8.0,24.0,8.0,31.0,7.0,28.0,8.0,32.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,Male,False,,0
-Harry Jowsey,Rylee Arnold,TV Personality,Australia,26,32,4,12,5.0,15,6.0,24.0,7.0,21.0,6.0,18.0,7.0,28.0,6.0,24.0,7.0,28.0,8.0,30.0,,0.0,,0.0,Eliminated Week 9,6,Male,False,,0
-Alyson Hannigan,Sasha Farber,Actor/Actress,United States,49,32,4,13,6.0,19,6.0,24.0,6.0,18.0,7.0,21.0,7.0,29.0,8.0,33.0,8.0,33.0,7.0,29.0,9.0,26.0,9.0,27.0,5th Place,5,Female,True,,0
-Charity Lawson,Artem Chigvintsev,TV Personality,United States,27,32,7,22,7.0,21,8.0,32.0,8.0,24.0,9.0,28.0,9.0,35.0,8.0,32.0,9.0,36.0,10.0,38.0,10.0,30.0,10.0,30.0,4th Place,4,Female,True,,0
-Ariana Madix,Pasha Pashkov,TV Personality,United States,38,32,7,21,7.0,20,9.0,34.0,8.0,25.0,8.0,24.0,9.0,37.0,9.0,37.0,10.0,39.0,9.0,37.0,10.0,29.0,10.0,30.0,3rd Place,3,Female,True,,1
-Jason Mraz,Daniella Karagach,Singer/Rapper,United States,46,32,7,21,8.0,24,9.0,34.0,8.0,24.0,9.0,27.0,9.0,36.0,9.0,35.0,8.0,33.0,10.0,40.0,10.0,29.0,10.0,30.0,2nd Place,2,Male,True,,0
-Xochitl Gomez,Valentin Chmerkovskiy,Actor/Actress,United States,17,32,6,18,8.0,24,8.0,32.0,9.0,27.0,9.0,28.0,9.0,37.0,9.0,34.0,10.0,40.0,10.0,38.0,10.0,30.0,10.0,30.0,1st Place,1,Female,True,,0
-Joey Graziadei,Jenna Johnson,TV Personality,United States,29,33,7,21,7.0,22,9.0,34.0,9.0,36.0,9.0,36.0,8.0,25.0,10.0,29.0,9.0,28.0,9.0,30.0,10.0,30.0,,,1st Place,1,Male,True,,0
-Ilona Maher,Alan Bersten,Athlete,United States,28,33,6,18,7.0,21,7.0,20.0,8.0,24.0,8.0,24.0,9.0,27.0,8.0,24.0,9.0,29.0,10.0,29.0,10.0,30.0,,,2nd Place,2,Female,True,,0
-Chandler Kinney,Brandon Armstrong,Actor/Actress,United States,24,33,8,23,8.0,24,9.0,36.0,8.0,33.0,9.0,35.0,10.0,29.0,10.0,29.0,10.0,30.0,10.0,29.0,10.0,30.0,,,3rd Place,3,Female,True,,1
-Stephen Nedoroscik,Rylee Arnold,Athlete,United States,25,33,7,21,7.0,22,8.0,32.0,8.0,33.0,9.0,33.0,8.0,24.0,9.0,29.0,9.0,30.0,9.0,29.0,10.0,30.0,,,4th Place,4,Male,True,,0
-Danny Amendola,Witney Carson,Athlete,United States,38,33,7,20,7.0,21,8.0,30.0,8.0,30.0,9.0,36.0,9.0,27.0,10.0,28.0,9.0,27.0,9.0,27.0,10.0,29.0,,,5th Place,5,Male,True,,0
-Dwight Howard,Daniella Karagach,Athlete,United States,38,33,8,22,8.0,22,6.0,23.0,8.0,29.0,8.0,29.0,8.0,24.0,10.0,28.0,9.0,26.0,,,,,,,Eliminated Week 8,6,Male,False,,0
-Phaedra Parks,Val Chmerkovskiy,TV Personality,United States,50,33,7,19,7.0,21,8.0,30.0,7.0,26.0,8.0,32.0,8.0,24.0,,,,,,,,,,,Eliminated Week 6,8,Female,False,,0
-Jenn Tran,Sasha Farber,TV Personality,United States,26,33,7,19,7.0,19,8.0,31.0,8.0,31.0,8.0,32.0,9.0,27.0,10.0,28.0,,,,,,,,,Eliminated Week 7,7,Female,False,,0
-Brooks Nader,Gleb Savchenko,Model,United States,27,33,6,18,7.0,20,7.0,28.0,9.0,33.0,8.0,32.0,,,,,,,,,,,,,Eliminated Week 5,9,Female,False,,0
-Reginald VelJohnson,Emma Slater,Actor/Actress,United States,72,33,6,16,5.0,15,6.0,21.0,6.0,21.0,,,,,,,,,,,,,,,Eliminated Week 4,10,Male,False,,0
-Tori Spelling,Pasha Pashkov,Actor/Actress,United States,51,33,6,17,7.0,19,,,,,,,,,,,,,,,,,,,Eliminated Week 2,12,Female,False,,0
-Eric Roberts,Britt Stewart,Actor/Actress,United States,68,33,5,15,5.0,15,6.0,24.0,6.0,22.0,,,,,,,,,,,,,,,Eliminated Week 4,10,Male,False,,0
-Anna Delvey,Ezra Sosa,TV Personality,Germany,33,33,6,18,6.0,17,,,,,,,,,,,,,,,,,,,Eliminated Week 2,12,Female,False,,0
-Robert Irwin,Witney Carson,TV Personality,Australia,21,34,8,15,8.0,22,8.0,22.0,8.0,22.0,9.0,35.0,9.0,36.0,10.0,38.0,10.0,38.0,10.0,40.0,10.0,30.0,10.0,30.0,1st Place,1,Male,True,,0
-Alix Earle,Val Chmerkovskiy,Social Media Personality,United States,24,34,7,13,7.0,21,8.0,23.0,8.0,24.0,9.0,35.0,9.0,35.0,10.0,39.0,10.0,39.0,10.0,40.0,10.0,30.0,10.0,30.0,2nd Place,2,Female,True,,0
-Jordan Chiles,Ezra Sosa,Athlete,United States,24,34,5,10,8.0,22,8.0,24.0,8.0,24.0,8.0,32.0,10.0,39.0,9.0,34.0,10.0,40.0,10.0,37.0,10.0,30.0,10.0,30.0,3rd Place,3,Female,True,,0
-Dylan Efron,Daniella Karagach,TV Personality,United States,33,34,5,10,7.0,20,8.0,23.0,8.0,23.0,9.0,36.0,8.0,32.0,9.0,35.0,10.0,40.0,10.0,40.0,10.0,28.0,10.0,30.0,4th Place,4,Male,True,,0
-Elaine Hendrix,Alan Bersten,Actor/Actress,United States,54,34,6,12,7.0,21,7.0,21.0,8.0,24.0,8.0,30.0,9.0,36.0,8.0,32.0,10.0,38.0,9.0,36.0,10.0,30.0,10.0,30.0,5th Place,5,Female,True,,1
-Whitney Leavitt,Mark Ballas,TV Personality,United States,32,34,8,15,8.0,22,8.0,24.0,9.0,25.0,9.0,33.0,10.0,39.0,10.0,37.0,10.0,40.0,10.0,40.0,10.0,29.0,,,Eliminated Week 10,6,Female,False,,1
-Andy Richter,Emma Slater,Comedian,United States,58,34,5,9,6.0,16,6.0,18.0,6.0,18.0,6.0,24.0,7.0,27.0,7.0,28.0,10.0,38.0,8.0,29.0,,,,,Eliminated Week 9,7,Male,False,,0
-Danielle Fishel,Pasha Pashkov,Actor/Actress,United States,44,34,6,12,7.0,19,7.0,21.0,7.0,21.0,8.0,29.0,9.0,36.0,9.0,33.0,10.0,40.0,,,,,,,Eliminated Week 8,8,Female,False,,0
-Jen Affleck,Jan Ravnik,TV Personality,United States,26,34,6,12,8.0,22,7.0,19.0,8.0,23.0,8.0,29.0,8.0,32.0,8.0,32.0,,,,,,,,,Eliminated Week 7,9,Female,False,,0
-Scott Hoying,Rylee Arnold,Singer/Rapper,United States,33,34,5,10,6.0,18,8.0,22.0,7.0,21.0,8.0,30.0,7.0,28.0,,,,,,,,,,,Eliminated Week 6,10,Male,False,,0
-Hilaria Baldwin,Gleb Savchenko,Fitness Instructor,United States,41,34,7,14,7.0,21,8.0,22.0,8.0,23.0,,,,,,,,,,,,,,,Eliminated Week 4,11,Female,False,,1
-Lauren Jauregui,Brandon Armstrong,Singer/Rapper,United States,29,34,7,13,7.0,21,6.0,18.0,,,,,,,,,,,,,,,,,Eliminated Week 3,12,Female,False,,0
-Baron Davis,Britt Stewart,Athlete,United States,46,34,5,10,6.0,18,,,,,,,,,,,,,,,,,,,Eliminated Week 2,13,Male,False,,0
-Corey Feldman,Jenna Johnson,Actor/Actress,United States,54,34,5,9,5.0,15,,,,,,,,,,,,,,,,,,,Eliminated Week 2,13,Male,False,,0
+Trista Sutter,Louis van Amstel,TV Personality,United States,32,1,6,18,6.0,19,,0.0,,0.0,,0.0,,0.0,,,,,,,,,,,Eliminated Week 2,6,0,0,,0
+Evander Holyfield,Edyta Sliwinska,Athlete,United States,42,1,6,18,5.0,14,4.0,13.0,,0.0,,0.0,,0.0,,,,,,,,,,,Eliminated Week 3,5,1,0,,0
+Rachel Hunter,Jonathan Roberts,Model,New Zealand,35,1,7,20,8.0,24,9.0,26.0,8.0,25.0,,0.0,,0.0,,,,,,,,,,,Eliminated Week 4,4,0,0,,0
+Joey McIntyre,Ashly DelGrosso,Singer/Rapper,United States,32,1,7,20,7.0,21,7.0,22.0,7.0,20.0,8.0,23.0,,0.0,,,,,,,,,,,3rd Place,3,1,0,,0
+John O'Hurley,Charlotte Jorgensen,Actor/Actress,United States,50,1,7,20,9.0,26,8.0,24.0,7.0,21.0,9.0,27.0,9.0,27.0,,,,,,,,,,,2nd Place,2,1,1,,0
+Kelly Monaco,Alec Mazo,Actor/Actress,United States,29,1,4,13,6.0,17,7.0,21.0,9.0,26.0,8.0,24.0,9.0,28.0,,,,,,,,,,,1st Place,1,0,1,,0
+Kenny Mayne,Andrea Hale,Sports Broadcaster,United States,46,2,4,13,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 1,10,1,0,,0
+Tatum O'Neal,Nick Kosovich,Actor/Actress,United States,42,2,8,23,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 2,9,0,0,,0
+Giselle Fernandez,Jonathan Roberts,News Anchor,Mexico,44,2,8,23,8.0,24,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 3,8,0,0,,0
+Master P,Ashly DelGrosso,Singer/Rapper,United States,35,2,4,12,5.0,16,5.0,14.0,3.0,8.0,,0.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 4,7,1,0,,0
+Tia Carrere,Maksim Chmerkoskiy,Actor/Actress,United States,39,2,7,20,7.0,22,9.0,26.0,8.0,25.0,7.0,22.0,,0.0,,0.0,,0.0,,,,,,,Eliminated Week 5,6,0,0,,0
+George Hamilton,Edyta Sliwinska,Actor/Actress,United States,66,2,6,18,7.0,22,7.0,22.0,7.0,21.0,8.0,24.0,8.0,23.0,,0.0,,0.0,,,,,,,Eliminated Week 6,5,1,0,,0
+Lisa Rinna,Louis van Amstel,Actor/Actress,United States,42,2,6,19,7.0,20,8.0,25.0,9.0,26.0,8.0,25.0,9.0,27.0,9.0,27.0,,0.0,,,,,,,Eliminated Week 7,4,0,0,,0
+Stacy Keibler,Tony Dovolani,Athlete,United States,26,2,7,22,10.0,29,9.0,27.0,9.0,26.0,10.0,30.0,10.0,30.0,9.0,28.0,10.0,29.0,,,,,,,3rd Place,3,0,1,,1
+Jerry Rice,Anna Trebunskaya,Athlete,United States,43,2,7,21,8.0,23,6.0,19.0,8.0,24.0,8.0,23.0,8.0,23.0,7.0,21.0,9.0,27.0,,,,,,,2nd Place,2,1,1,,0
+Drew Lachey,Cheryl Burke,Singer/Rapper,United States,29,2,8,24,9.0,27,9.0,27.0,9.0,28.0,9.0,27.0,10.0,30.0,9.0,28.0,10.0,29.0,,,,,,,1st Place,1,1,1,,0
+Tucker Carlson,Elena Grinenko,TV Personality,United States,37,3,4,12,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,11,1,0,,0
+Shanna Moakler,Jesse DeSoto,Model,United States,31,3,6,18,7.0,22,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,10,0,0,,0
+Harry Hamlin,Ashly DelGrosso,Actor/Actress,United States,54,3,6,17,7.0,21,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,9,1,0,,0
+Vivica A. Fox,Nick Kosovich,Actor/Actress,United States,42,3,7,22,8.0,24,9.0,27.0,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,8,0,0,,0
+Willa Ford,Maksim Chmerkoskiy,Singer/Rapper,United States,25,3,7,22,8.0,23,7.0,22.0,9.0,28.0,9.0,27.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,7,0,0,,0
+Sara Evans,Tony Dovolani,Singer/Rapper,United States,35,3,5,15,7.0,21,8.0,25.0,7.0,20.0,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,6,0,0,,0
+Jerry Springer,Kym Johnson,TV Personality,England,62,3,5,16,6.0,19,7.0,21.0,7.0,22.0,8.0,24.0,6.0,18.0,8.0,23.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,5,1,0,,0
+Monique Coleman,Louis van Amstel,Actor/Actress,United States,25,3,6,19,9.0,26,9.0,27.0,8.0,24.0,9.0,27.0,8.0,23.0,9.0,27.0,9.0,27.0,,0.0,,0.0,,,Eliminated Week 8,4,0,0,,0
+Joey Lawrence,Edyta Sliwinska,Actor/Actress,United States,30,3,7,21,10.0,29,7.0,22.0,9.0,27.0,8.0,25.0,8.0,24.0,10.0,29.0,9.0,27.0,10.0,30.0,,0.0,,,3rd Place,3,1,0,,0
+Mario Lopez,Karina Smirnoff,Actor/Actress,United States,32,3,9,26,7.0,21,7.0,22.0,10.0,29.0,9.0,27.0,9.0,28.0,9.0,28.0,10.0,29.0,10.0,30.0,10.0,30.0,,,2nd Place,2,1,1,,1
+Emmitt Smith,Cheryl Burke,Athlete,United States,37,3,8,24,8.0,24,6.0,19.0,8.0,24.0,9.0,27.0,8.0,25.0,10.0,29.0,9.0,27.0,10.0,30.0,10.0,30.0,,,1st Place,1,1,1,,0
+Paulina Porizkova,Alec Mazo,Model,Czechoslovakia,41,4,6,19,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,0,0,,0
+Shandi Finnessey,Brian Fortuna,Beauty Pagent,United States,28,4,6,19,7.0,20,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,0,0,,0
+Leeza Gibbons,Tony Dovolani,TV Personality,United States,50,4,5,15,7.0,21,8.0,24.0,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,0,0,,0
+Clyde Drexler,Elena Grinenko,Athlete,United States,44,4,5,16,6.0,18,5.0,16.0,5.0,15.0,4.0,13.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,1,0,,0
+Heather Mills,Jonathan Roberts,Model,England,39,4,6,18,8.0,24,8.0,24.0,8.0,23.0,7.0,21.0,8.0,23.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,0,0,,0
+John Ratzenberger,Edyta Sliwinska,Actor/Actress,United States,59,4,6,17,7.0,21,7.0,20.0,5.0,16.0,6.0,18.0,6.0,19.0,8.0,23.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,1,0,,0
+Billy Ray Cyrus,Karina Smirnoff,Singer/Rapper,United States,45,4,4,13,7.0,21,7.0,21.0,7.0,21.0,6.0,17.0,7.0,21.0,6.0,19.0,6.0,19.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Ian Ziering,Cheryl Burke,Actor/Actress,United States,42,4,7,21,7.0,22,8.0,24.0,8.0,24.0,8.0,24.0,8.0,24.0,9.0,27.0,8.0,24.0,10.0,29.0,,0.0,,,Eliminated Week 9,4,1,0,,0
+Laila Ali,Maksim Chmerkoskiy,Athlete,United States,29,4,8,23,9.0,27,7.0,21.0,7.0,21.0,9.0,28.0,9.0,28.0,10.0,30.0,9.0,27.0,10.0,30.0,9.0,28.0,,,3rd Place,3,0,1,,0
+Joey Fatone,Kym Johnson,Singer/Rapper,United States,30,4,8,24,8.0,24,8.0,24.0,9.0,28.0,8.0,25.0,9.0,27.0,10.0,30.0,9.0,28.0,10.0,30.0,10.0,29.0,,,2nd Place,2,1,1,,0
+Apolo Anton Ohno,Julianne Hough,Athlete,United States,24,4,7,21,9.0,26,8.0,23.0,9.0,26.0,10.0,30.0,9.0,28.0,9.0,27.0,10.0,29.0,10.0,30.0,10.0,29.0,,,1st Place,1,1,1,,0
+Josie Maran,Alec Mazo,Model,United States,29,5,5,16,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,12,0,0,,0
+Albert Reed,Anna Trebunskaya,Model,United States,22,5,7,21,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,1,0,,0
+Wayne Newton,Cheryl Burke,Singer/Rapper,United States,65,5,6,19,5.0,15,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,1,0,,0
+Floyd Mayweather Jr. ,Karina Smirnoff,Athlete,United States,30,5,6,18,7.0,21,7.0,21.0,8.0,23.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,1,0,,0
+Mark Cuban,Kym Johnson,TV Personality,United States,49,5,7,21,6.0,18,7.0,20.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,1,0,,0
+Sabrina Bryan,Mark Ballas,Actor/Actress,United States,23,5,9,26,9.0,26,9.0,27.0,10.0,30.0,9.0,28.0,8.0,25.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,0,0,,1
+Jane Seymour,Tony Dovolani,Actor/Actress,England,56,5,8,24,7.0,21,9.0,27.0,9.0,26.0,9.0,26.0,7.0,22.0,8.0,25.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,0,0,,1
+Cameron Mathison,Edyta Sliwinska,Actor/Actress,Canada,38,5,7,21,7.0,21,8.0,23.0,9.0,27.0,9.0,26.0,8.0,25.0,9.0,26.0,9.0,26.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Jennie Garth,Derek Hough,Actor/Actress,United States,35,5,7,21,7.0,21,9.0,26.0,9.0,27.0,8.0,25.0,9.0,27.0,9.0,27.0,8.0,25.0,10.0,29.0,,0.0,,,Eliminated Week 9,4,0,0,,0
+Marie Osmond,Jonathan Roberts,Singer/Rapper,United States,47,5,7,21,8.0,24,9.0,26.0,9.0,26.0,7.0,21.0,8.0,23.0,9.0,26.0,8.0,25.0,9.0,28.0,8.0,23.0,,,3rd Place,3,0,1,,0
+Mel B,Maksim Chmerkoskiy,Singer/Rapper,England,32,5,8,24,8.0,23,9.0,27.0,9.0,26.0,10.0,29.0,10.0,30.0,9.0,27.0,9.0,28.0,10.0,30.0,9.0,28.0,,,2nd Place,2,0,1,,0
+Helio Castroneves,Julianne Hough,Racing Driver,Brazil,32,5,8,25,9.0,27,8.0,24.0,9.0,27.0,8.0,23.0,9.0,28.0,9.0,26.0,10.0,29.0,10.0,30.0,9.0,28.0,,,1st Place,1,1,1,,0
+Penn Jillette,Kym Johnson,Magician,United States,53,6,5,16,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,1,0,,0
+Monica Seles,Jonathan Roberts,Athlete,Yugoslavia,34,6,5,15,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,0,0,,0
+Steve Guttenberg,Anna Trebunskaya,Actor/Actress,United States,49,6,6,18,5.0,16,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,1,0,,0
+Adam Carolla,Julianne Hough,Radio Personality,United States,43,6,5,15,6.0,19,7.0,21.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,1,0,,0
+Priscilla Presley,Louis van Amstel,Actor/Actress,United States,62,6,8,24,7.0,21,9.0,26.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,0,0,,0
+Marlee Matlin,Fabian Sanchez,Actor/Actress,United States,42,6,7,22,8.0,24,7.0,21.0,8.0,24.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,0,0,,0
+Shannon Elizabeth,Derek Hough,Actor/Actress,United States,34,6,7,21,8.0,24,8.0,24.0,9.0,28.0,8.0,23.0,8.0,24.0,9.0,26.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,0,0,,0
+Mario,Karina Smirnoff,Singer/Rapper,United States,21,6,8,24,9.0,26,7.0,21.0,8.0,24.0,9.0,27.0,9.0,28.0,9.0,26.0,9.0,27.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Marissa Jaret Winokur,Tony Dovolani,Actor/Actress,United States,35,6,6,18,7.0,21,6.0,19.0,8.0,24.0,8.0,24.0,9.0,26.0,9.0,26.0,8.0,25.0,9.0,26.0,,0.0,,,Eliminated Week 9,4,0,0,,0
+Cristian de la Fuente,Cheryl Burke,Actor/Actress,Chile,34,6,7,21,7.0,20,8.0,25.0,9.0,26.0,8.0,23.0,9.0,27.0,8.0,23.0,10.0,29.0,9.0,28.0,9.0,26.0,,,3rd Place,3,1,1,,0
+Jason Taylor,Edyta Sliwinska,Athlete,United States,33,6,7,22,9.0,27,8.0,23.0,10.0,29.0,9.0,27.0,8.0,24.0,9.0,28.0,9.0,26.0,9.0,28.0,10.0,29.0,,,2nd Place,2,1,1,,0
+Kristi Yamaguchi,Mark Ballas,Athlete,United States,36,6,9,27,9.0,27,9.0,27.0,10.0,29.0,10.0,29.0,10.0,30.0,9.0,27.0,9.0,28.0,10.0,29.0,10.0,30.0,,,1st Place,1,0,1,,1
+Jeffrey Ross,Edyta Sliwinska,Comedian,United States,43,7,4,12,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,13,1,0,,0
+Ted McGinley,Inna Brayer,Actor/Actress,United States,50,7,6,19,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,12,1,0,,0
+Kim Kardashian,Mark Ballas,TV Personality,United States,27,7,6,19,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,0,0,,0
+Misty May-Treanor,Maksim Chmerkoskiy,Athlete,United States,31,7,7,21,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,10,0,0,,0
+Rocco DiSpirito,Karina Smirnoff,TV Personality,United States,41,7,6,18,5.0,16,7.0,20.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,1,0,,0
+Toni Braxton,Alec Mazo,Singer/Rapper,United States,40,7,8,23,8.0,23,7.0,22.0,7.0,22.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,0,0,,0
+Cloris Leachman,Corky Ballas,Actor/Actress,United States,82,7,5,16,5.0,15,5.0,16.0,7.0,22.0,7.0,21.0,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,0,0,,0
+Susan Lucci,Tony Dovolani,Actor/Actress,United States,61,7,6,19,7.0,21,7.0,21.0,8.0,24.0,7.0,22.0,8.0,23.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,0,0,,0
+Maurice Greene,Cheryl Burke,Athlete,United States,34,7,7,20,6.0,19,8.0,24.0,7.0,20.0,9.0,27.0,7.0,21.0,8.0,25.0,8.0,24.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Cody Linley,Julianne Hough,Actor/Actress,United States,18,7,7,21,7.0,21,7.0,21.0,8.0,23.0,9.0,28.0,8.0,23.0,7.0,22.0,8.0,24.0,8.0,23.0,,0.0,,,Eliminated Week 9,4,1,0,,0
+Lance Bass,Lacey Schwimmer,Singer/Rapper,United States,29,7,7,22,7.0,20,7.0,22.0,9.0,26.0,7.0,21.0,9.0,27.0,8.0,25.0,8.0,25.0,10.0,29.0,9.0,28.0,,,3rd Place,3,1,1,,0
+Warren Sapp,Kym Johnson,Athlete,United States,35,7,7,22,8.0,24,8.0,25.0,7.0,22.0,8.0,25.0,8.0,25.0,7.0,21.0,9.0,27.0,8.0,25.0,9.0,28.0,,,2nd Place,2,1,1,,0
+Brooke Burke,Derek Hough,TV Personality,United States,37,7,8,25,8.0,24,9.0,28.0,9.0,26.0,10.0,29.0,9.0,26.0,10.0,30.0,9.0,28.0,8.0,25.0,10.0,30.0,,,1st Place,1,0,1,,0
+Belinda Carlisle,Jonathan Roberts,Singer/Rapper,United States,50,8,6,17,6.0,18,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,13,0,0,,0
+Denise Richards,Maksim Chmerkoskiy,Actor/Actress,United States,38,8,6,18,7.0,21,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,12,0,0,,0
+Holly Madison,Dmitry Chaplin,TV Personality,United States,30,8,6,18,6.0,18,6.0,17.0,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,11,0,0,,0
+Steve Wozniak,Karina Smirnoff,Entrepreneur,United States,58,8,4,13,6.0,17,3.0,10.0,4.0,12.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,1,0,,0
+David Alan Grier,Kym Johnson,Actor/Actress,United States,52,8,6,19,6.0,17,8.0,24.0,7.0,22.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 5,9,1,0,,0
+Steve-O,Lacey Schwimmer,TV Personality,England,34,8,6,17,5.0,14,5.0,15.0,5.0,15.0,6.0,18.0,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,8,1,0,,0
+Lawrence Taylor,Edyta Sliwinska,Athlete,United States,50,8,5,16,7.0,20,7.0,20.0,6.0,19.0,7.0,20.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,7,1,0,,0
+Chuck Wicks,Julianne Hough,Singer/Rapper,United States,29,8,7,20,7.0,20,8.0,23.0,7.0,22.0,8.0,23.0,8.0,23.0,9.0,27.0,9.0,26.0,,0.0,,0.0,,0.0,Eliminated Week 8,6,1,0,,0
+Lil' Kim,Derek Hough,Singer/Rapper,United States,34,8,7,21,8.0,23,8.0,25.0,9.0,27.0,9.0,26.0,9.0,28.0,9.0,26.0,9.0,28.0,9.0,26.0,,0.0,,0.0,Eliminated Week 9,5,0,0,,0
+Ty Murray,Chelsie Hightower,Athlete,United States,39,8,5,14,7.0,20,8.0,23.0,8.0,25.0,7.0,21.0,6.0,18.0,8.0,24.0,8.0,24.0,8.0,23.0,8.0,24.0,,0.0,Eliminated Week 10,4,1,0,,0
+Melissa Rycroft,Tony Dovolani,TV Personality,United States,26,8,8,23,9.0,26,9.0,27.0,10.0,29.0,8.0,25.0,9.0,27.0,10.0,29.0,7.0,21.0,10.0,29.0,9.0,28.0,10.0,29.0,3rd Place,3,0,1,,1
+Gilles Marini,Cheryl Burke,Actor/Actress,France,33,8,8,24,9.0,27,9.0,27.0,10.0,30.0,10.0,29.0,9.0,26.0,9.0,27.0,9.0,27.0,9.0,28.0,10.0,30.0,10.0,29.0,2nd Place,2,1,1,,0
+Shawn Johnson,Mark Ballas,Athlete,United States,17,8,8,23,8.0,24,9.0,27.0,8.0,25.0,9.0,26.0,9.0,26.0,9.0,28.0,9.0,27.0,9.0,28.0,9.0,28.0,10.0,30.0,1st Place,1,0,1,,0
+Ashley Hamiliton,Edyta Sliwinska,Actor/Actress,United States,34,9,5,15,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,16,1,0,,0
+Macy Gray,Jonathan Roberts,Singer/Rapper,United States,42,9,5,15,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,15,0,0,,0
+Kathy Ireland,Tony Dovolani,Model,United States,46,9,5,16,6.0,18,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,14,0,0,,0
+Tom DeLay,Cheryl Burke,Politician,United States,62,9,5,16,6.0,18,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,13,1,0,,0
+Debi Mazar,Maksim Chmerkoskiy,Actor/Actress,United States,45,9,5,16,7.0,21,6.0,17.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,12,0,0,,0
+Chuck Liddell,Anna Trebunskaya,Athlete,United States,39,9,5,16,6.0,19,6.0,17.0,6.0,17.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,11,1,0,,0
+Natalie Coughlin,Alec Mazo,Athlete,United States,27,9,6,19,7.0,21,9.0,26.0,8.0,24.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,10,0,0,,0
+Melissa Joan Hart,Mark Ballas,Actor/Actress,United States,33,9,6,18,6.0,19,6.0,19.0,9.0,28.0,8.0,23.0,7.0,20.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,9,0,0,,0
+Louie Vito,Chelsie Hightower,Athlete,United States,21,9,6,19,6.0,19,7.0,20.0,5.0,16.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,1,0,,0
+Michael Irvin,Anna Demidova,Athlete,United States,43,9,4,13,7.0,20,5.0,14.0,5.0,16.0,7.0,21.0,7.0,20.0,8.0,23.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,1,0,,0
+Mark Dacascos,Lacey Schwimmer,Actor/Actress,United States,45,9,7,21,7.0,21,6.0,18.0,7.0,22.0,9.0,26.0,9.0,26.0,6.0,19.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,1,0,,0
+Aaron Carter,Karina Smirnoff,Singer/Rapper,United States,21,9,7,22,9.0,27,7.0,21.0,6.0,18.0,8.0,24.0,8.0,25.0,10.0,29.0,8.0,25.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Joanna Krupa,Derek Hough,Model,Poland,30,9,8,24,7.0,20,8.0,23.0,9.0,26.0,8.0,24.0,9.0,26.0,9.0,27.0,9.0,26.0,9.0,27.0,,0.0,,,Eliminated Week 9,4,0,0,,0
+Kelly Osbourne,Louis van Amstel,TV Personality,England,24,9,8,23,6.0,19,7.0,20.0,8.0,23.0,8.0,24.0,7.0,20.0,8.0,24.0,9.0,26.0,9.0,26.0,8.0,25.0,,,3rd Place,3,0,1,,0
+Mya,Dmitry Chaplin,Singer/Rapper,United States,29,9,7,21,9.0,27,9.0,27.0,9.0,28.0,9.0,27.0,8.0,24.0,8.0,25.0,10.0,30.0,10.0,29.0,9.0,28.0,,,2nd Place,2,0,1,,0
+Donny Osmond,Kym Johnson,Singer/Rapper,United States,51,9,7,20,8.0,25,7.0,21.0,8.0,24.0,10.0,29.0,8.0,24.0,8.0,24.0,8.0,25.0,8.0,25.0,10.0,29.0,,,1st Place,1,1,1,,0
+Shannen Doherty,Mark Ballas,Actor/Actress,United States,38,10,6,18,7.0,20,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,0,0,,0
+Buzz Aldrin,Ashly DelGrosso,Astronaut,United States,80,10,5,14,4.0,12,4.0,13.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,1,0,,0
+Aiden Turner,Edyta Sliwinska,Actor/Actress,England,32,10,5,15,6.0,19,7.0,20.0,6.0,17.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,1,0,,0
+Kate Gosselin,Tony Dovolani,TV Personality,United States,35,10,5,16,5.0,15,5.0,15.0,5.0,16.0,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,0,0,,0
+Jake Pavelka,Chelsie Hightower,TV Personality,United States,32,10,7,20,7.0,20,7.0,21.0,6.0,19.0,8.0,23.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,1,0,,0
+Pamela Anderson,Damian Whitewood,Model,Canada,42,10,7,21,7.0,22,7.0,21.0,8.0,24.0,7.0,21.0,7.0,22.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,0,0,,0
+Niecy Nash,Louis van Amstel,Actor/Actress,United States,40,10,6,18,7.0,21,7.0,21.0,6.0,18.0,6.0,18.0,7.0,21.0,8.0,25.0,7.0,22.0,,0.0,,0.0,,,Eliminated Week 8,5,0,0,,0
+Chad Ochocinco,Cheryl Burke,Athlete,United States,32,10,6,18,5.0,16,7.0,20.0,7.0,22.0,6.0,18.0,8.0,24.0,8.0,25.0,8.0,23.0,9.0,26.0,,0.0,,,Eliminated Week 9,4,1,0,,0
+Erin Andrews,Maksim Chmerkoskiy,Sports Broadcaster,United States,32,10,7,21,8.0,23,8.0,23.0,7.0,20.0,7.0,22.0,8.0,25.0,9.0,27.0,9.0,27.0,9.0,28.0,9.0,27.0,,,3rd Place,3,0,1,,0
+Evan Lysacek,Anna Trebunskaya,Athlete,United States,24,10,8,23,8.0,24,9.0,26.0,9.0,26.0,9.0,27.0,7.0,21.0,10.0,30.0,9.0,27.0,10.0,30.0,9.0,27.0,,,2nd Place,2,1,1,,0
+Nicole Scherzinger,Derek Hough,Singer/Rapper,United States,31,10,8,25,9.0,28,8.0,23.0,8.0,25.0,10.0,29.0,9.0,26.0,9.0,27.0,10.0,30.0,10.0,30.0,10.0,29.0,,,1st Place,1,0,1,,1
+David Hasselhoff,Kym Johnson,Actor/Actress,United States,58,11,5,15,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,12,1,0,,0
+Michael Bolton,Chelsie Hightower,Singer/Rapper,United States,57,11,5,16,4.0,12,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,1,0,,0
+Margaret Cho,Louis van Amstel,Comedian,United States,41,11,5,15,6.0,18,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,0,0,,0
+The Situation,Karina Smirnoff,TV Personality,United States,28,11,5,15,6.0,18,7.0,20.0,5.0,14.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,1,0,,0
+Florence Henderson,Corky Ballas,Actor/Actress,United States,76,11,6,18,6.0,19,7.0,20.0,6.0,18.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,0,0,,0
+Audrina Patridge,Tony Dovolani,TV Personality,United States,25,11,6,19,8.0,23,9.0,26.0,8.0,23.0,8.0,23.0,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,0,0,,0
+Rick Fox,Cheryl Burke,Athlete,Canada,41,11,7,22,7.0,21,8.0,24.0,7.0,20.0,8.0,24.0,8.0,24.0,9.0,37.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,1,0,,0
+Kurt Warner,Anna Trebunskaya,Athlete,United States,39,11,6,19,7.0,21,8.0,23.0,6.0,17.0,8.0,24.0,6.0,18.0,9.0,34.0,8.0,24.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Brandy,Maksim Chmerkoskiy,Singer/Rapper,United States,31,11,8,23,7.0,21,8.0,24.0,8.0,24.0,9.0,27.0,9.0,26.0,9.0,37.0,10.0,29.0,10.0,29.0,,0.0,,,Eliminated Week 9,4,0,0,,0
+Bristol Palin,Mark Ballas,TV Personality,United States,19,11,6,18,7.0,22,6.0,19.0,5.0,16.0,6.0,18.0,8.0,23.0,8.0,33.0,8.0,24.0,9.0,27.0,9.0,26.0,,,3rd Place,3,0,1,,0
+Kyle Massey,Lacey Schwimmer,Actor/Actress,United States,19,11,8,23,7.0,22,8.0,23.0,7.0,20.0,7.0,20.0,8.0,23.0,9.0,35.0,9.0,28.0,10.0,29.0,9.0,27.0,,,2nd Place,2,1,1,,0
+Jennifer Grey,Derek Hough,Actor/Actress,United States,50,11,8,24,8.0,24,8.0,24.0,9.0,28.0,8.0,25.0,7.0,20.0,9.0,37.0,10.0,29.0,10.0,30.0,10.0,30.0,,,1st Place,1,0,1,,1
+Mike Catherwood,Lacey Schwimmer,Radio Personality,United States,32,12,4,13,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,1,0,,0
+Wendy Williams,Tony Dovolani,TV Personality,United States,46,12,5,14,6.0,17,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,0,0,,0
+Sugar Ray Leonard,Anna Trebunskaya,Athlete,United States,54,12,6,17,6.0,17,7.0,20.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,1,0,,0
+Petra Nemcova,Dmitry Chaplin,Model,Czechoslovakia,31,12,6,18,6.0,18,8.0,25.0,8.0,23.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,0,0,,0
+Chris Jericho,Cheryl Burke,Athlete,United States,40,12,6,19,8.0,23,7.0,21.0,8.0,23.0,9.0,26.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,1,0,,0
+Kendra Wilkinson,Louis van Amstel,TV Personality,United States,25,12,6,18,6.0,19,8.0,23.0,6.0,18.0,7.0,22.0,8.0,25.0,8.0,31.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,0,0,,0
+Romeo,Chelsie Hightower,Singer/Rapper,United States,21,12,6,19,8.0,23,7.0,20.0,8.0,23.0,9.0,26.0,9.0,28.0,8.0,30.0,9.0,26.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Ralph Macchio,Karina Smirnoff,Actor/Actress,United States,49,12,8,24,7.0,21,7.0,21.0,8.0,25.0,7.0,22.0,8.0,24.0,9.0,36.0,8.0,23.0,8.0,24.0,,0.0,,,Eliminated Week 9,4,1,0,,0
+Chelsea Kane,Mark Ballas,Actor/Actress,United States,22,12,7,21,6.0,18,8.0,23.0,9.0,26.0,9.0,26.0,9.0,28.0,9.0,34.0,9.0,28.0,10.0,29.0,10.0,30.0,,,3rd Place,3,0,1,,0
+Kirstie Alley,Maksim Chmerkoskiy,Actor/Actress,United States,60,12,8,23,7.0,20,7.0,21.0,7.0,22.0,8.0,23.0,9.0,26.0,8.0,30.0,9.0,27.0,9.0,27.0,9.0,28.0,,,2nd Place,2,0,1,,0
+Hines Ward,Kym Johnson,Athlete,South Korea,35,12,7,21,8.0,23,8.0,25.0,8.0,25.0,9.0,27.0,9.0,27.0,9.0,36.0,9.0,27.0,10.0,30.0,10.0,30.0,,,1st Place,1,1,1,,0
+Metta World Peace (Ron),Peta Murgatroyd,Athlete,United States,31,13,5,14,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,12,1,0,,0
+Elisabetta Canalis,Valentin Chmerkovskiy,Actor/Actress,Italy,33,13,5,15,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,0,0,,0
+Kristin Cavallari,Mark Ballas,TV Personality,United States,24,13,6,19,7.0,22,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,10,0,0,,0
+Chynna Phillips,Tony Dovolani,Singer/Rapper,United States,43,13,7,22,7.0,21,9.0,26.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,9,0,0,,0
+Carson Kressley,Anna Trebunskaya,TV Personality,United States,41,13,6,17,6.0,18,8.0,23.0,7.0,20.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,8,1,0,,0
+Chaz Bono,Lacey Schwimmer,TV Personality,United States,42,13,6,17,6.0,17,6.0,18.0,7.0,21.0,7.0,21.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,7,1,0,,0
+David Arquette,Kym Johnson,Actor/Actress,United States,40,13,6,18,6.0,18,8.0,24.0,8.0,23.0,8.0,25.0,8.0,23.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,1,0,,0
+Nancy Grace,Tristan MacManus,TV Personality,United States,51,13,5,16,7.0,21,7.0,21.0,7.0,21.0,7.0,22.0,8.0,24.0,7.0,21.0,7.0,22.0,,0.0,,0.0,,,Eliminated Week 8,5,0,0,,0
+Hope Solo,Maksim Chmerkoskiy,Athlete,United States,30,13,7,21,6.0,19,8.0,24.0,8.0,24.0,8.0,24.0,7.0,20.0,8.0,24.0,9.0,26.0,8.0,23.0,,0.0,,,Eliminated Week 9,4,0,0,,0
+Ricki Lake,Derek Hough,Actor/Actress,United States,42,13,7,20,8.0,23,9.0,27.0,10.0,29.0,8.0,24.0,10.0,29.0,9.0,27.0,9.0,26.0,10.0,30.0,9.0,28.0,,,3rd Place,3,0,1,,0
+Rob Kardashian,Cheryl Burke,TV Personality,United States,24,13,5,16,7.0,21,8.0,24.0,8.0,24.0,8.0,25.0,7.0,22.0,8.0,25.0,9.0,26.0,9.0,28.0,9.0,28.0,,,2nd Place,2,1,1,,0
+J.R. Martinez,Karina Smirnoff,Actor/Actress,United States,28,13,7,22,7.0,22,9.0,26.0,9.0,26.0,9.0,28.0,10.0,29.0,8.0,25.0,10.0,30.0,8.0,25.0,9.0,28.0,,,1st Place,1,1,1,,0
+Martina Navratilova,Tony Dovolani,Athlete,Czechoslovakia,55,14,7,20,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,0,0,,0
+Jack Wagner,Anna Trebunskaya,Actor/Actress,United States,52,14,8,23,7.0,21,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,1,0,,0
+Sherri Sheperd,Valentin Chmerkovskiy,Actor/Actress,United States,44,14,8,23,8.0,23,8.0,24.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,0,0,,0
+Gavin DeGraw,Karina Smirnoff,Singer/Rapper,United States,35,14,7,20,7.0,21,8.0,24.0,8.0,23.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,1,0,,0
+Gladys Knight,Tristan MacManus,Singer/Rapper,United States,67,14,8,23,6.0,19,8.0,24.0,7.0,20.0,7.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,0,0,,0
+Jaleel White,Kym Johnson,Actor/Actress,United States,35,14,9,26,7.0,22,8.0,25.0,7.0,22.0,8.0,24.0,10.0,29.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,1,0,,0
+Roshon Fegan,Chelsie Hightower,Actor/Actress,United States,20,14,8,23,9.0,26,8.0,25.0,9.0,26.0,9.0,26.0,8.0,23.0,8.0,25.0,9.0,28.0,,0.0,,0.0,,,Eliminated Week 8,6,1,0,,0
+Melissa Gilbert,Maksim Chmerkoskiy,Actor/Actress,United States,47,14,7,20,7.0,20,8.0,24.0,7.0,22.0,7.0,21.0,8.0,24.0,7.0,21.0,9.0,26.0,,0.0,,0.0,,,Eliminated Week 8,5,0,0,,0
+Maria Menounos,Derek Hough,TV Personality,United States,33,14,7,21,8.0,25,9.0,27.0,9.0,26.0,9.0,27.0,9.0,26.0,10.0,30.0,9.0,27.0,10.0,30.0,,0.0,,,Eliminated Week 9,4,0,0,,0
+William Levy,Cheryl Burke,Actor/Actress,Cuba,31,14,8,24,8.0,25,9.0,28.0,7.0,22.0,10.0,29.0,9.0,27.0,9.0,27.0,10.0,29.0,10.0,29.0,10.0,30.0,,,3rd Place,3,1,1,,0
+Katherine Jenkins,Mark Ballas,Singer/Rapper,Wales,31,14,9,26,9.0,26,10.0,29.0,8.0,24.0,10.0,29.0,10.0,29.0,9.0,27.0,9.0,28.0,9.0,28.0,10.0,30.0,,,2nd Place,2,0,1,,0
+Donald Driver,Peta Murgatroyd,Athlete,United States,37,14,7,21,8.0,24,9.0,26.0,9.0,27.0,9.0,27.0,9.0,27.0,9.0,27.0,9.0,28.0,10.0,29.0,10.0,30.0,,,1st Place,1,1,1,,0
+Dorothy Hamill,Tristan MacManus,Athlete,United States,56,16,7,21,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,12,0,0,,0
+Wynonna Judd,Tony Dovolani,Singer/Rapper,United States,48,16,6,18,6.0,18,5.0,15.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,0,0,,0
+Lisa Vanderpump,Gleb Savchenko,TV Personality,England,52,16,6,18,6.0,18,7.0,21.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,0,0,,0
+D. L. Hughley,Cheryl Burke,Comedian,United States,50,16,4,12,5.0,16,5.0,16.0,7.0,21.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,1,0,,0
+Victor Ortiz,Lindsay Arnold,Athlete,United States,26,16,6,18,6.0,18,8.0,23.0,6.0,18.0,7.0,21.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,1,0,,0
+Andy Dick,Sharna Burgess,Comedian,United States,47,16,6,17,7.0,20,6.0,18.0,7.0,21.0,6.0,18.0,6.0,18.0,6.0,17.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,1,0,,0
+Sean Lowe,Peta Murgatroyd,TV Personality,United States,29,16,6,19,7.0,20,7.0,21.0,7.0,20.0,8.0,24.0,7.0,21.0,8.0,24.0,7.0,21.0,,0.0,,0.0,,,Eliminated Week 8,6,1,0,,0
+Ingo Rademacher,Kym Johnson,Actor/Actress,Germany,41,16,7,20,7.0,20,7.0,21.0,8.0,23.0,7.0,21.0,8.0,24.0,7.0,22.0,8.0,24.0,9.0,26.0,,0.0,,,Eliminated Week 9,5,1,0,,0
+Alexandra Raisman,Mark Ballas,Athlete,United States,18,16,7,21,8.0,24,8.0,23.0,9.0,27.0,8.0,25.0,9.0,27.0,10.0,29.0,9.0,28.0,10.0,30.0,10.0,29.0,,,Eliminated Week 10,4,0,1,,0
+Jacoby Jones,Karina Smirnoff,Athlete,United States,28,16,7,20,8.0,23,8.0,24.0,8.0,24.0,9.0,26.0,8.0,23.0,9.0,27.0,9.0,26.0,10.0,30.0,9.0,28.0,,,3rd Place,3,1,1,,0
+Zendaya,Valentin Chmerkovskiy,Actor/Actress,United States,16,16,8,24,9.0,26,8.0,24.0,9.0,26.0,10.0,29.0,10.0,29.0,9.0,27.0,10.0,29.0,9.0,28.0,10.0,30.0,,,2nd Place,2,0,1,,1
+Kellie Pickler,Derek Hough,Singer/Rapper,United States,26,16,7,21,9.0,26,8.0,25.0,9.0,26.0,9.0,27.0,10.0,29.0,10.0,29.0,9.0,28.0,10.0,29.0,10.0,30.0,,,1st Place,1,0,1,,0
+Keyshawn Johnson,Sharna Burgess,Athlete,United States,41,17,6,17,6.0,18,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,12,1,0,,0
+Bill Nye,Tyne Stecklein,TV Personality,United States,57,17,5,14,6.0,17,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,11,1,0,,0
+Valerie Harper,Tristan MacManus,Actor/Actress,United States,74,17,7,21,6.0,19,5.0,16.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,0,0,,0
+Christina Milian,Mark Ballas,Singer/Rapper,United States,31,17,7,22,8.0,25,9.0,26.0,8.0,24.0,9.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 5,9,0,0,,0
+"Nicole ""Snooki"" Polizzi",Sasha Farber,TV Personality,Chile,25,17,8,23,7.0,20,8.0,25.0,8.0,24.0,9.0,27.0,9.0,27.0,9.0,27.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,0,0,,0
+Brant Daugherty,Peta Murgatroyd,Actor/Actress,United States,28,17,7,22,8.0,23,9.0,27.0,7.0,21.0,9.0,27.0,9.0,28.0,9.0,27.0,9.0,27.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,1,0,,0
+Elizabeth Berkley Lauren,Valentin Chmerkovskiy,Actor/Actress,United States,39,17,8,24,8.0,25,8.0,25.0,9.0,27.0,9.0,26.0,10.0,30.0,9.0,27.0,8.0,25.0,9.0,28.0,,0.0,,0.0,Eliminated Week 9,6,0,0,,0
+Leah Remini,Tony Dovolani,Actor/Actress,United States,43,17,7,21,8.0,24,8.0,24.0,8.0,24.0,7.0,22.0,9.0,27.0,9.0,26.0,8.0,25.0,9.0,27.0,8.0,33.0,,0.0,Eliminated Week 10,5,0,0,,0
+Bill Engvall,Emma Slater,Comedian,United States,56,17,6,18,7.0,21,8.0,24.0,7.0,21.0,8.0,24.0,8.0,23.0,8.0,23.0,8.0,24.0,7.0,21.0,8.0,30.0,8.0,25.0,Eliminated Week 11,4,1,1,,0
+Jack Osbourne,Cheryl Burke,TV Personality,England,27,17,8,23,8.0,24,7.0,22.0,8.0,24.0,9.0,27.0,8.0,25.0,9.0,27.0,9.0,27.0,9.0,27.0,9.0,36.0,9.0,27.0,3rd Place,3,1,1,,0
+Corbin Bleu,Karina Smirnoff,Actor/Actress,United States,24,17,8,24,9.0,26,9.0,26.0,9.0,27.0,9.0,28.0,8.0,23.0,10.0,29.0,9.0,27.0,10.0,29.0,9.0,38.0,9.0,28.0,2nd Place,2,1,1,,1
+Amber Riley,Derek Hough,Actor/Actress,United States,27,17,9,27,8.0,24,8.0,24.0,9.0,27.0,9.0,26.0,9.0,28.0,10.0,29.0,9.0,28.0,9.0,26.0,10.0,40.0,10.0,30.0,1st Place,1,0,1,,0
+Diana Nyad,Henry Byalikov,Athlete,United States,64,18,6,18,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,0,0,,0
+Sean Avery,Karina Smirnoff,Athlete,Canada,33,18,7,20,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,11,1,0,,0
+Billy Dee Williams,Emma Slater,Actor/Actress,United States,76,18,5,15,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,10,1,0,,0
+Cody Simpson,Witney Carson,Singer/Rapper,Australia,17,18,7,22,7.0,22,9.0,35.0,8.0,31.0,9.0,34.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,1,0,,0
+Drew Carey,Cheryl Burke,Comedian,United States,55,18,7,21,7.0,21,8.0,30.0,8.0,33.0,7.0,28.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,1,0,,0
+NeNe Leakes,Tony Dovolani,TV Personality,United States,46,18,7,21,7.0,21,8.0,31.0,8.0,32.0,9.0,36.0,8.0,33.0,8.0,31.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,0,0,,0
+Danica McKellar,Valentin Chmerkovskiy,Actor/Actress,United States,39,18,8,24,8.0,24,9.0,36.0,8.0,32.0,10.0,39.0,9.0,36.0,8.0,33.0,10.0,38.0,,0.0,,0.0,,,Eliminated Week 8,6,0,0,,0
+Charlie White,Sharna Burgess,Athlete,United States,26,18,9,27,8.0,25,9.0,36.0,8.0,33.0,9.0,37.0,9.0,36.0,9.0,36.0,10.0,40.0,10.0,38.0,,0.0,,,Eliminated Week 9,5,1,0,,0
+James Maslow,Peta Murgatroyd,Actor/Actress,United States,23,18,7,21,8.0,25,9.0,36.0,9.0,35.0,10.0,40.0,9.0,35.0,9.0,35.0,9.0,36.0,10.0,38.0,10.0,29.0,,,Eliminated Week 10,4,1,1,,0
+Candace Cameron Bure,Mark Ballas,Actor/Actress,United States,37,18,8,25,7.0,21,8.0,32.0,7.0,28.0,9.0,35.0,8.0,32.0,9.0,35.0,9.0,36.0,9.0,36.0,9.0,26.0,,,3rd Place,3,0,1,,0
+Amy Purdy,Derek Hough,Athlete,United States,34,18,8,24,8.0,24,9.0,36.0,9.0,34.0,9.0,37.0,10.0,38.0,9.0,36.0,10.0,40.0,10.0,39.0,10.0,30.0,,,2nd Place,2,0,1,,0
+Meryl Davis,Maksim Chmerkoskiy,Athlete,United States,27,18,8,24,8.0,25,10.0,39.0,10.0,39.0,9.0,36.0,10.0,40.0,10.0,39.0,9.0,36.0,10.0,40.0,10.0,30.0,,,1st Place,1,0,1,,0
+Lolo Jones,Keo Motsepe,Athlete,United States,32,19,6,17,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 1,13,0,0,,0
+Tavis Smiley,Sharna Burgess,Radio Personality,United States,50,19,7,22,7.0,28,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,12,1,0,,0
+Randy Couture,Karina Smirnoff,Athlete,United States,51,19,8,23,7.0,28,7.0,26.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,11,1,0,,0
+Betsey Johnson,Tony Dovolani,Fashion Designer,United States,72,19,5,15,7.0,28,7.0,29.0,7.0,29.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,0,0,,0
+Jonathan Bennett,Allison Holker,Actor/Actress,United States,33,19,7,22,8.0,30,8.0,32.0,6.0,24.0,6.0,24.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,1,0,,0
+Antonio Sabato Jr.,Cheryl Burke,Actor/Actress,Italy,42,19,6,18,8.0,31,7.0,29.0,7.0,29.0,7.0,28.0,7.0,28.0,7.0,27.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,1,0,,0
+Michael Waltrip,Emma Slater,Racing Driver,United States,51,19,6,19,6.0,24,7.0,28.0,6.0,25.0,5.0,20.0,8.0,30.0,5.0,20.0,6.0,25.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,1,0,,0
+Lea Thompson,Artem Chigvintsev,Actor/Actress,United States,53,19,8,24,9.0,35,8.0,31.0,10.0,39.0,9.0,34.0,8.0,32.0,9.0,34.0,8.0,32.0,9.0,35.0,,0.0,,0.0,Eliminated Week 9,6,0,0,,1
+Tommy Chong,Peta Murgatroyd,Comedian,Canada,76,19,7,20,7.0,28,9.0,34.0,7.0,28.0,6.0,23.0,7.0,28.0,7.0,28.0,7.0,26.0,7.0,29.0,8.0,31.0,,0.0,Eliminated Week 10,5,1,0,,0
+Bethany Mota,Derek Hough,Social Media Personality,United States,18,19,8,24,8.0,33,10.0,40.0,8.0,33.0,8.0,32.0,9.0,36.0,10.0,39.0,9.0,37.0,9.0,37.0,10.0,38.0,10.0,38.0,Eliminated Week 11,4,0,1,,0
+Janel Parrish,Valentin Chmerkovskiy,Actor/Actress,United States,25,19,7,21,9.0,34,10.0,40.0,9.0,36.0,8.0,33.0,8.0,33.0,8.0,31.0,10.0,40.0,10.0,39.0,10.0,39.0,10.0,39.0,3rd Place,3,0,1,,0
+Sadie Robertson,Mark Ballas,TV Personality,United States,17,19,8,25,8.0,31,8.0,32.0,9.0,37.0,9.0,36.0,9.0,35.0,8.0,30.0,10.0,38.0,9.0,37.0,9.0,37.0,10.0,39.0,2nd Place,2,0,1,,0
+Alfonso Ribeiro,Witney Carson,Actor/Actress,United States,42,19,9,27,8.0,32,8.0,32.0,10.0,40.0,9.0,34.0,10.0,39.0,9.0,36.0,10.0,38.0,10.0,39.0,9.0,38.0,10.0,40.0,1st Place,1,1,1,,0
+Redfoo,Emma Slater,Singer/Rapper,United States,39,20,5,16,8.0,31,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,1,0,,0
+Charlotte McKinney,Keo Motsepe,Model,United States,21,20,5,16,7.0,26,6.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,0,0,,0
+Michael Sam,Peta Murgatroyd,Athlete,United States,25,20,6,19,7.0,28,6.0,24.0,8.0,30.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,1,0,,0
+Suzanne Somers,Tony Dovolani,Actor/Actress,United States,68,20,6,18,7.0,28,6.0,25.0,7.0,28.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,0,0,,0
+Patti LaBelle,Artem Chigvintsev,Singer/Rapper,United States,70,20,6,19,7.0,28,6.0,22.0,8.0,30.0,7.0,27.0,7.0,29.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,0,0,,0
+Willow Shields,Mark Ballas,Actor/Actress,United States,14,20,6,18,8.0,32,8.0,32.0,10.0,39.0,9.0,34.0,9.0,34.0,9.0,37.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,0,0,,0
+Robert Herjavec,Kym Johnson,Entrepreneur,Croatia,52,20,7,21,7.0,28,7.0,29.0,9.0,34.0,6.0,24.0,7.0,28.0,8.0,31.0,8.0,31.0,,0.0,,0.0,,,Eliminated Week 8,6,1,0,,0
+Chris Soules,Witney Carson,TV Personality,United States,33,20,6,19,5.0,21,7.0,28.0,7.0,27.0,7.0,27.0,8.0,31.0,8.0,31.0,8.0,32.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Nastia Liukin,Derek Hough,Athlete,Russia,25,20,7,22,9.0,34,9.0,34.0,9.0,36.0,10.0,38.0,9.0,34.0,10.0,38.0,10.0,38.0,10.0,40.0,,0.0,,,Eliminated Week 9,4,0,0,,0
+Noah Galloway,Sharna Burgess,Motivational Speaker,United States,33,20,6,19,7.0,27,8.0,30.0,8.0,32.0,7.0,28.0,7.0,29.0,9.0,36.0,8.0,32.0,10.0,38.0,9.0,36.0,,,3rd Place,3,1,1,,0
+Riker Lynch,Allison Holker,Actor/Actress,United States,23,20,8,23,8.0,32,9.0,34.0,9.0,34.0,10.0,38.0,9.0,37.0,9.0,37.0,10.0,39.0,10.0,40.0,10.0,40.0,,,2nd Place,2,1,1,,0
+Rumer Willis,Valentin Chmerkovskiy,Actor/Actress,United States,26,20,8,24,8.0,32,8.0,33.0,9.0,35.0,10.0,39.0,8.0,32.0,9.0,35.0,10.0,40.0,10.0,39.0,10.0,40.0,,,1st Place,1,0,1,,0
+Chaka Khan,Keo Motsepe,Singer/Rapper,United States,62,21,4,13,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,13,0,0,,0
+Victor Espinoza,Karina Smirnoff,Athlete,Mexico,43,21,5,15,6.0,19,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,12,1,0,,0
+Kim Zolciak-Biermann,Tony Dovolani,TV Personality,United States,37,21,4,12,6.0,19,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Withdrew,11,0,0,,0
+Gary Busey,Anna Trebunskaya,Actor/Actress,United States,71,21,5,15,6.0,17,6.0,25.0,5.0,16.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,1,0,,0
+Paula Deen,Louis van Amstel,TV Personality,United States,68,21,5,15,6.0,19,5.0,20.0,6.0,18.0,7.0,26.0,6.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,0,0,,0
+Hayes Grier,Emma Slater,Social Media Personality,United States,15,21,7,21,8.0,23,8.0,30.0,9.0,27.0,8.0,30.0,8.0,32.0,9.0,26.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,1,0,,0
+Andy Grammer,Allison Holker,Singer/Rapper,United States,31,21,7,21,7.0,22,7.0,29.0,8.0,23.0,9.0,36.0,10.0,40.0,9.0,26.0,7.0,22.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,1,0,,0
+Alexa PenaVega,Mark Ballas,Actor/Actress,United States,27,21,7,22,8.0,23,9.0,36.0,7.0,21.0,10.0,40.0,8.0,30.0,9.0,27.0,8.0,25.0,10.0,30.0,,0.0,,0.0,Eliminated Week 9,6,0,0,,0
+Tamar Braxton,Valentin Chmerkovskiy,Singer/Rapper,United States,38,21,8,23,8.0,25,8.0,33.0,9.0,27.0,7.0,29.0,10.0,40.0,8.0,24.0,9.0,28.0,7.0,22.0,,0.0,,0.0,Withdrew,5,0,0,,0
+Carlos PenaVega,Witney Carson,Actor/Actress,United States,26,21,8,23,8.0,23,8.0,31.0,8.0,25.0,10.0,39.0,10.0,38.0,9.0,28.0,9.0,27.0,9.0,27.0,10.0,29.0,10.0,30.0,Eliminated Week 11,4,1,1,,0
+Alek Skarlatos,Lindsay Arnold,Military,United States,22,21,7,22,8.0,23,8.0,33.0,8.0,24.0,7.0,29.0,8.0,30.0,8.0,25.0,8.0,25.0,8.0,24.0,10.0,29.0,9.0,28.0,3rd Place,3,1,1,,0
+Nick Carter,Sharna Burgess,Singer/Rapper,United States,35,21,8,24,8.0,23,9.0,36.0,9.0,27.0,9.0,35.0,10.0,39.0,8.0,24.0,10.0,30.0,9.0,28.0,9.0,27.0,10.0,30.0,2nd Place,2,1,1,,0
+Bindi Irwin,Derek Hough,TV Personality,Australia,17,21,8,24,8.0,24,8.0,32.0,9.0,28.0,9.0,37.0,10.0,40.0,10.0,30.0,9.0,28.0,10.0,30.0,10.0,29.0,10.0,30.0,1st Place,1,0,1,,0
+Geraldo Rivera,Edyta Sliwinska,Journalist,United States,72,22,4,13,4.0,13,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,1,0,,0
+Mischa Barton,Artem Chigvintsev,Actor/Actress,England,30,22,5,16,5.0,15,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,0,0,,0
+Marla Maples,Tony Dovolani,TV Personality,United States,52,22,7,21,7.0,20,7.0,21.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,0,0,,0
+Doug Flutie,Karina Smirnoff,Athlete,United States,53,22,5,15,7.0,20,7.0,20.0,6.0,24.0,7.0,28.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,9,1,0,,0
+Kim Fields,Sasha Farber,Actor/Actress,United States,46,22,7,20,6.0,19,7.0,22.0,8.0,32.0,7.0,28.0,8.0,24.0,9.0,27.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,8,0,0,,0
+Von Miller,Witney Carson,Athlete,United States,27,22,7,21,7.0,20,7.0,20.0,8.0,32.0,7.0,29.0,8.0,24.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,1,0,,0
+Jodie Sweetin,Keo Motsepe,Actor/Actress,United States,34,22,7,20,7.0,21,8.0,23.0,7.0,27.0,9.0,35.0,8.0,25.0,9.0,26.0,10.0,30.0,,0.0,,0.0,,,Eliminated Week 8,6,0,0,,0
+Antonio Brown,Sharna Burgess,Athlete,United States,27,22,7,21,6.0,19,7.0,20.0,9.0,35.0,7.0,26.0,9.0,27.0,8.0,24.0,9.0,27.0,9.0,28.0,,0.0,,,Eliminated Week 9,5,1,0,,0
+Wanya Morris,Lindsay Arnold,Singer/Rapper,United States,42,22,8,23,8.0,24,8.0,24.0,9.0,35.0,8.0,30.0,10.0,29.0,9.0,27.0,8.0,25.0,10.0,30.0,,0.0,,,Eliminated Week 9,4,1,0,,0
+Ginger Zee,Valentin Chmerkovskiy,News Anchor,United States,35,22,8,23,7.0,21,7.0,21.0,9.0,36.0,8.0,32.0,8.0,24.0,10.0,30.0,10.0,30.0,9.0,28.0,9.0,28.0,,,3rd Place,3,0,1,,0
+Paige VanZant,Mark Ballas,Athlete,United States,22,22,7,21,8.0,24,8.0,23.0,9.0,36.0,8.0,31.0,9.0,28.0,10.0,30.0,9.0,28.0,10.0,30.0,10.0,30.0,,,2nd Place,2,0,1,,0
+Nyle DiMarco,Peta Murgatroyd,Model,United States,26,22,8,23,7.0,20,8.0,25.0,9.0,34.0,9.0,37.0,8.0,25.0,9.0,28.0,10.0,29.0,10.0,29.0,10.0,29.0,,,1st Place,1,1,1,,0
+Jake T. Austin,Jenna Johnson,Actor/Actress,United States,21,23,5,16,6.0,24,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,13,1,0,,0
+Rick Perry,Emma Slater,Politician,United States,66,23,5,15,6.0,22,6.0,23.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,12,1,0,,0
+Babyface,Allison Holker,Singer/Rapper,United States,57,23,6,19,8.0,30,6.0,25.0,6.0,18.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,11,1,0,,0
+Vanilla Ice,Witney Carson,Singer/Rapper,United States,48,23,6,18,7.0,26,6.0,23.0,8.0,23.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,1,0,,0
+Amber Rose,Maksim Chmerkoskiy,Model,United States,32,23,6,18,6.0,24,6.0,25.0,8.0,24.0,8.0,24.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,0,0,,0
+Maureen McCormick,Artem Chigvintsev,Actor/Actress,United States,60,23,5,16,7.0,26,7.0,28.0,8.0,24.0,8.0,24.0,8.0,31.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,0,0,,0
+Ryan Lochte,Cheryl Burke,Athlete,United States,32,23,6,18,6.0,24,6.0,25.0,7.0,22.0,8.0,24.0,8.0,30.0,7.0,28.0,8.0,23.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,1,0,,0
+Marilu Henner,Derek Hough,Actor/Actress,United States,64,23,7,20,7.0,27,7.0,28.0,7.0,21.0,9.0,27.0,9.0,34.0,7.0,29.0,8.0,23.0,9.0,36.0,,0.0,,0.0,Eliminated Week 9,6,0,0,,0
+Terra Jole,Sasha Farber,TV Personality,United States,36,23,6,19,8.0,31,8.0,30.0,8.0,25.0,9.0,27.0,8.0,30.0,9.0,34.0,8.0,24.0,10.0,38.0,10.0,30.0,,0.0,Eliminated Week 10,5,0,0,,0
+Jana Kramer,Gleb Savchenko,Singer/Rapper,United States,32,23,6,19,7.0,29,7.0,26.0,8.0,23.0,9.0,26.0,10.0,40.0,9.0,34.0,9.0,27.0,10.0,40.0,10.0,29.0,9.0,36.0,Eliminated Week 11,4,0,1,,0
+Calvin Johnson Jr.,Lindsay Arnold,Athlete,United States,30,23,6,19,7.0,28,8.0,32.0,8.0,23.0,8.0,24.0,9.0,37.0,9.0,36.0,10.0,30.0,9.0,37.0,9.0,28.0,10.0,38.0,3rd Place,3,1,1,,0
+James Hinchcliffe,Sharna Burgess,Racing Driver,Canada,29,23,8,23,7.0,29,7.0,29.0,9.0,28.0,10.0,29.0,10.0,38.0,9.0,36.0,10.0,30.0,9.0,36.0,10.0,30.0,10.0,39.0,2nd Place,2,1,1,,0
+Laurie Hernandez,Valentin Chmerkovskiy,Athlete,United States,16,23,8,23,8.0,32,8.0,31.0,10.0,30.0,8.0,25.0,9.0,37.0,9.0,34.0,10.0,30.0,10.0,40.0,10.0,30.0,10.0,39.0,1st Place,1,0,1,,0
+Chris Kattan,Witney Carson,Comedian,United States,46,24,4,13,6.0,22,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,1,0,,0
+Charo,Keo Motsepe,Actor/Actress,Spain,66,24,5,16,6.0,25,6.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,11,0,0,,0
+Mr. T,Kym Herjavec,Actor/Actress,United States,64,24,5,15,6.0,22,6.0,24.0,7.0,28.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,10,1,0,,0
+Erika Jayne,Gleb Savchenko,Singer/Rapper,United States,45,24,6,18,7.0,28,7.0,26.0,8.0,30.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,9,0,0,,0
+Heather Morris,Maksim Chmerkoskiy,Actor/Actress,United States,30,24,7,21,8.0,30,8.0,33.0,9.0,35.0,9.0,34.0,10.0,40.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,8,0,0,,1
+Nancy Kerrigan,Artem Chigvintsev,Athlete,United States,47,24,7,21,7.0,28,8.0,33.0,8.0,33.0,9.0,36.0,8.0,33.0,9.0,36.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,0,0,,0
+Nick Viall,Peta Murgatroyd,TV Personality,United States,36,24,6,18,6.0,25,7.0,26.0,8.0,30.0,9.0,34.0,7.0,28.0,9.0,34.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,6,1,0,,0
+Bonner Bolton,Sharna Burgess,Athlete,United States,29,24,5,16,7.0,28,6.0,24.0,8.0,32.0,8.0,30.0,8.0,30.0,7.0,29.0,7.0,29.0,,0.0,,0.0,,,Eliminated Week 8,5,1,0,,0
+Simone Biles,Sasha Farber,Athlete,United States,20,24,8,24,7.0,29,8.0,32.0,9.0,36.0,10.0,38.0,9.0,35.0,9.0,37.0,9.0,36.0,10.0,40.0,,0.0,,,Eliminated Week 9,4,0,0,,0
+Normani,Valentin Chmerkovskiy,Singer/Rapper,United States,20,24,7,20,8.0,32,9.0,34.0,8.0,32.0,10.0,39.0,10.0,38.0,10.0,40.0,10.0,40.0,10.0,38.0,10.0,39.0,,,3rd Place,3,0,1,,1
+David Ross,Lindsay Arnold,Athlete,United States,40,24,7,21,7.0,27,8.0,31.0,8.0,31.0,7.0,29.0,7.0,29.0,8.0,32.0,8.0,33.0,9.0,35.0,9.0,36.0,,,2nd Place,2,1,1,,0
+Rashad Jennings,Emma Slater,Athlete,United States,32,24,8,23,8.0,32,7.0,28.0,10.0,39.0,8.0,32.0,9.0,37.0,9.0,37.0,9.0,38.0,10.0,39.0,10.0,40.0,,,1st Place,1,1,1,,0
+Barbara Corcoran,Keo Motsepe,Entrepreneur,United States,68,25,5,14,6.0,17,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,13,0,0,,0
+Debbie Gibson,Alan Bersten,Singer/Rapper,United States,47,25,6,17,7.0,21,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,12,0,0,,0
+Derek Fisher,Sharna Burgess,Athlete,United States,43,25,6,18,6.0,19,7.0,21.0,8.0,23.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,11,1,0,,0
+Sasha Pieterse,Gleb Savchenko,Actor/Actress,South Africa,21,25,6,18,8.0,23,6.0,19.0,8.0,24.0,8.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,10,0,0,,0
+Nick Lachey,Peta Murgatroyd,Singer/Rapper,United States,43,25,6,18,6.0,19,7.0,21.0,7.0,22.0,7.0,22.0,7.0,26.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,9,1,0,,0
+Nikki Bella,Artem Chigvintsev,Athlete,United States,33,25,7,20,7.0,20,7.0,21.0,8.0,24.0,9.0,27.0,9.0,36.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,8,0,0,,0
+Vanessa Lachey,Maksim Chmerkoskiy,TV Personality,Philippines,36,25,7,21,8.0,24,8.0,23.0,8.0,24.0,8.0,24.0,9.0,36.0,8.0,24.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,7,0,0,,0
+Terrell Owens,Cheryl Burke,Athlete,United States,43,25,5,15,7.0,20,7.0,21.0,8.0,24.0,8.0,25.0,9.0,37.0,8.0,25.0,9.0,26.0,,0.0,,0.0,,,Eliminated Week 8,6,1,0,,0
+Victoria Arlen,Valentin Chmerkovskiy,Athlete,United States,22,25,6,19,7.0,22,7.0,22.0,9.0,27.0,9.0,27.0,8.0,31.0,9.0,27.0,8.0,24.0,9.0,28.0,,0.0,,,Eliminated Week 9,5,0,0,,0
+Drew Scott,Emma Slater,TV Personality,Canada,39,25,5,16,7.0,21,8.0,23.0,8.0,24.0,8.0,25.0,8.0,30.0,9.0,27.0,8.0,24.0,8.0,24.0,9.0,38.0,,,Eliminated Week 10,4,1,1,,0
+Frankie Muniz,Witney Carson,Actor/Actress,United States,31,25,6,19,8.0,24,7.0,21.0,8.0,24.0,10.0,29.0,8.0,31.0,10.0,30.0,9.0,27.0,9.0,26.0,10.0,38.0,,,3rd Place,3,1,1,,0
+Lindsey Stirling,Mark Ballas,Musician,United States,31,25,7,22,8.0,23,9.0,27.0,9.0,26.0,9.0,28.0,10.0,40.0,9.0,27.0,9.0,27.0,10.0,29.0,10.0,40.0,,,2nd Place,2,0,1,,0
+Jordan Fisher,Lindsay Arnold,Actor/Actress,United States,23,25,7,22,8.0,24,8.0,25.0,10.0,29.0,10.0,30.0,10.0,39.0,10.0,30.0,10.0,30.0,10.0,29.0,10.0,40.0,,,1st Place,1,1,1,,0
+Jamie Anderson,Artem Chigvintsev,Athlete,United States,27,26,6,19,,0,,0.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 1,10,0,0,,0
+Johnny Damon,Emma Slater,Athlete,United States,44,26,6,18,,0,,0.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 1,9,1,0,,0
+Kareem Abdul-Jabbar,Lindsay Arnold,Athlete,United States,71,26,6,17,7.0,26,,0.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 2,8,1,0,,0
+Arike Ogunbowale,Gleb Savchenko,Athlete,United States,21,26,7,20,8.0,33,,0.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 2,7,0,0,,0
+Jennie Finch Daigle,Keo Motsepe,Athlete,United States,37,26,7,21,7.0,26,7.0,29.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 3,6,0,0,,0
+Chris Mazdzer,Witney Carson,Athlete,United States,29,26,7,21,8.0,33,8.0,33.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 3,5,1,0,,0
+Mirai Nagasu,Alan Bersten,Athlete,United States,25,26,8,23,9.0,37,9.0,35.0,,0.0,,,,,,,,,,,,,,,Eliminated Week 3,4,0,0,,0
+Tonya Harding,Sasha Farber,Athlete,United States,47,26,8,23,8.0,33,8.0,33.0,9.0,28.0,,,,,,,,,,,,,,,3rd Place,3,0,1,,0
+Josh Norman,Sharna Burgess,Athlete,United States,30,26,8,24,8.0,30,9.0,36.0,10.0,29.0,,,,,,,,,,,,,,,2nd Place,2,1,1,,0
+Adam Rippon,Jenna Johnson,Athlete,United States,28,26,8,24,9.0,37,10.0,39.0,10.0,29.0,,,,,,,,,,,,,,,1st Place,1,1,1,,0
+Nikki Glaser,Gleb Savchenko,Comedian,United States,34,27,6,18,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 1,13,0,0,,0
+Danelle Umstead,Artem Chigvintsev,Athlete,United States,46,27,6,18,6.0,19,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 2,12,0,0,,0
+Nancy McKeon,Valentin Chmerkovskiy,Actor/Actress,United States,52,27,7,20,7.0,21,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 3,11,0,0,,0
+Tinashe,Brandon Armstrong,Singer/Rapper,United States,25,27,8,23,9.0,26,9.0,27.0,9.0,26.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 4,10,0,0,,1
+Mary Lou Retton,Sasha Farber,Athlete,United States,50,27,7,20,8.0,23,8.0,24.0,9.0,26.0,8.0,25.0,8.0,24.0,,0.0,,0.0,,0.0,,,,,Eliminated Week 6,9,0,0,,0
+John Schneider,Emma Slater,Actor/Actress,United States,58,27,6,18,7.0,22,7.0,21.0,7.0,21.0,8.0,24.0,6.0,19.0,8.0,25.0,,0.0,,0.0,,,,,Eliminated Week 7,8,1,0,,0
+DeMarcus Ware,Lindsay Arnold,Athlete,United States,36,27,8,23,8.0,24,9.0,26.0,7.0,22.0,9.0,26.0,9.0,26.0,9.0,27.0,,0.0,,0.0,,,,,Eliminated Week 7,7,1,0,,0
+Joe Amabile,Jenna Johnson,TV Personality,United States,32,27,5,14,6.0,18,6.0,18.0,5.0,15.0,6.0,17.0,7.0,22.0,7.0,21.0,8.0,23.0,,0.0,,,,,Eliminated Week 8,6,1,0,,0
+Juan Pablo Di Pace,Cheryl Burke,Actor/Actress,Argentina,39,27,7,22,9.0,26,10.0,30.0,8.0,24.0,10.0,29.0,10.0,30.0,10.0,30.0,10.0,30.0,,0.0,,,,,Eliminated Week 8,5,1,0,,0
+Alexis Ren,Alan Bersten,Social Media Personality,United States,21,27,7,22,8.0,25,9.0,26.0,8.0,25.0,10.0,29.0,9.0,27.0,10.0,29.0,10.0,29.0,10.0,29.0,,,,,4th Place,4,0,1,,1
+Evanna Lynch,Keo Motsepe,Actor/Actress,Ireland,27,27,6,18,8.0,24,9.0,27.0,8.0,24.0,8.0,24.0,10.0,29.0,10.0,30.0,10.0,29.0,10.0,30.0,,,,,3rd Place,3,0,1,,0
+Milo Manheim,Witney Carson,Actor/Actress,United States,17,27,7,20,9.0,26,9.0,27.0,10.0,29.0,9.0,27.0,10.0,30.0,10.0,29.0,9.0,28.0,10.0,30.0,,,,,2nd Place,2,1,1,,0
+Bobby Bones,Sharna Burgess,Radio Personality,United States,38,27,7,20,7.0,20,8.0,23.0,7.0,20.0,7.0,21.0,7.0,22.0,8.0,24.0,8.0,23.0,9.0,27.0,,,,,1st Place,1,1,1,,0
+Mary Wilson,Brandon Armstrong,Singer/Rapper,United States,75,28,6,17,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,12,0,0,,0
+Ray Lewis,Cheryl Burke,Athlete,United States,44,28,5,15,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Withdrew,11,1,0,,0
+Lamar Odom,Peta Murgatroyd,Athlete,United States,39,28,4,11,4.0,12,4.0,12.0,5.0,20.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,10,1,0,,0
+Sailor Brinkley-Cook,Valentin Chmerkovskiy,Model,United States,21,28,6,18,6.0,18,8.0,23.0,8.0,31.0,8.0,24.0,9.0,27.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,0,0,,0
+Karamo Brown,Jenna Johnson,TV Personality,United States,38,28,6,17,6.0,19,5.0,16.0,7.0,28.0,7.0,21.0,8.0,25.0,8.0,25.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,1,0,,0
+Kate Flannery,Pasha Pashkov,Actor/Actress,United States,55,28,5,15,7.0,21,8.0,24.0,7.0,26.0,8.0,24.0,9.0,27.0,8.0,24.0,8.0,24.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,0,0,,0
+Sean Spicer,Lindsay Arnold,Politician,United States,48,28,4,12,5.0,16,5.0,15.0,5.0,21.0,6.0,19.0,7.0,21.0,6.0,18.0,7.0,20.0,6.0,25.0,,0.0,,0.0,Eliminated Week 9,6,1,0,,0
+James Van Der Beek,Emma Slater,Actor/Actress,United States,42,28,7,21,7.0,20,8.0,23.0,7.0,28.0,9.0,26.0,9.0,27.0,9.0,27.0,10.0,30.0,9.0,36.0,9.0,26.0,,0.0,Eliminated Week 10,5,1,0,,0
+Lauren Alaina,Gleb Savchenko,Singer/Rapper,United States,24,28,6,19,6.0,19,7.0,20.0,8.0,32.0,8.0,23.0,9.0,26.0,9.0,27.0,8.0,24.0,9.0,35.0,9.0,27.0,10.0,29.0,4th Place,4,0,1,,0
+Ally Brooke,Sasha Farber,Singer/Rapper,United States,26,28,5,16,7.0,20,8.0,24.0,8.0,32.0,9.0,27.0,8.0,25.0,9.0,27.0,10.0,30.0,10.0,40.0,10.0,30.0,10.0,30.0,3rd Place,3,0,1,,0
+Kel Mitchell,Witney Carson,Actor/Actress,United States,41,28,5,16,7.0,20,7.0,20.0,8.0,32.0,9.0,26.0,9.0,26.0,9.0,27.0,9.0,28.0,9.0,37.0,10.0,29.0,10.0,30.0,2nd Place,2,1,1,,0
+Hannah Brown,Alan Bersten,TV Personality,United States,24,28,7,20,8.0,24,7.0,21.0,8.0,32.0,8.0,25.0,8.0,24.0,8.0,25.0,10.0,29.0,9.0,36.0,9.0,27.0,10.0,29.0,1st Place,1,0,1,,1
+Charles Oakley,Emma Slater,Athlete,United States,56,29,4,12,5.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,15,1,0,,0
+Carole Baskin,Pasha Pashkov,TV Personality,United States,59,29,4,11,5.0,16,4.0,12.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,14,0,0,,0
+Anne Heche,Keo Motsepe,Actor/Actress,United States,51,29,6,18,6.0,18,5.0,15.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,13,0,0,,0
+Jesse Metcalfe,Sharna Burgess,Actor/Actress,United States,41,29,6,18,7.0,20,7.0,20.0,7.0,21.0,6.0,19.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 5,12,1,0,,0
+Veron Davis,Peta Murgatroyd,Athlete,United States,36,29,6,17,6.0,18,7.0,22.0,7.0,22.0,7.0,21.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,11,1,0,,0
+Monica Aldama,Valentin Chmerkovskiy,TV Personality,United States,48,29,6,19,5.0,16,7.0,21.0,8.0,24.0,9.0,26.0,9.0,27.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,10,0,0,,0
+Jeannie Mai,Brandon Armstrong,TV Personality,United States,41,29,6,18,6.0,18,7.0,22.0,7.0,21.0,8.0,24.0,8.0,25.0,8.0,25.0,,0.0,,0.0,,0.0,,0.0,Withdrew,9,0,0,,0
+Chrishell Stause,Gleb Savchenko,Actor/Actress,United States,39,29,4,13,6.0,18,7.0,22.0,7.0,22.0,6.0,19.0,8.0,24.0,9.0,26.0,8.0,24.0,,0.0,,0.0,,0.0,Eliminated Week 8,8,0,0,,0
+AJ McLean,Cheryl Burke,Singer/Rapper,United States,42,29,6,18,6.0,19,7.0,21.0,8.0,24.0,8.0,24.0,9.0,27.0,9.0,26.0,8.0,24.0,8.0,23.0,,0.0,,0.0,Eliminated Week 9,7,1,0,,0
+Johnny Weir,Britt Stewart,Athlete,United States,36,29,6,18,6.0,18,8.0,24.0,8.0,24.0,10.0,29.0,7.0,22.0,9.0,27.0,9.0,27.0,10.0,30.0,10.0,29.0,,0.0,Eliminated Week 10,6,1,0,,0
+Skai Jackson,Alan Bersten,Actor/Actress,United States,18,29,7,21,5.0,15,6.0,18.0,9.0,28.0,8.0,24.0,6.0,18.0,9.0,27.0,8.0,25.0,9.0,27.0,10.0,29.0,,0.0,Eliminated Week 10,5,0,0,,0
+Justina Machado,Sasha Farber,Actor/Actress,United States,48,29,7,21,7.0,21,6.0,19.0,8.0,24.0,8.0,24.0,9.0,27.0,9.0,26.0,9.0,27.0,8.0,24.0,10.0,29.0,10.0,30.0,4th Place,4,0,1,,0
+Nelly,Daniella Karagach,Singer/Rapper,United States,45,29,5,16,6.0,18,6.0,18.0,7.0,21.0,8.0,24.0,8.0,24.0,9.0,27.0,7.0,21.0,8.0,24.0,9.0,28.0,10.0,29.0,3rd Place,3,1,1,,0
+Nev Schulman,Jenna Johnson,Producer,United States,35,29,7,20,7.0,21,8.0,24.0,8.0,24.0,9.0,26.0,9.0,26.0,10.0,30.0,9.0,27.0,9.0,27.0,10.0,30.0,10.0,30.0,2nd Place,2,1,1,,0
+Kaitlyn Bristowe,Artem Chigvintsev,TV Personality,Canada,35,29,7,20,7.0,22,8.0,23.0,8.0,25.0,9.0,27.0,9.0,27.0,8.0,24.0,8.0,25.0,10.0,30.0,10.0,30.0,10.0,30.0,1st Place,1,0,1,,1
+Martin Kove,Britt Stewart,Actor/Actress,United States,75,30,3,10,4.0,15,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,15,1,0,,0
+Christine Chiu,Pasha Pashkov,TV Personality,Taiwan,38,30,6,19,6.0,24,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,14,0,0,,0
+Brian Austin Green,Sharna Burgess,Actor/Actress,United States,48,30,6,18,6.0,23,6.0,19.0,7.0,26.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,13,1,0,,0
+Matt James,Lindsay Arnold,Athlete,United States,29,30,6,18,6.0,22,7.0,20.0,7.0,29.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,12,1,0,,0
+Melanie C,Gleb Savchenko,Singer/Rapper,England,47,30,7,20,8.0,30,7.0,22.0,8.0,33.0,9.0,36.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,11,0,0,,0
+Kenya Moore,Brandon Armstrong,TV Personality,United States,50,30,6,19,6.0,24,7.0,21.0,7.0,30.0,9.0,36.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,10,0,0,,0
+"Mike ""The Miz"" Mizanin",Witney Carson,Athlete,United States,40,30,6,18,7.0,26,7.0,22.0,8.0,33.0,8.0,32.0,9.0,34.0,8.0,32.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,9,1,0,,0
+Olivia Jade,Valentin Chmerkovskiy,Social Media Personality,United States,21,30,6,19,7.0,27,8.0,24.0,9.0,35.0,9.0,36.0,9.0,36.0,10.0,38.0,9.0,36.0,,0.0,,0.0,,,Eliminated Week 8,8,0,0,,0
+Jimmie Allen,Emma Slater,Singer/Rapper,United States,36,30,6,17,7.0,27,7.0,20.0,8.0,33.0,9.0,34.0,10.0,38.0,10.0,38.0,8.0,32.0,,0.0,,0.0,,,Eliminated Week 8,7,1,0,,0
+Melora Hardin,Artem Chigvintsev,Actor/Actress,United States,54,30,7,20,7.0,27,8.0,23.0,9.0,37.0,9.0,36.0,9.0,34.0,9.0,36.0,10.0,40.0,9.0,36.0,,0.0,,,Eliminated Week 9,6,0,0,,1
+Suni Lee,Sasha Farber,Athlete,United States,18,30,7,21,7.0,28,7.0,21.0,9.0,34.0,9.0,36.0,9.0,36.0,8.0,33.0,10.0,40.0,9.0,38.0,,0.0,,,Eliminated Week 9,5,0,0,,0
+Amanda Kloots,Alan Bersten,TV Personality,United States,39,30,7,21,8.0,32,8.0,24.0,9.0,34.0,10.0,39.0,10.0,38.0,8.0,33.0,10.0,40.0,10.0,40.0,10.0,39.0,,,4th Place,4,0,1,,1
+Cody Rigsby,Cheryl Burke,Fitness Instructor,United States,34,30,6,18,6.0,24,6.0,18.0,7.0,29.0,8.0,32.0,9.0,36.0,9.0,34.0,10.0,38.0,9.0,36.0,10.0,38.0,,,3rd Place,3,1,1,,0
+JoJo Siwa,Jenna Johnson,Social Media Personality,United States,18,30,7,22,8.0,31,8.0,24.0,9.0,35.0,10.0,40.0,10.0,40.0,10.0,39.0,10.0,39.0,10.0,40.0,10.0,40.0,,,2nd Place,2,0,1,,1
+Iman Shumpert,Daniella Karagach,Athlete,United States,31,30,5,16,6.0,25,6.0,19.0,8.0,32.0,7.0,28.0,10.0,40.0,8.0,32.0,9.0,35.0,9.0,38.0,10.0,40.0,,,1st Place,1,1,1,,0
+Jason Lewis,Peta Murgatroyd,Actor/Actress,United States,51,31,4,13,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 1,16,1,0,,0
+Teresa Giudice,Pasha Pashkov,TV Personality,United States,50,31,5,15,6.0,23,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 2,15,0,0,,0
+Cheryl Ladd,Louis van Amstel,Actor/Actress,United States,71,31,5,16,5.0,21,6.0,24.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 3,14,0,0,,0
+Sam Champion,Cheryl Burke,News Anchor,United States,61,31,5,15,7.0,26,6.0,25.0,6.0,25.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 4,13,1,0,,0
+Selma Blair,Sasha Farber,Actor/Actress,United States,50,31,7,21,7.0,28,7.0,28.0,8.0,32.0,10.0,40.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Withdrew,12,0,0,,0
+Joseph Baena,Daniella Karagach,Actor/Actress,United States,24,31,6,17,6.0,24,7.0,29.0,7.0,28.0,8.0,33.0,,0.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 5,11,1,0,,0
+Jessie James Decker,Alan Bersten,Singer/Rapper,Italy,34,31,5,15,6.0,25,7.0,26.0,8.0,31.0,8.0,31.0,8.0,32.0,,0.0,,0.0,,0.0,,0.0,,,Eliminated Week 6,10,0,0,,0
+Jordin Sparks,Brandon Armstrong,Singer/Rapper,United States,32,31,6,19,7.0,27,7.0,29.0,9.0,34.0,9.0,34.0,9.0,34.0,9.0,36.0,,0.0,,0.0,,0.0,,,Eliminated Week 7,9,0,0,,0
+Heidi D'Amelio,Artem Chigvintsev,Social Media Personality,United States,50,31,6,18,7.0,28,8.0,32.0,9.0,34.0,9.0,35.0,9.0,36.0,9.0,37.0,9.0,35.0,,0.0,,0.0,,,Eliminated Week 8,8,0,0,,1
+Vinny Guadagnino,Koko Iwasaki,TV Personality,United States,34,31,4,13,7.0,27,6.0,23.0,7.0,29.0,8.0,30.0,7.0,28.0,8.0,30.0,7.0,29.0,,0.0,,0.0,,,Eliminated Week 8,7,1,0,,0
+Trevor Donovan,Emma Slater,Actor/Actress,United States,39,31,5,15,8.0,30,7.0,27.0,7.0,28.0,8.0,32.0,9.0,34.0,10.0,39.0,9.0,34.0,8.0,33.0,,0.0,,,Eliminated Week 9,6,1,0,,0
+Daniel Durant,Britt Stewart,Actor/Actress,United States,32,31,7,20,7.0,29,8.0,31.0,7.0,29.0,8.0,33.0,9.0,34.0,9.0,34.0,10.0,39.0,9.0,35.0,,0.0,,,Eliminated Week 9,5,1,0,,0
+Shangela,Gleb Savchenko,TV Personality,United States,40,31,7,21,7.0,28,8.0,30.0,8.0,32.0,8.0,34.0,9.0,36.0,10.0,40.0,9.0,37.0,9.0,37.0,10.0,38.0,,,4th Place,4,1,1,,0
+Wayne Brady,Witney Carson,Comedian,United States,50,31,7,21,8.0,32,8.0,33.0,9.0,36.0,10.0,39.0,9.0,34.0,9.0,37.0,10.0,40.0,9.0,37.0,10.0,38.0,,,3rd Place,3,1,1,,0
+Gabby Windey,Valentin Chmerkovskiy,TV Personality,United States,31,31,7,21,8.0,32,8.0,33.0,9.0,36.0,10.0,38.0,9.0,37.0,10.0,38.0,10.0,40.0,10.0,40.0,10.0,40.0,,,2nd Place,2,0,1,,0
+Charli D'Amelio,Mark Ballas,Social Media Personality,United States,18,31,8,24,8.0,32,8.0,33.0,9.0,36.0,10.0,39.0,10.0,40.0,10.0,39.0,10.0,40.0,10.0,40.0,10.0,40.0,,,1st Place,1,0,1,,1
+Matt Walsh,Koko Iwasaki,Comedian,United States,58,32,4,12,,0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 1,14,1,0,,0
+Jamie Lynn Spears,Alan Bersten,Actor/Actress,United States,32,32,5,15,5.0,16,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 2,13,0,0,,0
+Tyson Beckford,Jenna Johnson,Model,United States,52,32,4,12,6.0,18,5.0,20.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 3,12,1,0,,0
+Adrian Peterson,Britt Stewart,Athlete,United States,38,32,6,18,5.0,15,6.0,22.0,7.0,21.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 4,11,1,0,,0
+Mira Sorvino,Gleb Savchenko,Actor/Actress,United States,55,32,6,17,6.0,18,7.0,26.0,7.0,21.0,7.0,22.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 5,10,0,0,,0
+Mauricio Umansky,Emma Slater,TV Personality,Mexico,53,32,5,15,4.0,12,6.0,23.0,6.0,19.0,8.0,24.0,8.0,31.0,,0.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 6,9,1,0,,0
+Lele Pons,Brandon Armstrong,Social Media Personality,Venezuela,27,32,6,19,7.0,21,7.0,27.0,7.0,22.0,8.0,24.0,8.0,33.0,8.0,33.0,,0.0,,0.0,,0.0,,0.0,Eliminated Week 7,8,0,0,,0
+Barry Williams,Peta Murgatroyd,Actor/Actress,United States,68,32,5,16,5.0,15,6.0,25.0,6.0,18.0,8.0,24.0,8.0,31.0,7.0,28.0,8.0,32.0,,0.0,,0.0,,0.0,Eliminated Week 8,7,1,0,,0
+Harry Jowsey,Rylee Arnold,TV Personality,Australia,26,32,4,12,5.0,15,6.0,24.0,7.0,21.0,6.0,18.0,7.0,28.0,6.0,24.0,7.0,28.0,8.0,30.0,,0.0,,0.0,Eliminated Week 9,6,1,0,,0
+Alyson Hannigan,Sasha Farber,Actor/Actress,United States,49,32,4,13,6.0,19,6.0,24.0,6.0,18.0,7.0,21.0,7.0,29.0,8.0,33.0,8.0,33.0,7.0,29.0,9.0,26.0,9.0,27.0,5th Place,5,0,1,,0
+Charity Lawson,Artem Chigvintsev,TV Personality,United States,27,32,7,22,7.0,21,8.0,32.0,8.0,24.0,9.0,28.0,9.0,35.0,8.0,32.0,9.0,36.0,10.0,38.0,10.0,30.0,10.0,30.0,4th Place,4,0,1,,0
+Ariana Madix,Pasha Pashkov,TV Personality,United States,38,32,7,21,7.0,20,9.0,34.0,8.0,25.0,8.0,24.0,9.0,37.0,9.0,37.0,10.0,39.0,9.0,37.0,10.0,29.0,10.0,30.0,3rd Place,3,0,1,,1
+Jason Mraz,Daniella Karagach,Singer/Rapper,United States,46,32,7,21,8.0,24,9.0,34.0,8.0,24.0,9.0,27.0,9.0,36.0,9.0,35.0,8.0,33.0,10.0,40.0,10.0,29.0,10.0,30.0,2nd Place,2,1,1,,0
+Xochitl Gomez,Valentin Chmerkovskiy,Actor/Actress,United States,17,32,6,18,8.0,24,8.0,32.0,9.0,27.0,9.0,28.0,9.0,37.0,9.0,34.0,10.0,40.0,10.0,38.0,10.0,30.0,10.0,30.0,1st Place,1,0,1,,0
+Joey Graziadei,Jenna Johnson,TV Personality,United States,29,33,7,21,7.0,22,9.0,34.0,9.0,36.0,9.0,36.0,8.0,25.0,10.0,29.0,9.0,28.0,9.0,30.0,10.0,30.0,,,1st Place,1,1,1,,0
+Ilona Maher,Alan Bersten,Athlete,United States,28,33,6,18,7.0,21,7.0,20.0,8.0,24.0,8.0,24.0,9.0,27.0,8.0,24.0,9.0,29.0,10.0,29.0,10.0,30.0,,,2nd Place,2,0,1,,0
+Chandler Kinney,Brandon Armstrong,Actor/Actress,United States,24,33,8,23,8.0,24,9.0,36.0,8.0,33.0,9.0,35.0,10.0,29.0,10.0,29.0,10.0,30.0,10.0,29.0,10.0,30.0,,,3rd Place,3,0,1,,1
+Stephen Nedoroscik,Rylee Arnold,Athlete,United States,25,33,7,21,7.0,22,8.0,32.0,8.0,33.0,9.0,33.0,8.0,24.0,9.0,29.0,9.0,30.0,9.0,29.0,10.0,30.0,,,4th Place,4,1,1,,0
+Danny Amendola,Witney Carson,Athlete,United States,38,33,7,20,7.0,21,8.0,30.0,8.0,30.0,9.0,36.0,9.0,27.0,10.0,28.0,9.0,27.0,9.0,27.0,10.0,29.0,,,5th Place,5,1,1,,0
+Dwight Howard,Daniella Karagach,Athlete,United States,38,33,8,22,8.0,22,6.0,23.0,8.0,29.0,8.0,29.0,8.0,24.0,10.0,28.0,9.0,26.0,,,,,,,Eliminated Week 8,6,1,0,,0
+Phaedra Parks,Val Chmerkovskiy,TV Personality,United States,50,33,7,19,7.0,21,8.0,30.0,7.0,26.0,8.0,32.0,8.0,24.0,,,,,,,,,,,Eliminated Week 6,8,0,0,,0
+Jenn Tran,Sasha Farber,TV Personality,United States,26,33,7,19,7.0,19,8.0,31.0,8.0,31.0,8.0,32.0,9.0,27.0,10.0,28.0,,,,,,,,,Eliminated Week 7,7,0,0,,0
+Brooks Nader,Gleb Savchenko,Model,United States,27,33,6,18,7.0,20,7.0,28.0,9.0,33.0,8.0,32.0,,,,,,,,,,,,,Eliminated Week 5,9,0,0,,0
+Reginald VelJohnson,Emma Slater,Actor/Actress,United States,72,33,6,16,5.0,15,6.0,21.0,6.0,21.0,,,,,,,,,,,,,,,Eliminated Week 4,10,1,0,,0
+Tori Spelling,Pasha Pashkov,Actor/Actress,United States,51,33,6,17,7.0,19,,,,,,,,,,,,,,,,,,,Eliminated Week 2,12,0,0,,0
+Eric Roberts,Britt Stewart,Actor/Actress,United States,68,33,5,15,5.0,15,6.0,24.0,6.0,22.0,,,,,,,,,,,,,,,Eliminated Week 4,10,1,0,,0
+Anna Delvey,Ezra Sosa,TV Personality,Germany,33,33,6,18,6.0,17,,,,,,,,,,,,,,,,,,,Eliminated Week 2,12,0,0,,0
+Robert Irwin,Witney Carson,TV Personality,Australia,21,34,8,15,8.0,22,8.0,22.0,8.0,22.0,9.0,35.0,9.0,36.0,10.0,38.0,10.0,38.0,10.0,40.0,10.0,30.0,10.0,30.0,1st Place,1,1,1,,0
+Alix Earle,Val Chmerkovskiy,Social Media Personality,United States,24,34,7,13,7.0,21,8.0,23.0,8.0,24.0,9.0,35.0,9.0,35.0,10.0,39.0,10.0,39.0,10.0,40.0,10.0,30.0,10.0,30.0,2nd Place,2,0,1,,0
+Jordan Chiles,Ezra Sosa,Athlete,United States,24,34,5,10,8.0,22,8.0,24.0,8.0,24.0,8.0,32.0,10.0,39.0,9.0,34.0,10.0,40.0,10.0,37.0,10.0,30.0,10.0,30.0,3rd Place,3,0,1,,0
+Dylan Efron,Daniella Karagach,TV Personality,United States,33,34,5,10,7.0,20,8.0,23.0,8.0,23.0,9.0,36.0,8.0,32.0,9.0,35.0,10.0,40.0,10.0,40.0,10.0,28.0,10.0,30.0,4th Place,4,1,1,,0
+Elaine Hendrix,Alan Bersten,Actor/Actress,United States,54,34,6,12,7.0,21,7.0,21.0,8.0,24.0,8.0,30.0,9.0,36.0,8.0,32.0,10.0,38.0,9.0,36.0,10.0,30.0,10.0,30.0,5th Place,5,0,1,,1
+Whitney Leavitt,Mark Ballas,TV Personality,United States,32,34,8,15,8.0,22,8.0,24.0,9.0,25.0,9.0,33.0,10.0,39.0,10.0,37.0,10.0,40.0,10.0,40.0,10.0,29.0,,,Eliminated Week 10,6,0,0,,1
+Andy Richter,Emma Slater,Comedian,United States,58,34,5,9,6.0,16,6.0,18.0,6.0,18.0,6.0,24.0,7.0,27.0,7.0,28.0,10.0,38.0,8.0,29.0,,,,,Eliminated Week 9,7,1,0,,0
+Danielle Fishel,Pasha Pashkov,Actor/Actress,United States,44,34,6,12,7.0,19,7.0,21.0,7.0,21.0,8.0,29.0,9.0,36.0,9.0,33.0,10.0,40.0,,,,,,,Eliminated Week 8,8,0,0,,0
+Jen Affleck,Jan Ravnik,TV Personality,United States,26,34,6,12,8.0,22,7.0,19.0,8.0,23.0,8.0,29.0,8.0,32.0,8.0,32.0,,,,,,,,,Eliminated Week 7,9,0,0,,0
+Scott Hoying,Rylee Arnold,Singer/Rapper,United States,33,34,5,10,6.0,18,8.0,22.0,7.0,21.0,8.0,30.0,7.0,28.0,,,,,,,,,,,Eliminated Week 6,10,1,0,,0
+Hilaria Baldwin,Gleb Savchenko,Fitness Instructor,United States,41,34,7,14,7.0,21,8.0,22.0,8.0,23.0,,,,,,,,,,,,,,,Eliminated Week 4,11,0,0,,1
+Lauren Jauregui,Brandon Armstrong,Singer/Rapper,United States,29,34,7,13,7.0,21,6.0,18.0,,,,,,,,,,,,,,,,,Eliminated Week 3,12,0,0,,0
+Baron Davis,Britt Stewart,Athlete,United States,46,34,5,10,6.0,18,,,,,,,,,,,,,,,,,,,Eliminated Week 2,13,1,0,,0
+Corey Feldman,Jenna Johnson,Actor/Actress,United States,54,34,5,9,5.0,15,,,,,,,,,,,,,,,,,,,Eliminated Week 2,13,1,0,,0
