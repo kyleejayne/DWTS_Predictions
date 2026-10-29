@@ -1281,6 +1281,7 @@ dance_experience_list = [
 df["dance_experience"] = df["celebrity_name"].isin(dance_experience_list).astype(int)
 df = df.drop(columns = ["Hotness Score","dance experience "])
 
+df = df[df['season'] != 15]
 #### NOT DONE YET ####################################################################################
 # # Replace these example scores with your actual averages
 # fame_scores = {
