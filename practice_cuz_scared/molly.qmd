@@ -273,6 +273,8 @@ train['residuals_02'] = fit_lpm.resid
 )
 ```
 
+Passed.
+
 # Identifiability (Multicollinearity/VIF)
 ```{python}
 # VIF table
@@ -298,3 +300,5 @@ vif_table = (
 
 vif_table.round(2)
 ```
+
+Passed.
