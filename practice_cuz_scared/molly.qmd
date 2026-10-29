@@ -185,6 +185,13 @@ I would say that validity is a fail. However, we're not sure that our simulated 
 # Representativeness:
 
 ```{python}
+# Fit linear probability model for residual diagnostics
+fit_lpm = smf.ols(
+  'Finalist ~ Gender + celebrity_age_during_season + dance_experience', 
+  data = dwts_data.copy()
+).fit()
+
+
 # Extract DFFITS array
 dwts_diag = dwts_data.copy()
 
