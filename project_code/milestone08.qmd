@@ -66,3 +66,25 @@ fr_fit = smf.glm('finale ~ gender + age + athlete + actor + musician + influence
 fr_fit.conf_int()
 ```
 
+# Milestone 14
+
+Load Data:
+
+Validity:
+
+Representativeness:
+
+Linearity:
+
+Identifiability:
+
+Independance:
+
+# Milestone 15
+
+Run initial Model:
+
+Interpretation:
+
+What story is starting to take place? 
+
