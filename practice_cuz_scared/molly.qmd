@@ -313,3 +313,38 @@ vif_table.round(2)
 ```
 
 No multicollinearity concerns. The maximum VIG is 1.46 and all other predictors hovering near 1.12-1.38, non of the variables share strong linear redundancies.
+
+# Stratified 5-Fold Cross-Validation for Cutoff Tuning
+```{python}
+from sklearn.model_selection import train_test_split, StratifiedKFold
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# 1. Define candidate cutoffs
+cutoffs = np.linspace(0.01, 0.99, 99)
+
+# 2. Stratified 5-Fold CV on training set
+skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+oof_probs = np.zeros(len(train))
+y_train_arr = train['Finalist'].to_numpy()
+
+for train_idx, val_idx in skf.split(train, y_train_arr):
+    fold_train = train.iloc[train_idx]
+    fold_val = train.iloc[val_idx]
+    
+    fold_model = smf.logit(formula=formula, data=fold_train).fit(disp=False, maxiter=100)
+    oof_probs[val_idx] = fold_model.predict(fold_val)
+
+# 3. Calculate out-of-fold accuracy for each threshold
+cv_accuracies = []
+for c in cutoffs:
+    oof_pred = (oof_probs >= c).astype(int)
+    acc = accuracy_score(y_train_arr, oof_pred)
+    cv_accuracies.append(acc)
+
+best_idx = int(np.argmax(cv_accuracies))
+best_cutoff = cutoffs[best_idx]
+best_accuracy = cv_accuracies[best_idx]
+
+print(f"Optimal Cutoff Probability: {best_cutoff:.2f}")
+print(f"Max Out-of-Fold Accuracy:  {best_accuracy:.4f}")
+```
