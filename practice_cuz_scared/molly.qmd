@@ -1,10 +1,5 @@
 # Milestone 15
 
-Run initial Model:
-
-Interpretation:
-
-What story is starting to take place? 
 
 
 ```{python}
@@ -15,7 +10,7 @@ import statsmodels.formula.api as smf
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
-dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_cleaned.csv")
+dwts_data = pd.read_csv(r"/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
 
 # FameScore is left untouched (no data collected yet), so it is not used below
 for col in ["celebrity_age_during_season", "week1_avg_judge_score"]:
@@ -347,4 +342,54 @@ best_accuracy = cv_accuracies[best_idx]
 
 print(f"Optimal Cutoff Probability: {best_cutoff:.2f}")
 print(f"Max Out-of-Fold Accuracy:  {best_accuracy:.4f}")
+```
+
+# Lasso
+
+```{python}
+#| warning: false
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, roc_auc_score
+from sklearn.model_selection import train_test_split, StratifiedKFold, GridSearchCV
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.utils import resample
+
+# Use the existing train and test data
+cols = ['Gender', 'age_decade', 'week1_avg_judge_score', 'dance_experience', 'industry']
+X_train = pd.get_dummies(train[cols], drop_first = True).astype(float)
+X_test = pd.get_dummies(test[cols]).astype(float).reindex(columns = X_train.columns, fill_value = 0)
+y_train = train['Finalist'].to_numpy()
+y_test = test['Finalist'].to_numpy()
+
+# Create a pipeline
+lasso_pipe = Pipeline([
+  ('feature_engineering', StandardScaler()),
+  ('classification', LogisticRegression(penalty = 'l1', solver = 'saga'))
+])
+```
+
+
+```{python}
+#| warning: false
+# Create a grid using a log scale (inverse of regularization strength)
+hyper_grid = {'classification__C': np.logspace(-10, 10, 30)}
+
+# Use the grid to tune hyperparameters via cross-validation
+kfold_cv = StratifiedKFold(n_splits = 5)
+tune = GridSearchCV(
+  lasso_pipe, hyper_grid, scoring = 'accuracy', 
+  cv = kfold_cv, n_jobs = -1, refit = True
+)
+tune.fit(X_train, y_train)
+
+# Extract the best hyperparameter and CV accuracy
+best_C = tune.best_params_['classification__C']
+best_cv_score = tune.best_score_
+
+print(
+  f'Best C: {best_C}', 
+  f'Best CV Accuracy: {best_cv_score:.4f}', 
+  sep = '\n'
+)
 ```
