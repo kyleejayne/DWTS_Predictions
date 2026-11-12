@@ -4,3 +4,4 @@ df = pd.read_csv(r"C:\Users\erika\OneDrive\Desktop\DATA 5600\Project2\data5600-p
 
 industry = df['celebrity_industry'].unique()
 print(industry)
+
