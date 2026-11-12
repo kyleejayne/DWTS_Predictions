@@ -469,36 +469,105 @@ print(
 )
 ```
 
+# Bootstrap
 
 ```{python}
-# Shared setup, run once
-cols = ['Gender', 'age_decade', 'week1_avg_judge_score', 'dance_experience', 'industry']
-X_train = pd.get_dummies(train[cols], drop_first=True).astype(float)
-X_test = pd.get_dummies(test[cols]).astype(float).reindex(columns=X_train.columns, fill_value=0)
-y_train = train['Finalist'].to_numpy()
-y_test = test['Finalist'].to_numpy()
+import numpy as np
+import pandas as pd
+import patsy
+import polars as pl
+from plotnine import ggplot, aes, geom_point, geom_errorbarh, geom_vline, labs
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, roc_auc_score
+from sklearn.model_selection import StratifiedKFold, GridSearchCV
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.utils import resample
 
+# 1. Build X and y using patsy matching your formula on the real data
+y_train_pat, X_full = patsy.dmatrices(formula, data=train, return_type="dataframe")
+y_train = y_train_pat["Finalist"]
+X_train = X_full.drop(columns="Intercept")
+
+y_test_pat, X_test_full = patsy.dmatrices(formula, data=test, return_type="dataframe")
+y_test = y_test_pat["Finalist"]
+X_test = X_test_full.drop(columns="Intercept")
+
+predictors = list(X_train.columns)
+
+# 2. Ridge pipeline and grid search
+ridge_pipe = Pipeline([
+    ('feature_engineering', StandardScaler()),
+    ('classification', LogisticRegression(penalty='l2', solver='lbfgs', max_iter=5000))
+])
+
+hyper_grid = {'classification__C': np.logspace(-10, 10, 30)}
 kfold_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-C_grid = np.logspace(-10, 10, 30)
 
-pipes = {
-    'Lasso': (LogisticRegression(penalty='l1', solver='saga', max_iter=5000, random_state=42),
-              {'classification__C': C_grid}),
-    'Ridge': (LogisticRegression(penalty='l2', solver='saga', max_iter=5000, random_state=42),
-              {'classification__C': C_grid}),
-    'Elastic Net': (LogisticRegression(penalty='elasticnet', solver='saga', max_iter=5000, random_state=42),
-              {'classification__C': C_grid,
-               'classification__l1_ratio': [0.1, 0.25, 0.5, 0.75, 0.9]}),
-}
+tune = GridSearchCV(
+    ridge_pipe, hyper_grid, scoring='accuracy',
+    cv=kfold_cv, n_jobs=-1, refit=True
+)
+tune.fit(X_train, y_train)
 
-results = {}
-for name, (clf, grid) in pipes.items():
-    pipe = Pipeline([('feature_engineering', StandardScaler()), ('classification', clf)])
-    tune = GridSearchCV(pipe, grid, scoring='accuracy', cv=kfold_cv, n_jobs=-1, refit=True)
-    tune.fit(X_train, y_train)
-    results[name] = {'best_C': tune.best_params_['classification__C'],
-                     'best_l1': tune.best_params_.get('classification__l1_ratio'),
-                     'cv_accuracy': tune.best_score_}
+best_C = tune.best_params_['classification__C']
+print(f'Best C: {best_C}', f'Best CV Accuracy: {tune.best_score_:.4f}', sep='\n')
 
-pd.DataFrame(results).T
+# 3. Extract point estimates from refit best_estimator
+best_estimator = tune.best_estimator_
+ridge_final = best_estimator.named_steps['classification']
+intercept = ridge_final.intercept_.ravel()
+slopes = ridge_final.coef_.ravel()
+point_est = np.concatenate([intercept, slopes])
+
+# 4. Update pipeline for bootstrapping with optimal C
+ridge_boot_pipe = Pipeline([
+    ('feature_engineering', StandardScaler()),
+    ('classification', LogisticRegression(penalty='l2', C=best_C, solver='lbfgs', max_iter=5000))
+])
+
+# 5. Bootstrap confidence intervals using empirical resampling of the real training set
+n_samples = 100
+boot_est = np.empty((n_samples, len(point_est)))
+for b in range(n_samples):
+    X_b, y_b = resample(X_train, y_train, replace=True, random_state=42 + b)
+    
+    ridge_boot_pipe.fit(X_b, y_b)
+    ridge_b = ridge_boot_pipe.named_steps['classification']
+    
+    intercept_b = ridge_b.intercept_.ravel()
+    slopes_b = ridge_b.coef_.ravel()
+    point_est_b = np.concatenate([intercept_b, slopes_b])
+    boot_est[b, :] = point_est_b
+
+ci_lower = np.percentile(boot_est, 2.5, axis=0)
+ci_upper = np.percentile(boot_est, 97.5, axis=0)
+
+# 6. Output point and interval estimates table
+int_est = pl.DataFrame({
+    'predictors': ['Intercept'] + predictors,
+    'point_est': point_est,
+    'ci_lower': ci_lower,
+    'ci_upper': ci_upper
+})
+print(int_est)
+
+# 7. Plot the confidence intervals
+p_plot = (
+    ggplot(int_est, aes(x='point_est', y='predictors'))
+    + geom_point()
+    + geom_errorbarh(aes(xmin='ci_lower', xmax='ci_upper'), height=0.2)
+    + geom_vline(xintercept=0, color='red', linetype='--')
+    + labs(x='Coefficient Estimate', y='Predictors', title='Ridge Coefficient Confidence Intervals')
+)
+print(p_plot)
+
+# 8. Evaluate on test data
+probs_test = best_estimator.predict_proba(X_test)[:, 1]
+preds_test = (probs_test >= 0.50).astype(int)
+
+test_accuracy = accuracy_score(y_test, preds_test)
+test_auc = roc_auc_score(y_test, probs_test)
+
+print(f'Test Accuracy: {test_accuracy:.4f}', f'Test AUC: {test_auc:.4f}', sep='\n')
 ```
