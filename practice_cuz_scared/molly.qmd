@@ -468,3 +468,37 @@ print(
     sep='\n'
 )
 ```
+
+
+```{python}
+# Shared setup, run once
+cols = ['Gender', 'age_decade', 'week1_avg_judge_score', 'dance_experience', 'industry']
+X_train = pd.get_dummies(train[cols], drop_first=True).astype(float)
+X_test = pd.get_dummies(test[cols]).astype(float).reindex(columns=X_train.columns, fill_value=0)
+y_train = train['Finalist'].to_numpy()
+y_test = test['Finalist'].to_numpy()
+
+kfold_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+C_grid = np.logspace(-10, 10, 30)
+
+pipes = {
+    'Lasso': (LogisticRegression(penalty='l1', solver='saga', max_iter=5000, random_state=42),
+              {'classification__C': C_grid}),
+    'Ridge': (LogisticRegression(penalty='l2', solver='saga', max_iter=5000, random_state=42),
+              {'classification__C': C_grid}),
+    'Elastic Net': (LogisticRegression(penalty='elasticnet', solver='saga', max_iter=5000, random_state=42),
+              {'classification__C': C_grid,
+               'classification__l1_ratio': [0.1, 0.25, 0.5, 0.75, 0.9]}),
+}
+
+results = {}
+for name, (clf, grid) in pipes.items():
+    pipe = Pipeline([('feature_engineering', StandardScaler()), ('classification', clf)])
+    tune = GridSearchCV(pipe, grid, scoring='accuracy', cv=kfold_cv, n_jobs=-1, refit=True)
+    tune.fit(X_train, y_train)
+    results[name] = {'best_C': tune.best_params_['classification__C'],
+                     'best_l1': tune.best_params_.get('classification__l1_ratio'),
+                     'cv_accuracy': tune.best_score_}
+
+pd.DataFrame(results).T
+```
