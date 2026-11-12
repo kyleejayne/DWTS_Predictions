@@ -347,7 +347,6 @@ print(f"Max Out-of-Fold Accuracy:  {best_accuracy:.4f}")
 ```
 
 # Lasso
-
 ```{python}
 #| warning: false
 from sklearn.linear_model import LogisticRegression
@@ -394,6 +393,33 @@ print(
   f'Best CV Accuracy: {best_cv_score:.4f}', 
   sep = '\n'
 )
+```
+
+# Ridge Regression 
+```{python}
+# Create a pipeline
+ridge_pipe = Pipeline([
+('feature_engineering', StandardScaler()),
+('classification', LogisticRegression(penalty = 'l2'))
+])
+# Create a grid using a log scale (inverse of regularization strength)
+hyper_grid = {'classification__C': np.logspace(-10, 10, 30)}
+
+# Use the grid to tune hyperparameters via cross-validation
+kfold_cv = StratifiedKFold(n_splits = 5)
+tune = GridSearchCV(
+ridge_pipe, hyper_grid, scoring = 'accuracy',
+cv = kfold_cv, n_jobs = -1, refit = True
+)
+tune.fit(X_train, y_train)
+# Extract the best hyperparameter and CV accuracy
+best_C = tune.best_params_['classification__C']
+best_cv_score = tune.best_score_
+
+print(
+f'Best C: {best_C}',
+f'Best CV Accuracy: {best_cv_score:.4f}',
+sep = '\n')
 ```
 
 # Elastic Net 
