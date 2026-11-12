@@ -103,7 +103,7 @@ print("Baseline log loss:", log_loss(test["Finalist"], np.full(len(test), base))
 # Parameter estimates
 
 Odds ratios are per one-unit change, holding the other variables fixed.
-
+multiple logistic regression model interpretation:
 - Age (OR 0.48, CI 0.36 to 0.64): Each additional decade of age cuts the odds of reaching the finale by about half. For a contestant at a 28% chance, ten extra years lowers it to roughly 16%. This is the clearest effect in the model.
 - Week 1 average score (OR 2.07, CI 1.53 to 2.80): Each extra point on the week 1 average roughly doubles the odds. For the same 28% contestant, one more point lifts it to about 45%. This is the other clear effect.
 - Gender (OR 1.90, CI 1.02 to 3.52, p = 0.043): This is borderline. The interval barely excludes 1, so I’d call it suggestive. Male is coded as 1 and male contestants had higher odds of reaching the finale than female contestants. 
@@ -468,6 +468,7 @@ print(
     sep='\n'
 )
 ```
+<<<<<<< HEAD
 
 # Bootstrap
 
@@ -571,3 +572,5 @@ test_auc = roc_auc_score(y_test, probs_test)
 
 print(f'Test Accuracy: {test_accuracy:.4f}', f'Test AUC: {test_auc:.4f}', sep='\n')
 ```
+=======
+>>>>>>> e499af39eab7fae43212b8a45b5b932528ad3f94
