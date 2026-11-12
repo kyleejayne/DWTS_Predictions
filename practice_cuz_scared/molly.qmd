@@ -10,8 +10,10 @@ import statsmodels.formula.api as smf
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
-dwts_data = pd.read_csv(r"/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
+dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_cleaned.csv")
+```
 
+```{python}
 # FameScore is left untouched (no data collected yet), so it is not used below
 for col in ["celebrity_age_during_season", "week1_avg_judge_score"]:
     dwts_data[col] = pd.to_numeric(dwts_data[col], errors="coerce")
@@ -391,5 +393,52 @@ print(
   f'Best C: {best_C}', 
   f'Best CV Accuracy: {best_cv_score:.4f}', 
   sep = '\n'
+)
+```
+
+# Elastic Net 
+```{python}
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
+import patsy
+
+# Build X and y from the same formula as the GLM (sklearn fits its own intercept)
+y_train, X_full = patsy.dmatrices(formula, data=train, return_type="dataframe")
+y_train = y_train["Finalist"]
+X_train = X_full.drop(columns="Intercept")
+
+# Same CV scheme as the cutoff tuning
+kfold_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+# Elastic net pipeline (scaling happens inside each fold)
+elastic_pipe = Pipeline([
+    ('feature_engineering', StandardScaler()),
+    ('classification', LogisticRegression(
+        penalty='elasticnet', solver='saga', max_iter=5000, random_state=42
+    ))
+])
+
+hyper_grid = {
+    'classification__C': np.logspace(-4, 2, 30),
+    'classification__l1_ratio': [0.1, 0.25, 0.5, 0.75, 0.9]
+}
+
+tune = GridSearchCV(
+    elastic_pipe, hyper_grid, scoring='accuracy',
+    cv=kfold_cv, n_jobs=-1, refit=True
+)
+tune.fit(X_train, y_train)
+
+best_C = tune.best_params_['classification__C']
+best_l1 = tune.best_params_['classification__l1_ratio']
+best_cv_score = tune.best_score_
+
+print(
+    f'Best C: {best_C}',
+    f'Best l1_ratio: {best_l1}',
+    f'Best CV Accuracy: {best_cv_score:.4f}',
+    sep='\n'
 )
 ```
