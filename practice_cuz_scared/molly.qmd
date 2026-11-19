@@ -380,7 +380,7 @@ hyper_grid = {'classification__C': np.logspace(-10, 10, 30)}
 kfold_cv = StratifiedKFold(n_splits = 5)
 tune = GridSearchCV(
   lasso_pipe, hyper_grid, scoring = 'accuracy', 
-  cv = kfold_cv, n_jobs = -1, refit = True
+  cv = kfold_cv, n_jobs = 1, refit = True
 )
 tune.fit(X_train, y_train)
 
@@ -409,7 +409,7 @@ hyper_grid = {'classification__C': np.logspace(-10, 10, 30)}
 kfold_cv = StratifiedKFold(n_splits = 5)
 tune = GridSearchCV(
 ridge_pipe, hyper_grid, scoring = 'accuracy',
-cv = kfold_cv, n_jobs = -1, refit = True
+cv = kfold_cv, n_jobs = 1, refit = True
 )
 tune.fit(X_train, y_train)
 # Extract the best hyperparameter and CV accuracy
@@ -453,7 +453,7 @@ hyper_grid = {
 
 tune = GridSearchCV(
     elastic_pipe, hyper_grid, scoring='accuracy',
-    cv=kfold_cv, n_jobs=-1, refit=True
+    cv=kfold_cv, n_jobs=1, refit=True
 )
 tune.fit(X_train, y_train)
 
@@ -506,7 +506,7 @@ kfold_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
 tune = GridSearchCV(
     ridge_pipe, hyper_grid, scoring='accuracy',
-    cv=kfold_cv, n_jobs=-1, refit=True
+    cv=kfold_cv, n_jobs=1, refit=True
 )
 tune.fit(X_train, y_train)
 
@@ -665,7 +665,7 @@ for name, penalty, solver in [
         grid["model__l1_ratio"] = [0.25, 0.50, 0.75]
 
     models[name] = GridSearchCV(
-        pipeline, grid, cv=inner_cv, scoring="neg_log_loss", n_jobs=-1
+        pipeline, grid, cv=inner_cv, scoring="neg_log_loss", n_jobs=1
     )
 
 # Limit PCR to fewer components than the original encoded predictor count.
@@ -674,7 +674,7 @@ models["PCR (logistic)"] = GridSearchCV(
     {"pca__n_components": list(range(1, X_m20.shape[1]))},
     cv=inner_cv,
     scoring="neg_log_loss",
-    n_jobs=-1,
+    n_jobs=1,
 )
 
 rows = []
