@@ -3,6 +3,7 @@
 
 
 ```{python}
+#| warning: false
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -10,10 +11,11 @@ import statsmodels.formula.api as smf
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
-dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_cleaned.csv")
+dwts_data = pd.read_csv(r"/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_dataset_csv.csv")
 ```
 
 ```{python}
+#| warning: false
 # FameScore is left untouched (no data collected yet), so it is not used below
 for col in ["celebrity_age_during_season", "week1_avg_judge_score"]:
     dwts_data[col] = pd.to_numeric(dwts_data[col], errors="coerce")
@@ -35,6 +37,7 @@ print(dwts_data.shape, dwts_data["Finalist"].mean())
 Stratifying on `Finalist` keeps the finalist rate similar in both sets. The seed is fixed so results are reproducible.
 
 ```{python}
+#| warning: false
 # FameScore stays in dwts_data but is ignored for now (column is empty)
 needed = ["Finalist", "Gender", "age_decade", "week1_avg_judge_score",
           "dance_experience", "industry"]
@@ -48,6 +51,7 @@ print(len(train), len(test), train["Finalist"].mean(), test["Finalist"].mean())
 # Fit the MLE on the training set
 
 ```{python}
+#| warning: false
 formula = ("Finalist ~ C(Gender) + age_decade + week1_avg_judge_score "
            "+ dance_experience + C(industry)")
 
@@ -56,6 +60,7 @@ print(fit.summary())
 ```
 
 ```{python}
+#| warning: false
 ci = fit.conf_int()
 results = pd.DataFrame({
     "coef": fit.params,
@@ -71,6 +76,7 @@ results
 # Evaluate on the test set
 
 ```{python}
+#| warning: false
 def evaluate(data, name):
     p = fit.predict(data)
     y = data["Finalist"]
@@ -88,6 +94,7 @@ pd.concat([evaluate(train, "train"), evaluate(test, "test")], axis=1).round(3)
 ```
 
 ```{python}
+#| warning: false
 # Baseline: always predict the training finalist rate
 base = train["Finalist"].mean()
 print("Baseline accuracy:", max(test["Finalist"].mean(), 1 - test["Finalist"].mean()))
@@ -119,6 +126,7 @@ multiple logistic regression model interpretation:
 
 # Simulated Data
 ```{python}
+#| warning: false
 import arviz as az
 import bambi as bmb
 import numpy as np
@@ -152,6 +160,7 @@ data_arr = sim_data(n = 500, beta_0 = -4.0, beta_gender = 0.15, beta_age = 0.025
 
 
 ```{python}
+#| warning: false
 # Convert array to a dataframe
 data_df = pl.DataFrame(data_arr, schema = ['finale', 'gender', 'age', 'athlete', 'actor', 'musician', 'influencer', 'popularity', 'pro', 'hotness']).to_pandas()
 
@@ -167,6 +176,7 @@ Load Data:
 # Validity:
 
 ```{python}
+#| warning: false
 import pandas as pd
 from plotnine import ggplot, aes, geom_bar, geom_point, geom_hline, geom_smooth, labs
 # Convert outcome variables to matching string scales for plotnine
@@ -193,6 +203,7 @@ I would say that validity is a fail. However, we're not sure that our simulated 
 # Representativeness:
 
 ```{python}
+#| warning: false
 # Fit linear probability model for residual diagnostics
 fit_lpm = smf.ols(
   'Finalist ~ Gender + celebrity_age_during_season + dance_experience', 
@@ -234,6 +245,7 @@ dffits_cutoff = 1 if n <= 30 else 2 * np.sqrt(p / n)
 
 
 ```{python}
+#| warning: false
 # Extract residuals and fitted values
 dwts_diag = dwts_diag.copy()
 
@@ -255,6 +267,7 @@ dwts_diag["fitted_values"] = fit_lpm.fittedvalues
 # Independence
 
 ```{python}
+#| warning: false
 import numpy as np
 import polars as pl
 from pyprojroot.here import here
@@ -266,6 +279,7 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 # Independence (Residual Sequence Plot)
 ```{python}
+#| warning: false
 # Sequential residuals plot
 train['observation'] = range(len(train))
 train['residuals_02'] = fit_lpm.resid
@@ -285,6 +299,7 @@ No fanning or funneling. The plot behaves as expected, demonstrating that sequen
 
 # Identifiability (Multicollinearity/VIF)
 ```{python}
+#| warning: false
 # VIF table
 import patsy
 
@@ -313,6 +328,7 @@ No multicollinearity concerns. The maximum VIG is 1.46 and all other predictors 
 
 # Stratified 5-Fold Cross-Validation for Cutoff Tuning
 ```{python}
+#| warning: false
 from sklearn.model_selection import train_test_split, StratifiedKFold
 from sklearn.metrics import accuracy_score, confusion_matrix
 
@@ -397,6 +413,7 @@ print(
 
 # Ridge Regression 
 ```{python}
+#| warning: false
 # Create a pipeline
 ridge_pipe = Pipeline([
 ('feature_engineering', StandardScaler()),
@@ -424,6 +441,7 @@ sep = '\n')
 
 # Elastic Net 
 ```{python}
+#| warning: false
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
@@ -472,6 +490,7 @@ print(
 # Bootstrap
 
 ```{python}
+#| warning: false
 import numpy as np
 import pandas as pd
 import patsy
@@ -575,6 +594,7 @@ print(f'Test Accuracy: {test_accuracy:.4f}', f'Test AUC: {test_auc:.4f}', sep='\
 # milestone 20
 
 ```{python}
+#| warning: false
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -626,6 +646,7 @@ for pc in pc_names[:3]:
 
 
 ```{python}
+#| warning: false
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_validate
 from sklearn.pipeline import Pipeline
@@ -708,5 +729,6 @@ print("PCR components selected:", models["PCR (logistic)"].best_params_["pca__n_
 
 
 ```{python}
+#| warning: false
 print(comparison.round(4).to_string(index=False))
 ```
