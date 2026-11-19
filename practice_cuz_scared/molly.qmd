@@ -705,3 +705,8 @@ print(f"Lowest CV log loss: {winner['Model']} ({winner['Mean CV log loss']:.4f})
 models["PCR (logistic)"].fit(X_m20, y_m21)
 print("PCR components selected:", models["PCR (logistic)"].best_params_["pca__n_components"])
 ```
+
+
+```{python}
+print(comparison.round(4).to_string(index=False))
+```
