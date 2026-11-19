@@ -468,7 +468,6 @@ print(
     sep='\n'
 )
 ```
-<<<<<<< HEAD
 
 # Bootstrap
 
@@ -572,5 +571,137 @@ test_auc = roc_auc_score(y_test, probs_test)
 
 print(f'Test Accuracy: {test_accuracy:.4f}', f'Test AUC: {test_auc:.4f}', sep='\n')
 ```
-=======
->>>>>>> e499af39eab7fae43212b8a45b5b932528ad3f94
+
+# milestone 20
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import patsy
+
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+
+# Rebuild the model matrix from the original logistic regression formula.
+# PCA uses only X; Finalist is saved separately for Milestone 21.
+y_design, X_design = patsy.dmatrices(formula, data=train, return_type="dataframe")
+X_m20 = X_design.drop(columns="Intercept")
+y_m21 = y_design["Finalist"].astype(int)
+
+pca = PCA()
+pca.fit(StandardScaler().fit_transform(X_m20))
+
+pc_names = [f"PC{i}" for i in range(1, pca.n_components_ + 1)]
+variance = pd.DataFrame(
+    {
+        "Variance explained (%)": 100 * pca.explained_variance_ratio_,
+        "Cumulative variance (%)": 100 * pca.explained_variance_ratio_.cumsum(),
+    },
+    index=pc_names,
+)
+display(variance.round(1))
+
+fig, ax = plt.subplots(figsize=(7, 4))
+pc_numbers = np.arange(1, len(pc_names) + 1)
+ax.plot(pc_numbers, variance["Variance explained (%)"], marker="o")
+ax.set(
+    xlabel="Principal component",
+    ylabel="Predictor variance explained (%)",
+    title="DWTS PCA scree plot",
+    xticks=pc_numbers,
+)
+plt.show()
+
+weights = pd.DataFrame(pca.components_.T, index=X_m20.columns, columns=pc_names)
+
+# Show the largest weights by magnitude, keeping their signs for interpretation.
+for pc in pc_names[:3]:
+    top = weights[pc].abs().nlargest(4).index
+    print(f"\n{pc} — largest weights")
+    print(weights.loc[top, pc].round(3).to_string())
+```
+
+# milestone 21
+
+
+```{python}
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_validate
+from sklearn.pipeline import Pipeline
+
+outer_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+outer_folds = list(outer_cv.split(X_m20, y_m21))
+inner_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=43)
+
+c_values = np.logspace(-3, 2, 12)
+
+logistic = Pipeline([
+    ("scale", StandardScaler()),
+    ("model", LogisticRegression(penalty=None, max_iter=5000)),
+])
+
+pcr = Pipeline([
+    ("scale", StandardScaler()),
+    ("pca", PCA()),
+    ("model", LogisticRegression(penalty=None, max_iter=5000)),
+])
+
+models = {"Logistic regression": logistic}
+
+for name, penalty, solver in [
+    ("Ridge logistic", "l2", "lbfgs"),
+    ("Lasso logistic", "l1", "saga"),
+    ("Elastic net logistic", "elasticnet", "saga"),
+]:
+    pipeline = Pipeline([
+        ("scale", StandardScaler()),
+        ("model", LogisticRegression(
+            penalty=penalty, solver=solver, max_iter=10000, random_state=42
+        )),
+    ])
+    grid = {"model__C": c_values}
+    if penalty == "elasticnet":
+        grid["model__l1_ratio"] = [0.25, 0.50, 0.75]
+
+    models[name] = GridSearchCV(
+        pipeline, grid, cv=inner_cv, scoring="neg_log_loss", n_jobs=-1
+    )
+
+# Limit PCR to fewer components than the original encoded predictor count.
+models["PCR (logistic)"] = GridSearchCV(
+    pcr,
+    {"pca__n_components": list(range(1, X_m20.shape[1]))},
+    cv=inner_cv,
+    scoring="neg_log_loss",
+    n_jobs=-1,
+)
+
+rows = []
+for name, model in models.items():
+    scores = cross_validate(
+        model,
+        X_m20,
+        y_m21,
+        cv=outer_folds,
+        scoring={"log_loss": "neg_log_loss", "auc": "roc_auc"},
+        error_score="raise",
+    )
+    fold_losses = -scores["test_log_loss"]
+    rows.append({
+        "Model": name,
+        "Mean CV log loss": fold_losses.mean(),
+        "Fold SD (log loss)": fold_losses.std(ddof=1),
+        "Mean CV AUC": scores["test_auc"].mean(),
+    })
+
+comparison = pd.DataFrame(rows).sort_values("Mean CV log loss")
+display(comparison.round(4))
+
+winner = comparison.iloc[0]
+print(f"Lowest CV log loss: {winner['Model']} ({winner['Mean CV log loss']:.4f})")
+
+# Tune PCR on the full training split to report a final component count.
+models["PCR (logistic)"].fit(X_m20, y_m21)
+print("PCR components selected:", models["PCR (logistic)"].best_params_["pca__n_components"])
+```

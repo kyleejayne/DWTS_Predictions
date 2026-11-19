@@ -1216,6 +1216,8 @@ df[week_columns] = (
 
 df["Finalist"] = False
 
+# adding the finalist column 
+# how many finalist per season? 
 for season in df["season"].unique():
     season_rows = df["season"] == season
 
@@ -1233,10 +1235,9 @@ for season in df["season"].unique():
             break
 
 # print(df.head(10))
-# print(df.loc[
-#     df["celebrity_name"].str.strip().str.lower() == "jojo siwa",
-#     ["celebrity_name", "Gender"]
-# ])
+
+#sytax for looking someone up with something else:
+# print(df.loc[df["celebrity_name"].str.strip().str.lower() == "jojo siwa",["celebrity_name", "Gender"]])
 
 # cleaning up the results column, making sure that everything is unified
 df["results"] = (
@@ -1281,13 +1282,6 @@ dance_experience_list = [
 df["dance_experience"] = df["celebrity_name"].isin(dance_experience_list).astype(int)
 df = df.drop(columns = ["Hotness Score","dance experience "])
 
-# dropping season 15
-df = df[df['season'] != 15]
-
-# changing gender and finalist to boolean
-df['Finalist'] = df['Finalist'].astype(int)
-df['Gender'] = (df['Gender'] == 'Male').astype(int)
-
 #### NOT DONE YET ####################################################################################
 # # Replace these example scores with your actual averages
 # fame_scores = {
@@ -1303,7 +1297,7 @@ df['Gender'] = (df['Gender'] == 'Male').astype(int)
 ########################################################################################################
 
 # saving the CSV making sure that all the columns get added properly and saved to the correct place
-output_path = Path("project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
+output_path = Path("project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
 
 df.to_csv(output_path, index=False)
 
