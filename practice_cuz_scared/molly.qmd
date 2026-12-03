@@ -575,6 +575,7 @@ print(f'Test Accuracy: {test_accuracy:.4f}', f'Test AUC: {test_auc:.4f}', sep='\
 # milestone 20
 
 ```{python}
+#| warning: false`
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -626,6 +627,7 @@ for pc in pc_names[:3]:
 
 
 ```{python}
+#| warning: false`
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_validate
 from sklearn.pipeline import Pipeline

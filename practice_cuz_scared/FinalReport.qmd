@@ -1,0 +1,14 @@
+---
+title: "Predicting Dancing with the Stars Finalists"
+author: Erika James, Mia Cardon, Kylee McMullin, Molly Staheli
+format: typst
+---
+***********BREAK DOWN/POSSIBLE ROLES***************
+#1 - plan and build: business objective and simulation
+    Introduction, business decison, loss function, ideal data, simulation and checking whether the model recovers the known parameters
+#2 - data and exploration: data preparationa and EDA
+    Source and link, filtering and sampling, cleaning, variable definitions, summary statistics, exploratory graphs, and data limitations
+#3 - Model and Diagnose: Model specifications and assumptions
+    Model equation, preditor and transformation choices, diagnostic plots, influence and collinearity checks, needed corrections - MOLLYYYYY
+#4 - Results and business implications
+    Model comparison and selection, final coefficient interpetations, confidence intervals, overall fit, test perfomance, predictions, recommendations and conclusion 
