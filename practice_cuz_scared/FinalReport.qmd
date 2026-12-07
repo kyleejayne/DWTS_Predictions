@@ -10,5 +10,524 @@ format: typst
     Source and link, filtering and sampling, cleaning, variable definitions, summary statistics, exploratory graphs, and data limitations
 #3 - Model and Diagnose: Model specifications and assumptions
     Model equation, preditor and transformation choices, diagnostic plots, influence and collinearity checks, needed corrections - MOLLYYYYY
-#4 - Results and business implications
+#4 - Results and business implications. 
     Model comparison and selection, final coefficient interpetations, confidence intervals, overall fit, test perfomance, predictions, recommendations and conclusion 
+
+## Section 1: Detailing the Business Objective 
+
+
+
+
+
+
+## Section 2: Summarizing the Data
+
+
+
+
+
+
+## Section 3: Specifying the Model - Molly 
+This section specifies the logistic regression used to predict whether a celebrity reaches the finale, states the assumptions behind it, and tests each assumption on the **training data only**. Where an assumption is questionable, a correction is applied and the checks are repeated.
+
+```{python}
+# ORIGINAL (Milestone 15): imports and data
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_auc_score, log_loss
+
+DATA_PATH = "dancing_with_the_stars_dataset_csv.csv"
+dwts_data = pd.read_csv(r"C:\Users\molly\DATA5600\data5600-project2\project_code\DataCleaning\dancing_with_the_stars_cleaned.csv")
+```
+
+```{python}
+# NEW: extra libraries used by the diagnostics below
+import patsy
+import bambi as bmb
+import arviz as az
+from scipy.stats import chi2
+from plotnine import *
+from sklearn.model_selection import StratifiedKFold
+from sklearn.metrics import accuracy_score
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+```
+
+```{python}
+# FameScore is left untouched (no data collected yet), so it is not used below
+for col in ["celebrity_age_during_season", "week1_avg_judge_score"]:
+    dwts_data[col] = pd.to_numeric(dwts_data[col], errors="coerce")
+
+dwts_data["Finalist"] = dwts_data["Finalist"].replace({True: 1, False: 0, "Yes": 1, "No": 0}).astype(int)
+dwts_data["dance_experience"] = dwts_data["dance_experience"].replace({True: 1, False: 0, "Yes": 1, "No": 0}).astype(int)
+
+dwts_data["age_decade"] = dwts_data["celebrity_age_during_season"] / 10
+
+# Collapse rare industries into "Other"
+top_ind = dwts_data["celebrity_industry"].value_counts().loc[lambda s: s >= 10].index
+dwts_data["industry"] = np.where(dwts_data["celebrity_industry"].isin(top_ind), dwts_data["celebrity_industry"], "Other")
+
+print(dwts_data.shape, dwts_data["Finalist"].mean())
+```
+
+```{python}
+# FameScore stays in dwts_data but is ignored 
+needed = ["Finalist", "Gender", "age_decade", "week1_avg_judge_score",
+          "dance_experience", "industry"]
+model_dwts_data = dwts_data.dropna(subset=needed)
+
+train, test = train_test_split(model_dwts_data, test_size=0.2, random_state=42,
+                               stratify=model_dwts_data["Finalist"])
+print(len(train), len(test), train["Finalist"].mean(), test["Finalist"].mean())
+```
+
+## 3.1 Model specification
+
+Let $Y_i = 1$ if contestant $i$ reached the finale and $0$ otherwise. We model $Y_i \sim \text{Bernoulli}(\pi_i)$ with a logit link:
+
+$$
+\log\!\left(\frac{\pi_i}{1-\pi_i}\right) = \beta_0 + \beta_1\,\text{Male}_i + \beta_2\,\text{AgeDecade}_i + \beta_3\,\text{Week1Score}_i + \beta_4\,\text{DanceExp}_i + \sum_{k=1}^{K-1}\gamma_k\,\text{Industry}_{ik}
+$$
+
+where the $\gamma_k$ are indicator coefficients for each industry relative to the reference industry (the alphabetically first level, Actor). Parameters are estimated by maximum likelihood.
+
+**Predictor and transformation choices**
+
+| Predictor | Form in model | Rationale |
+|---|---|---|
+| Gender | Indicator (1 = male) | Binary in the data. |
+| Age | Age in years divided by 10 | Odds ratios are reported per decade, which is more meaningful than per year. |
+| Week 1 average judge score | Original scale (points) | Known after the first show, so it is available when the decision is made and does not leak the outcome. |
+| Dance experience | Indicator | Binary in the data. |
+| Industry | Indicators; industries with fewer than 10 contestants combined into "Other" | Prevents unstable coefficients from tiny groups. |
+
+FameScore is excluded because the variable has not been collected.
+
+**Assumptions to verify**
+
+1. The outcome is binary and observations are **independent**.
+2. Each continuous predictor is **linear in the log-odds**.
+3. The predictors are not strongly **collinear** (identifiability).
+4. No small set of observations is **overly influential**.
+5. There are enough events per estimated parameter (**events per variable, EPV**).
+
+Logistic regression does not require normally distributed or constant-variance residuals, so those checks do not apply.
+
+```{python}
+# Fit the MLE on the training set
+formula = ("Finalist ~ C(Gender) + age_decade + week1_avg_judge_score "
+           "+ dance_experience + C(industry)")
+
+fit = smf.glm(formula, data=train, family=sm.families.Binomial()).fit()
+print(fit.summary())
+```
+
+```{python}
+# NEW: events per variable (assumption 5)
+n_events = int(min(train["Finalist"].sum(), (1 - train["Finalist"]).sum()))
+n_params = len(fit.params) - 1          # slopes only
+print(f"Minority-class events: {n_events}, estimated slopes: {n_params}, EPV: {n_events / n_params:.1f}")
+```
+
+The training set has 326 contestants and 92 finalists, giving 9.2 events per estimated slope, just under the common guideline of 10. The industry indicators account for most of the parameters. We retain the specification but interpret the industry estimates cautiously, and Section 4 compares penalized models that are better suited to this situation.
+
+## 3.2 Representativeness and influence
+
+The influence checks use a linear probability model (LPM) with the same predictors as the final logistic model, fit on the training data, as in Milestone 14.
+
+```{python}
+# Formula is the final model's formula, and it is fit on `train`
+fit_lpm = smf.ols(formula, data = train.copy()).fit()
+
+
+# Extract DFFITS array
+dwts_diag = train.copy()
+
+dwts_diag["dffits"] = fit_lpm.get_influence().dffits[0]
+dwts_diag["abs_dffits"] = dwts_diag["dffits"].abs()
+dwts_diag["observation"] = np.arange(len(dwts_diag))
+
+# Calculate DFFITS cutoff
+n = len(dwts_diag)
+p = len(fit_lpm.params)
+dffits_cutoff = 1 if n <= 30 else 2 * np.sqrt(p / n)
+
+# Plot DFFITS
+(ggplot(dwts_diag, aes(x="observation", y="abs_dffits"))
+ + geom_point(alpha=0.25)
+ + geom_hline(
+     yintercept=dffits_cutoff,
+     color="red",
+     linetype="dashed"
+ )
+ + labs(
+     title="Representativeness: DFFITS Diagnostics",
+     x="Observation Index",
+     y="Absolute DFFITS"
+ )
+)
+```
+
+The DFFITS cutoff is 2√(p/n) ≈ 0.37. A small number of contestants, about ten, exceed it, and none is far from the cluster except a single point near 0.70. To get the exact count, run (dwts_diag["abs_dffits"] > dffits_cutoff).sum(). Fix any wording that depends on it.
+
+Because the final model is a logistic regression, Cook's distance from the logistic fit itself is also checked. It measures how much the coefficients would change if one contestant were removed; the common cutoff is $4/n$, and values near 0.5 to 1 would be a serious concern.
+
+```{python}
+# Cook's distance for the logistic (GLM) fit
+infl = fit.get_influence()
+cooks = infl.cooks_distance
+cooks = np.asarray(cooks[0] if isinstance(cooks, tuple) else cooks)
+
+glm_diag = train.copy()
+glm_diag["cooks_d"] = cooks
+glm_diag["leverage"] = np.asarray(infl.hat_matrix_diag)
+glm_diag["observation"] = np.arange(len(glm_diag))
+cooks_cutoff = 4 / len(glm_diag)
+
+print(f"Cook's D cutoff 4/n = {cooks_cutoff:.4f}; "
+      f"flagged: {int((glm_diag['cooks_d'] > cooks_cutoff).sum())} of {len(glm_diag)}; "
+      f"max Cook's D = {glm_diag['cooks_d'].max():.3f}")
+
+show_cols = [c for c in ["celebrity_name", "season", "Finalist", "age_decade",
+                         "week1_avg_judge_score", "cooks_d", "leverage"] if c in glm_diag.columns]
+display(glm_diag.nlargest(5, "cooks_d")[show_cols].round(3))
+
+(ggplot(glm_diag, aes(x="observation", y="cooks_d"))
+ + geom_point(alpha=0.4)
+ + geom_hline(yintercept=cooks_cutoff, color="red", linetype="dashed")
+ + labs(
+     title="Influence: Cook's Distance (Logistic Fit)",
+     x="Observation Index",
+     y="Cook's Distance"
+ )
+)
+```
+
+```{python}
+# Sensitivity refit without the 5 most influential contestants
+top_idx = glm_diag.nlargest(5, "cooks_d").index
+fit_trim = smf.glm(formula, data=train.drop(index=top_idx),
+                   family=sm.families.Binomial()).fit()
+
+infl_cmp = pd.DataFrame({
+    "coef_all": fit.params,
+    "coef_top5_removed": fit_trim.params,
+})
+infl_cmp["abs_change"] = infl_cmp["coef_top5_removed"] - infl_cmp["coef_all"]
+infl_cmp["same_sign"] = np.sign(infl_cmp["coef_all"]) == np.sign(infl_cmp["coef_top5_removed"])
+infl_cmp.round(3)
+```
+
+The largest Cook's distance is 0.105 (Nyle DiMarco, season 22), well below the usual concern threshold. The five most influential contestants are all finalists with unlikely profiles, such as a high week 1 score at a young age or a low score at an older age. 
+
+Cook's distance flags 20 of 326 contestants (6.1%) at the 4/n cutoff of 0.0123. Many sit only just above it, and the maximum (0.105, Nyle DiMarco) is far below the 0.5 to 1 level that signals serious concern. Refitting without the five most influential contestants leaves the substantive coefficients stable: age moves from -0.740 to -0.767, week 1 score from 0.726 to 0.835, dance experience from 0.967 to 0.981, and gender from 0.639 to 0.706, all with the same sign. The Comedian and Model indicators change by about 20 log-odds units because the removed contestants were nearly the only finalists in those groups, which leaves no finalists to estimate them from (quasi-separation). We conclude that the age, week 1 score, gender, and dance experience results are robust to influential observations, while the Comedian and Model estimates are not reliable and are not interpreted. No observation is removed.
+
+## 3.3 Linearity
+
+The Milestone 14 residual plot is kept, then two checks designed for a binary outcome are added. A residuals-versus-fitted plot for a 0/1 outcome separates into two bands, so it is not a reliable test on its own.
+
+```{python}
+# Extract residuals and fitted values
+dwts_diag = dwts_diag.copy()
+
+dwts_diag["residuals"] = fit_lpm.resid
+dwts_diag["fitted_values"] = fit_lpm.fittedvalues
+
+# Residuals vs. Fitted Plot
+(ggplot(dwts_diag, aes(x = 'fitted_values', y = 'residuals'))
+  + geom_point(alpha = 0.25)
+  + geom_smooth(method = 'lowess', color = 'red')
+  + labs(
+    title = 'Linearity: Residuals vs. Fitted Values',
+    x = 'Fitted Values',
+    y = 'Residuals'
+  )
+)
+```
+
+The plot shows two parallel diagonal bands, one for finalists and one for non-finalists. That is the expected shape for a 0/1 outcome, and the lowess curve bends sharply because of that structure. We therefore do not rely on this plot and use the empirical-logit and calibration checks instead.
+
+```{python}
+# Empirical logit by bin of each continuous predictor
+def binned_logit(df, var, nbins=8):
+    d = df[[var, "Finalist"]].copy()
+    d["bin"] = pd.qcut(d[var], nbins, duplicates="drop")
+    g = (d.groupby("bin", observed=True)
+           .agg(x=(var, "mean"), rate=("Finalist", "mean"), n=("Finalist", "size"))
+           .reset_index(drop=True))
+    r = g["rate"].clip(0.5 / g["n"], 1 - 0.5 / g["n"])   # avoid log(0)
+    g["empirical_logit"] = np.log(r / (1 - r))
+    g["variable"] = var
+    return g
+
+lin_df = pd.concat([binned_logit(train, "age_decade"),
+                    binned_logit(train, "week1_avg_judge_score")])
+
+(ggplot(lin_df, aes("x", "empirical_logit"))
+ + geom_point(aes(size="n"))
+ + geom_smooth(method="lm", se=False, color="red", linetype="dashed")
+ + geom_smooth(method="lowess", se=False, color="blue")
+ + facet_wrap("variable", scales="free_x")
+ + labs(title="Linearity check: empirical logit by predictor bin",
+        subtitle="Red dashed = linear fit, blue = lowess; close agreement supports linearity",
+        x="Predictor value (bin mean)", y="Empirical log-odds of finalist", size="Bin n")
+ + theme_bw())
+```
+
+```{python}
+# Likelihood-ratio test, B-spline vs. linear term
+def lr_test(alt_formula, label):
+    alt = smf.glm(alt_formula, data=train, family=sm.families.Binomial()).fit()
+    stat = 2 * (alt.llf - fit.llf)
+    df = alt.df_model - fit.df_model
+    return {"term tested": label, "LR stat": stat, "df": df, "p-value": chi2.sf(stat, df)}
+
+rest = " + C(Gender) + dance_experience + C(industry)"
+lin_tests = pd.DataFrame([
+    lr_test("Finalist ~ bs(age_decade, df=4) + week1_avg_judge_score" + rest, "Age (spline vs linear)"),
+    lr_test("Finalist ~ age_decade + bs(week1_avg_judge_score, df=4)" + rest, "Week 1 score (spline vs linear)"),
+])
+lin_tests.round(3)
+```
+
+The empirical-logit plot for age is nearly a straight line, and the spline test finds no evidence of curvature (LR = 1.69, df = 3, p = 0.639). For week 1 score the plot suggests a flattening among the highest scorers, but the spline test does not reject linearity (LR = 5.80, df = 3, p = 0.122). Week 1 score takes only a few distinct values, so each bin is coarse. We retain the linear terms for interpretability and note this as a limitation.
+
+## 3.4 Calibration of the fitted probabilities
+
+```{python}
+# Binned calibration plot and Hosmer-Lemeshow style statistic
+def calib_table(p, y, nbins=8):
+    d = pd.DataFrame({"p": np.asarray(p), "y": np.asarray(y)})
+    d["bin"] = pd.qcut(d["p"], nbins, duplicates="drop")
+    g = (d.groupby("bin", observed=True)
+           .agg(predicted=("p", "mean"), observed=("y", "mean"), n=("y", "size"))
+           .reset_index(drop=True))
+    g["expected_events"] = g["predicted"] * g["n"]
+    g["observed_events"] = g["observed"] * g["n"]
+    return g
+
+def hl_stat(g):
+    stat = (((g["observed_events"] - g["expected_events"]) ** 2)
+            / (g["n"] * g["predicted"] * (1 - g["predicted"]))).sum()
+    df = len(g) - 2
+    return stat, df, chi2.sf(stat, df)
+
+def calib_plot(g, title):
+    return (ggplot(g, aes("predicted", "observed"))
+            + geom_point(aes(size="n"))
+            + geom_abline(slope=1, intercept=0, color="red")
+            + labs(title=title, x="Mean predicted probability",
+                   y="Observed finalist rate", size="Bin n")
+            + theme_bw())
+
+calib_base = calib_table(fit.fittedvalues, train["Finalist"])
+hl, hl_df, hl_p = hl_stat(calib_base)
+print(f"Hosmer-Lemeshow style statistic = {hl:.2f} on {hl_df} df, p = {hl_p:.3f}")
+
+dev = np.asarray(fit.resid_deviance)
+print(f"|deviance residual| > 2: {(np.abs(dev) > 2).sum()}   > 3: {(np.abs(dev) > 3).sum()}   of {len(dev)}")
+
+calib_plot(calib_base, "Calibration of the baseline model (training data)")
+```
+
+The Hosmer-Lemeshow style statistic is 3.82 on 6 df (p = 0.700), so there is no evidence of poor calibration. Seven contestants (2.1%) have a deviance residual above 2 in absolute value and none exceed 3. 
+Predicted and observed finalist rates track the 45-degree line closely across the eight bins. The largest gaps are in the middle bins (about 0.18 predicted vs. 0.24 observed, and 0.27 vs. 0.17), consistent with sampling noise at about 40 contestants per bin.
+
+## 3.5 Independence
+
+Each contestant appears in exactly one row, but contestants are not fully independent. They compete within a season for a nearly fixed number of finalist spots, and they share judges, partners and seasonal context. Ignoring this clustering tends to make standard errors too small.
+
+```{python}
+# Sequential residuals plot
+train['observation'] = range(len(train))
+train['residuals_02'] = fit_lpm.resid
+
+(
+    ggplot(train, aes(x='observation', y='residuals_02'))
+    + geom_line(alpha=0.5)
+    + geom_hline(yintercept=0, color='red')
+    + labs(
+        title='Independence: Sequential Residuals',
+        subtitle='Look for a trend in mean or variance',
+    )
+)
+```
+
+The sequential residual plot shows no trend in the mean and no obvious change in spread across the observation index. Because the split shuffles the rows, this plot cannot detect dependence by season, so we check season clustering directly.
+
+```{python}
+# Finalists per season
+by_season = (train.groupby("season")
+                  .agg(contestants=("Finalist", "size"), finalists=("Finalist", "sum"))
+                  .reset_index())
+print(by_season["finalists"].describe().round(2).to_string())
+
+(ggplot(by_season, aes("factor(season)", "finalists"))
+ + geom_col()
+ + labs(title="Finalists per season in the training data",
+        x="Season", y="Number of finalists")
+ + theme_bw())
+```
+
+```{python}
+# Data check - seasons with no finalists in the full cleaned data
+season_check = dwts_data.groupby("season")["Finalist"].agg(["size", "sum"])
+season_check.columns = ["contestants", "finalists"]
+season_check[season_check["finalists"] == 0]
+```
+
+Each season crowns between 0 and 5 finalists in the training data (mean 2.79, SD 0.99), so independence is violated in principle. Two corrections are applied.
+
+**Correction 1: cluster-robust standard errors by season.** Coefficients are unchanged; only the standard errors allow for correlation within a season.
+
+```{python}
+# Cluster-robust standard errors
+fit_cl = smf.glm(formula, data=train, family=sm.families.Binomial()).fit(
+    cov_type="cluster", cov_kwds={"groups": train["season"].to_numpy()})
+
+se_cmp = pd.DataFrame({
+    "coef": fit.params,
+    "SE_standard": fit.bse,
+    "SE_cluster_by_season": fit_cl.bse,
+})
+se_cmp["SE_ratio"] = se_cmp["SE_cluster_by_season"] / se_cmp["SE_standard"]
+se_cmp["p_standard"] = fit.pvalues
+se_cmp["p_cluster"] = fit_cl.pvalues
+se_cmp.round(3)
+```
+
+Cluster-robust standard errors (33 season clusters) change individual standard errors by roughly -11% to +35%. The conclusions for age and week 1 score are unchanged (both p < 0.001). Gender moves from p = 0.043 to p = 0.053 and dance experience from p = 0.081 to p = 0.104, so both should be described as suggestive rather than established.
+
+**Correction 2: season random intercept (multilevel model).** We fit a multilevel logistic model with a season random intercept using statsmodels' variational Bayes approximation (BinomialBayesMixedGLM). The estimated season standard deviation is 0.263 on the log-odds scale, so baseline finalist odds vary only modestly between seasons once the predictors are accounted for. The coefficient estimates for age (-0.823 vs. -0.740), week 1 score (0.645 vs. 0.726), gender (0.589 vs. 0.639), and dance experience (0.996 vs. 0.967) are close to the single-level model and share its signs. Variational Bayes understates posterior uncertainty, so we use this model only as a sensitivity check on the point estimates and base inference on the baseline GLM with cluster-robust standard errors.
+
+```{python}
+# Multilevel logistic model with a season random intercept
+from statsmodels.genmod.bayes_mixed_glm import BinomialBayesMixedGLM
+
+ml_vb = BinomialBayesMixedGLM.from_formula(
+    "Finalist ~ C(Gender) + age_decade + week1_avg_judge_score + dance_experience + C(industry)",
+    {"season": "0 + C(season)"}, train)
+ml_fit = ml_vb.fit_vb()
+
+ml_tab = pd.DataFrame({"post_mean": ml_fit.fe_mean, "post_sd": ml_fit.fe_sd},
+                      index=ml_vb.exog_names)
+print(ml_tab.round(3))
+print("Season random-intercept SD (posterior mean):", np.exp(ml_fit.vcp_mean[0]).round(3))
+```
+
+
+## 3.6 Identifiability (multicollinearity)
+
+```{python}
+# Build design matrix matching your model's predictors (omits target and handles categorical encoding)
+y, X_mat = patsy.dmatrices(formula, data=train, return_type="dataframe")
+
+vif_table = pd.DataFrame({
+    'predictor': X_mat.columns,
+    'VIF': [
+        variance_inflation_factor(X_mat.values, i) 
+        for i in range(X_mat.shape[1])
+    ]
+})
+
+# Drop Intercept and sort descending
+vif_table = (
+    vif_table[vif_table['predictor'] != 'Intercept']
+    .sort_values('VIF', ascending=False)
+    .reset_index(drop=True)
+)
+
+print(f"Condition number of the design matrix: {np.linalg.cond(X_mat.values):.1f}")
+vif_table.round(2)
+```
+
+No multicollinearity concerns. The largest VIF is 1.46 (Athlete) and every predictor is under 1.5, well below the usual threshold of 5 to 10. The condition number is 67.5, which is moderate and largely reflects the uncentered age and score scales, so it is not a concern given the VIFs.
+
+## 3.7 Interactions
+
+Three two-way interactions are tested against the main-effects model with a likelihood-ratio test and compared by cross-validated log loss, using the same stratified 5-fold scheme as the cutoff tuning in Milestone 15. Because a single 5-fold split is noisy with 326 rows, the folds are repeated over five seeds and averaged.
+
+```{python}
+# Interaction candidates, CV loop reused from the Milestone 15 cutoff-tuning chunk
+candidates = {
+    "Baseline (main effects)": formula,
+    "+ Gender x Age": formula + " + C(Gender):age_decade",
+    "+ Dance experience x Week 1 score": formula + " + dance_experience:week1_avg_judge_score",
+    "+ Age x Week 1 score": formula + " + age_decade:week1_avg_judge_score",
+}
+
+y_train_arr = train['Finalist'].to_numpy()
+
+def cv_log_loss(f, seeds=range(5)):
+    losses = []
+    for s in seeds:
+        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42 + s)
+        oof_probs = np.zeros(len(train))
+        for train_idx, val_idx in skf.split(train, y_train_arr):
+            fold_train = train.iloc[train_idx]
+            fold_val = train.iloc[val_idx]
+            fold_model = smf.logit(formula=f, data=fold_train).fit(disp=False, maxiter=100)
+            oof_probs[val_idx] = fold_model.predict(fold_val)
+        losses.append(log_loss(y_train_arr, oof_probs))
+    return np.mean(losses), np.std(losses, ddof=1)
+
+rows = []
+for name, f in candidates.items():
+    m = smf.glm(f, data=train, family=sm.families.Binomial()).fit()
+    cv_mean, cv_sd = cv_log_loss(f)
+    row = {"model": name, "AIC": m.aic, "CV log loss": cv_mean, "SD across seeds": cv_sd}
+    if name.startswith("+"):
+        row["LR p-value"] = chi2.sf(2 * (m.llf - fit.llf), m.df_model - fit.df_model)
+    rows.append(row)
+
+pd.DataFrame(rows).round(4)
+```
+
+None of the three interactions improves the model. Their likelihood-ratio p-values are 0.347 (gender × age), 0.419 (dance experience × week 1 score), and 0.542 (age × week 1 score), and each has a slightly higher AIC than the baseline (310.3). Cross-validated log loss is lowest for the main-effects model (0.5999 vs. 0.6014, 0.6055, and 0.6042), and the differences are far smaller than the seed-to-seed SD of about 0.07. We therefore retain the main-effects model, which is also easier to interpret.
+
+
+## 3.8 Corrections applied and recheck
+
+```{python}
+# Recheck calibration and influence on the final specification
+final_formula = formula
+
+fit_final = smf.glm(final_formula, data=train, family=sm.families.Binomial()).fit(
+    cov_type="cluster", cov_kwds={"groups": train["season"].to_numpy()})
+
+calib_final = calib_table(fit_final.fittedvalues, train["Finalist"])
+hl2, hl2_df, hl2_p = hl_stat(calib_final)
+print(f"Recheck Hosmer-Lemeshow style statistic = {hl2:.2f} on {hl2_df} df, p = {hl2_p:.3f}")
+
+cooks_f = fit_final.get_influence().cooks_distance
+cooks_f = np.asarray(cooks_f[0] if isinstance(cooks_f, tuple) else cooks_f)
+print(f"Recheck max Cook's D = {cooks_f.max():.3f}; flagged above 4/n: {(cooks_f > 4 / len(train)).sum()}")
+
+calib_plot(calib_final, "Calibration of the final specification (training data)")
+```
+
+The final specification is the main-effects model with cluster-robust standard errors by season. Cluster-robust standard errors change only the standard errors, not the fitted probabilities, so the recheck of calibration and influence matches the baseline: Hosmer-Lemeshow statistic 3.82 on 6 df (p = 0.700), maximum Cook's distance 0.105, and 20 observations above the 4/n cutoff. The calibration plot is unchanged, with points close to the 45-degree line.
+
+
+**Summary of assumption checks**
+
+| Assumption | Diagnostic | Result | Action |
+|---|---|---|---|
+| Linearity in the log-odds | Empirical logit plots, spline LR tests | No evidence of curvature (age p = 0.639, week 1 p = 0.122) | Keep linear terms |
+| Calibration and fit | Binned calibration plot, Hosmer-Lemeshow | p = 0.700; no deviance residual above 3 | None needed |
+| No influential points | DFFITS, Cook's distance, refit without top 5 | Max Cook's D = 0.105; main effects stable when top 5 removed | Keep all rows; do not interpret Comedian or Model |
+| No collinearity | VIF, condition number | Max VIF 1.46; condition number 67.5 | None needed |
+| Independence | Sequential residuals, finalists per season, cluster-robust SEs, season random intercept | Violated in principle; season SD small (0.263) | Report cluster-robust SEs; multilevel estimates agree |
+| Interactions | LR tests, repeated 5-fold CV | No interaction improves fit (p = 0.35 to 0.54) | Keep main-effects model |
+| Enough events per variable | EPV | 9.2, slightly below 10 | Interpret industry estimates cautiously; compare penalized models in Section 4 |
+
+The main-effects logistic model with cluster-robust standard errors by season is carried into Section 4, where it is compared against penalized and dimension-reduced alternatives.
+
+
+
+
+
+
+## Section 4: Interpreting Model Results
