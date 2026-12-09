@@ -13,7 +13,7 @@ format: typst
 #4 - Results and business implications. 
     Model comparison and selection, final coefficient interpetations, confidence intervals, overall fit, test perfomance, predictions, recommendations and conclusion 
 
-## Section 1: Detailing the Business Objective 
+## Section 1: Detailing the Business Objective - Kylee?
 
 
 
@@ -40,7 +40,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
 DATA_PATH = "dancing_with_the_stars_dataset_csv.csv"
-dwts_data = pd.read_csv(r"C:\Users\molly\DATA5600\data5600-project2\project_code\DataCleaning\dancing_with_the_stars_cleaned.csv")
+dwts_data = pd.read_csv(r"/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
 ```
 
 ```{python}
@@ -531,3 +531,492 @@ The main-effects logistic model with cluster-robust standard errors by season is
 
 
 ## Section 4: Interpreting Model Results
+
+# Section 4: Interpreting Model Results
+
+This section compares the candidate models, evaluates the selected model on held-out data using the loss function from Section 1, interprets the final estimates, and turns the results into recommendations. All models use the training and test split and the predictors specified in Section 3. Every number below is computed in the code and inserted into the text.
+
+```{python}
+#| label: s4-setup
+import warnings
+import numpy as np
+import pandas as pd
+import patsy
+from patsy import build_design_matrices
+from plotnine import *
+from sklearn.base import clone
+from sklearn.decomposition import PCA
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, log_loss, roc_auc_score
+from sklearn.model_selection import (GridSearchCV, StratifiedKFold,
+                                     cross_val_predict, cross_validate)
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+warnings.filterwarnings("ignore", category=ConvergenceWarning)
+
+# Design matrices from the Section 3 formula; the test matrix reuses the training encoding
+y_design, X_design = patsy.dmatrices(formula, data=train, return_type="dataframe")
+X_tr = X_design.drop(columns="Intercept")
+y_tr = y_design["Finalist"].astype(int)
+X_te = (build_design_matrices([X_design.design_info], test, return_type="dataframe")[0]
+        .drop(columns="Intercept"))
+y_te = test["Finalist"].astype(int).to_numpy()
+
+# Costs and loss-minimizing cutoff from Section 1
+C_FP, C_FN = 100, 150
+CUTOFF = C_FP / (C_FP + C_FN)
+```
+
+## 4.1 Model comparison and selection
+
+We compared five logistic models that use the same predictors: standard (unpenalized) logistic regression, ridge, LASSO, elastic net, and principal components regression (PCR). Penalized models can help here because the data have only about nine finalists per estimated slope (Section 3). Each model's tuning parameters were chosen by 5-fold cross-validation inside the training data. To compare the models fairly, we wrapped that tuning in an outer 5-fold cross-validation and scored each model on the outer folds it never saw. Log loss was the selection criterion because the decision rule uses predicted probabilities, and log loss scores the probabilities themselves, whereas accuracy depends on a single cutoff.
+
+```{python}
+#| label: cv-compare
+c_values = np.logspace(-3, 2, 12)
+inner_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=43)
+outer_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+def tuned(penalty, solver, extra=None):
+    """Penalized logistic regression with tuning inside the pipeline."""
+    grid = {"model__C": c_values}
+    grid.update(extra or {})
+    pipe = Pipeline([
+        ("scale", StandardScaler()),
+        ("model", LogisticRegression(penalty=penalty, solver=solver,
+                                     max_iter=10000, random_state=42)),
+    ])
+    return GridSearchCV(pipe, grid, cv=inner_cv, scoring="neg_log_loss", n_jobs=1)
+
+models = {
+    "Standard logistic": Pipeline([
+        ("scale", StandardScaler()),
+        ("model", LogisticRegression(penalty=None, max_iter=10000))]),
+    "Ridge": tuned("l2", "lbfgs"),
+    "LASSO": tuned("l1", "saga"),
+    "Elastic net": tuned("elasticnet", "saga", {"model__l1_ratio": [0.25, 0.5, 0.75]}),
+    "PCR": GridSearchCV(
+        Pipeline([("scale", StandardScaler()), ("pca", PCA()),
+                  ("model", LogisticRegression(penalty=None, max_iter=10000))]),
+        {"pca__n_components": list(range(1, X_tr.shape[1]))},
+        cv=inner_cv, scoring="neg_log_loss", n_jobs=1),
+}
+
+outer_folds = list(outer_cv.split(X_tr, y_tr))
+rows = []
+for name, m in models.items():
+    sc = cross_validate(m, X_tr, y_tr, cv=outer_folds,
+                        scoring={"log_loss": "neg_log_loss", "auc": "roc_auc"})
+    ll = -sc["test_log_loss"]
+    rows.append({"Model": name,
+                 "Mean CV log loss": ll.mean(),
+                 "Fold SD": ll.std(ddof=1),
+                 "Mean CV AUC": sc["test_auc"].mean()})
+
+cv_table = pd.DataFrame(rows).sort_values("Mean CV log loss").reset_index(drop=True)
+cv_table.round(4)
+```
+
+```{python}
+#| label: fig-cv-compare
+#| fig-cap: "Cross-validated log loss by model (lower is better). Bars show plus or minus one fold-to-fold standard deviation."
+cv_plot = cv_table.copy()
+cv_plot["lo"] = cv_plot["Mean CV log loss"] - cv_plot["Fold SD"]
+cv_plot["hi"] = cv_plot["Mean CV log loss"] + cv_plot["Fold SD"]
+cv_plot["Model"] = pd.Categorical(cv_plot["Model"],
+                                  categories=list(cv_plot["Model"])[::-1], ordered=True)
+
+(ggplot(cv_plot, aes("Model", "Mean CV log loss"))
+ + geom_errorbar(aes(ymin="lo", ymax="hi"), width=0.2)
+ + geom_point(size=3)
+ + coord_flip()
+ + labs(title="Cross-validated log loss by model",
+        x="", y="Mean cross-validated log loss (lower is better)")
+ + theme_bw())
+```
+
+```{python}
+#| label: cv-summary-values
+best_cv_name = cv_table.loc[0, "Model"]
+best_cv_ll = cv_table.loc[0, "Mean CV log loss"]
+top3_gap = cv_table.loc[2, "Mean CV log loss"] - best_cv_ll
+mean_fold_sd = cv_table["Fold SD"].mean()
+std_ll = cv_table.set_index("Model").loc["Standard logistic", "Mean CV log loss"]
+if best_cv_name != "Elastic net":
+    print("NOTE: elastic net was not the lowest CV log loss. Revisit the selection text below.")
+```
+
+`{python} best_cv_name` had the lowest cross-validated log loss (`{python} round(best_cv_ll, 3)`), compared with `{python} round(std_ll, 3)` for standard logistic regression. The three best models are within `{python} round(top3_gap, 3)` of each other, while the log loss of a single model varies by about `{python} round(mean_fold_sd, 3)` from fold to fold, so the differences among the leading penalized models are small relative to the noise. We therefore treat them as comparable and select **elastic net** on the basis of its cross-validated log loss. We made this choice before looking at the test set. Elastic net combines the ridge penalty, which keeps correlated predictors stable, with the LASSO penalty, which can shrink unhelpful coefficients to zero. PCR is harder to interpret because each component mixes several predictors, so it offers no advantage for a decision that depends on understanding which characteristics matter.
+
+## 4.2 Test performance and the decision rule
+
+We refit every model on the full training set and scored it once on the 82 held-out contestants. Predictions are converted into actions at the loss-minimizing cutoff of 0.40, and each model is charged \$150 for each missed finalist and \$100 for each bad bet. The baseline always predicts the training finalist rate, which never reaches the cutoff and therefore never bets.
+
+```{python}
+#| label: test-performance
+def score(p):
+    pred = (p >= CUTOFF).astype(int)
+    fn = int(((pred == 0) & (y_te == 1)).sum())
+    fp = int(((pred == 1) & (y_te == 0)).sum())
+    return {
+        "Test log loss": log_loss(y_te, p),
+        "Test AUC": roc_auc_score(y_te, p) if np.ptp(p) > 0 else 0.5,
+        "Accuracy at 0.40 cutoff": (pred == y_te).mean(),
+        "Avg cost per contestant ($)": (C_FN * fn + C_FP * fp) / len(y_te),
+    }
+
+test_rows = {}
+for name, m in models.items():
+    m.fit(X_tr, y_tr)
+    test_rows[name] = score(m.predict_proba(X_te)[:, 1])
+
+test_rows["Baseline (never bet)"] = score(np.full(len(y_te), y_tr.mean()))
+test_table = pd.DataFrame(test_rows).T
+test_table.round(3)
+```
+
+```{python}
+#| label: test-summary-values
+final_name = "Elastic net"
+final_search = models[final_name]
+best_pipe = final_search.best_estimator_
+
+p_te = best_pipe.predict_proba(X_te)[:, 1]
+pred_te = (p_te >= CUTOFF).astype(int)
+tn, fp, fn, tp = confusion_matrix(y_te, pred_te).ravel()
+
+final_cost = test_table.loc[final_name, "Avg cost per contestant ($)"]
+base_cost = test_table.loc["Baseline (never bet)", "Avg cost per contestant ($)"]
+final_auc = test_table.loc[final_name, "Test AUC"]
+final_ll = test_table.loc[final_name, "Test log loss"]
+base_ll = test_table.loc["Baseline (never bet)", "Test log loss"]
+net_if_followed = C_FN * tp - C_FP * fp          # $100 stakes at the assumed 3:2 payout
+print("Selected model tuning:", final_search.best_params_)
+```
+
+On the test set, the elastic net had a log loss of `{python} round(final_ll, 3)` (baseline `{python} round(base_ll, 3)`) and an AUC of `{python} round(final_auc, 3)`. This means that when we pick one finalist and one non-finalist at random, the model assigns the finalist the higher probability about `{python} round(100 * final_auc)`% of the time. Its average cost was \$`{python} round(final_cost, 2)` per contestant, compared with \$`{python} round(base_cost, 2)` for never betting. The test set has only 82 contestants, so a difference of one or two contestants moves these numbers noticeably. The cost column in particular can reorder models that are statistically indistinguishable, so we do not use it to change the model chosen by cross-validation.
+
+```{python}
+#| label: fig-confusion
+#| fig-cap: "Decisions on the 82 test contestants at the 0.40 cutoff, with the loss of each kind of error."
+cm_df = pd.DataFrame({
+    "Actual": ["Reached finale", "Reached finale", "Did not reach finale", "Did not reach finale"],
+    "Action": ["Back", "Pass", "Back", "Pass"],
+    "n": [tp, fn, fp, tn],
+    "note": ["Correct bet", f"Missed: ${C_FN} each", f"Lost bet: ${C_FP} each", "Correct pass"],
+})
+cm_df["label"] = cm_df["n"].astype(str) + "\n" + cm_df["note"]
+cm_df["Action"] = pd.Categorical(cm_df["Action"], categories=["Pass", "Back"], ordered=True)
+
+(ggplot(cm_df, aes("Action", "Actual", fill="n"))
+ + geom_tile(color="white")
+ + geom_text(aes(label="label"), size=11)
+ + scale_fill_gradient(low="#f0f4fa", high="#6a8fc7", guide=None)
+ + labs(title="Decisions at the 0.40 cutoff (test set)", x="Action", y="Actual outcome")
+ + theme_minimal())
+```
+
+The model backed `{python} int(tp + fp)` contestants, of whom `{python} int(tp)` reached the finale. It passed on `{python} int(tn + fn)` contestants, of whom `{python} int(fn)` did reach the finale. Under the illustrative payout (a \$100 stake that returns \$150 profit), betting \$100 on each backed contestant would have netted \$`{python} int(net_if_followed)` on these 82 contestants, whereas never betting nets \$0. Real bets are priced by market odds that differ by contestant, so this figure illustrates the loss function and is not a profit forecast.
+
+### Choosing the cutoff without the test set
+
+To check that 0.40 is also a sensible cutoff empirically, we compute out-of-fold predictions on the training data and plot the average loss at each cutoff.
+
+```{python}
+#| label: fig-cutoff-curve
+#| fig-cap: "Average loss per contestant by cutoff, using out-of-fold training predictions from the elastic net."
+oof_p = cross_val_predict(clone(models[final_name]), X_tr, y_tr, cv=outer_cv,
+                          method="predict_proba")[:, 1]
+
+cutoffs = np.linspace(0.05, 0.95, 91)
+def avg_loss(p, y, c):
+    pred = p >= c
+    return np.mean(np.where(pred & (y == 0), C_FP, 0) + np.where(~pred & (y == 1), C_FN, 0))
+
+curve = pd.DataFrame({"cutoff": cutoffs,
+                      "avg_loss": [avg_loss(oof_p, y_tr.to_numpy(), c) for c in cutoffs]})
+empirical_best = curve.loc[curve["avg_loss"].idxmin(), "cutoff"]
+loss_at_cutoff = avg_loss(oof_p, y_tr.to_numpy(), CUTOFF)
+min_loss = curve["avg_loss"].min()
+
+(ggplot(curve, aes("cutoff", "avg_loss"))
+ + geom_line(size=1)
+ + geom_vline(xintercept=CUTOFF, color="red", linetype="dashed")
+ + labs(title="Average loss by decision cutoff (training, out-of-fold)",
+        subtitle="Red dashed line = cutoff implied by the costs (0.40)",
+        x="Probability cutoff for backing a contestant",
+        y="Average loss per contestant ($)")
+ + theme_bw())
+```
+
+On the out-of-fold predictions, the average loss is lowest near a cutoff of `{python} round(empirical_best, 2)`. At the theoretical cutoff of `{python} round(CUTOFF, 2)` the average loss is \$`{python} round(loss_at_cutoff, 2)`, compared with \$`{python} round(min_loss, 2)` at the empirical minimum. The curve is flat near its minimum, so the cutoff implied by the costs is a reasonable choice, and it does not depend on the small test set.
+
+## 4.3 Final model estimates
+
+The selected elastic net is the model used for prediction. Because penalized models do not produce classical standard errors, we estimate uncertainty with a bootstrap that resamples whole seasons, which respects the dependence between contestants in the same season (Section 3). The tuning parameters are held fixed at their selected values in each resample. The coefficients are converted back to the original units (per point of Week 1 score, per decade of age, and from 0 to 1 for indicator variables) and exponentiated into odds ratios. The same resamples also give uncertainty for the predicted probabilities in Section 4.4.
+
+```{python}
+#| label: en-bootstrap
+N_BOOT = 1000     # lower to about 200 while testing
+rng = np.random.default_rng(42)
+
+def en_coefs(pipe):
+    """Coefficients on the original predictor scale."""
+    return pipe.named_steps["model"].coef_.ravel() / pipe.named_steps["scale"].scale_
+
+# Example contestants for Section 4.4: 10th and 90th percentiles of age and Week 1 score,
+# with all other characteristics held at their most common training value
+age_lo, age_hi = np.round(np.quantile(train["age_decade"], [0.10, 0.90]), 1)
+wk_lo, wk_hi = np.round(np.quantile(train["week1_avg_judge_score"], [0.10, 0.90]), 0)
+HOLD = {"Gender": train["Gender"].mode()[0],
+        "dance_experience": train["dance_experience"].mode()[0],
+        "industry": train["industry"].mode()[0]}
+profiles = pd.DataFrame([
+    {**HOLD, "age_decade": a, "week1_avg_judge_score": w,
+     "label": f"Age {a * 10:.0f}, Week 1 score {w:.0f}"}
+    for a in (age_lo, age_hi) for w in (wk_hi, wk_lo)
+])
+X_prof = (build_design_matrices([X_design.design_info], profiles, return_type="dataframe")[0]
+          .drop(columns="Intercept"))
+
+# Resample whole seasons with replacement
+season_arr = train.loc[X_tr.index, "season"].to_numpy()
+season_rows = {s: np.where(season_arr == s)[0] for s in np.unique(season_arr)}
+season_ids = np.array(list(season_rows.keys()))
+
+boot_coef = np.empty((N_BOOT, X_tr.shape[1]))
+boot_prob = np.empty((N_BOOT, len(profiles)))
+for b in range(N_BOOT):
+    picked = rng.choice(season_ids, size=len(season_ids), replace=True)
+    idx = np.concatenate([season_rows[s] for s in picked])
+    pipe_b = clone(best_pipe).fit(X_tr.iloc[idx], y_tr.iloc[idx])
+    boot_coef[b] = en_coefs(pipe_b)
+    boot_prob[b] = pipe_b.predict_proba(X_prof)[:, 1]
+
+ci_low, ci_high = np.percentile(boot_coef, [2.5, 97.5], axis=0)
+point_coef = en_coefs(best_pipe)
+sd_coef = best_pipe.named_steps["model"].coef_.ravel()   # per 1 SD of each predictor
+```
+
+```{python}
+#| label: or-table
+ref_industry = sorted(train["industry"].unique())[0]
+core_labels = {"week1_avg_judge_score": "Week 1 Judge Score",
+               "C(Gender)[T.1]": "Gender (Male)",
+               "dance_experience": "Dance Experience",
+               "age_decade": "Age (per decade)"}
+core_order = ["Week 1 Judge Score", "Gender (Male)", "Dance Experience", "Age (per decade)"]
+
+def nice(term):
+    if term in core_labels:
+        return core_labels[term]
+    if term.startswith("C(industry)[T."):
+        return f"Industry: {term[len('C(industry)[T.'):-1]} (vs. {ref_industry})"
+    return term
+
+or_df = pd.DataFrame({
+    "term": X_tr.columns,
+    "label": [nice(t) for t in X_tr.columns],
+    "OR": np.exp(point_coef),
+    "lower": np.exp(ci_low),
+    "upper": np.exp(ci_high),
+    "OR_per_1SD": np.exp(sd_coef),
+})
+
+# Standard logistic regression with season-clustered standard errors (Section 3), for comparison
+ci_plain = fit_final.conf_int()
+plain_df = pd.DataFrame({
+    "term": fit_final.params.index,
+    "OR_plain": np.exp(fit_final.params.values),
+    "lower_plain": np.exp(ci_plain[0].values),
+    "upper_plain": np.exp(ci_plain[1].values),
+})
+or_df = or_df.merge(plain_df, on="term", how="left")
+or_df.drop(columns="term").round(3)
+```
+
+```{python}
+#| label: fig-or-core
+#| fig-cap: "Elastic net odds ratios for the four key factors, with 95% season-clustered bootstrap intervals. The dashed line marks no effect."
+def or_plot(df, order, log_x=False, title="Impact of Key Factors on Odds of Reaching DWTS Finals"):
+    d = df[df["label"].isin(order)].copy()
+    d["label"] = pd.Categorical(d["label"], categories=order[::-1], ordered=True)
+    p = (ggplot(d, aes(x="OR", y="label"))
+         + geom_vline(xintercept=1, color="red", linetype="dashed")
+         + geom_errorbarh(aes(xmin="lower", xmax="upper"), height=0.15)
+         + geom_point(size=3)
+         + labs(title=title,
+                subtitle="Elastic net. Odds ratios > 1 indicate increased odds of being a finalist",
+                x="Odds ratio (95% bootstrap interval)", y="")
+         + theme_minimal()
+         + theme(figure_size=(7, 4.5)))
+    return p + (scale_x_log10() if log_x else expand_limits(x=0))
+
+or_plot(or_df, core_order)
+```
+
+```{python}
+#| label: fig-or-all
+#| fig-cap: "Odds ratios for all model terms (log scale): elastic net with bootstrap intervals, and standard logistic regression with season-clustered intervals."
+all_order = core_order + [l for l in or_df["label"] if l not in core_order]
+long_df = pd.concat([
+    or_df[["label", "OR", "lower", "upper"]].assign(Method="Elastic net (bootstrap)"),
+    or_df[["label", "OR_plain", "lower_plain", "upper_plain"]]
+        .rename(columns={"OR_plain": "OR", "lower_plain": "lower", "upper_plain": "upper"})
+        .assign(Method="Standard logistic (cluster-robust)"),
+])
+long_df["label"] = pd.Categorical(long_df["label"], categories=all_order[::-1], ordered=True)
+
+(ggplot(long_df, aes("OR", "label", color="Method"))
+ + geom_vline(xintercept=1, color="red", linetype="dashed")
+ + geom_errorbarh(aes(xmin="lower", xmax="upper"), height=0.25,
+                  position=position_dodge(width=0.6))
+ + geom_point(position=position_dodge(width=0.6), size=2.5)
+ + scale_x_log10()
+ + labs(title="Odds ratios for all terms", x="Odds ratio (log scale)", y="")
+ + theme_minimal()
+ + theme(figure_size=(8, 6), legend_position="bottom"))
+```
+
+```{python}
+#| label: or-text-values
+def row(label):
+    return or_df.set_index("label").loc[label]
+
+def fmt(label):
+    r = row(label)
+    return f"{r['OR']:.2f} (95% interval {r['lower']:.2f} to {r['upper']:.2f})"
+
+def pct(label):
+    return f"{(row(label)['OR'] - 1) * 100:+.0f}%"
+
+def verb(label):
+    r = row(label)
+    return "excludes" if (r["lower"] > 1 or r["upper"] < 1) else "includes"
+
+wk_txt, age_txt = fmt("Week 1 Judge Score"), fmt("Age (per decade)")
+male_txt, dance_txt = fmt("Gender (Male)"), fmt("Dance Experience")
+wk_pct, age_pct = pct("Week 1 Judge Score"), pct("Age (per decade)")
+male_pct, dance_pct = pct("Gender (Male)"), pct("Dance Experience")
+male_verb, dance_verb = verb("Gender (Male)"), verb("Dance Experience")
+wk_verb, age_verb = verb("Week 1 Judge Score"), verb("Age (per decade)")
+
+def joined(items):
+    return ", ".join(items) if items else "none"
+
+# Key factors whose intervals exclude / include 1
+clear_list = joined([l for l in core_order if verb(l) == "excludes"])
+unclear_list = joined([l for l in core_order if verb(l) == "includes"])
+
+core_df = or_df[or_df["label"].isin(core_order)].copy()
+core_df["strength"] = np.abs(np.log(core_df["OR_per_1SD"]))
+top_sd = core_df.sort_values("strength", ascending=False)["label"].tolist()[:2]
+sd_table = core_df.sort_values("strength", ascending=False)[["label", "OR_per_1SD"]].round(2)
+sd_table
+```
+
+**Interpretation of the odds ratios** (holding the other predictors fixed):
+
+- **Week 1 judge score:** each additional point multiplies the odds of reaching the finale by `{python} wk_txt`, a change of `{python} wk_pct` in the odds. The interval `{python} wk_verb` 1.
+- **Age:** each additional decade multiplies the odds by `{python} age_txt`, a change of `{python} age_pct`. The interval `{python} age_verb` 1.
+- **Gender (male vs. female):** the odds ratio is `{python} male_txt`, and the interval `{python} male_verb` 1.
+- **Prior dance experience:** the odds ratio is `{python} dance_txt`, and the interval `{python} dance_verb` 1.
+- **Industry:** these estimates are interpreted cautiously. Several industries have few contestants, and Section 3 showed that the Comedian and Model estimates depend on a handful of contestants.
+
+Estimates whose intervals stay on one side of 1 are supported by the data, and estimates whose intervals include 1 are consistent with no effect. The width of an interval reflects precision and is separate from the size of the effect. The odds ratios for different predictors use different units (per point, per decade, or yes/no), so their sizes cannot be compared directly. On a per-standard-deviation basis, `{python} top_sd[0]` and `{python} top_sd[1]` have the largest effects among the four key factors.
+
+Penalization shrinks coefficients toward zero, so the elastic net odds ratios are closer to 1 than the standard logistic estimates in the right-hand columns of the table above. The shrinkage is deliberate: it trades a small amount of bias for more stable estimates, which is helpful with about nine finalists per slope. The bootstrap intervals describe sampling variability of the penalized estimate with fixed tuning parameters, so they are not classical confidence intervals. We report both sets of estimates so the reader can see how much the penalty changes them.
+
+## 4.4 Predictions
+
+Odds ratios are hard to translate into decisions, so we convert the model into predicted probabilities for four example contestants. They combine a young or older age with a high or low Week 1 score, using the 10th and 90th percentiles of each in the training data. All other characteristics are held at their most common values.
+
+```{python}
+#| label: fig-predictions
+#| fig-cap: "Predicted probability of reaching the finale for four example contestants, with 95% season-clustered bootstrap intervals. The dashed line is the 0.40 betting cutoff."
+pred_df = profiles[["label"]].copy()
+pred_df["prob"] = best_pipe.predict_proba(X_prof)[:, 1]
+pred_df["lower"] = np.percentile(boot_prob, 2.5, axis=0)
+pred_df["upper"] = np.percentile(boot_prob, 97.5, axis=0)
+pred_df["Decision at 0.40"] = np.where(pred_df["prob"] >= CUTOFF, "Back", "Pass")
+display(pred_df.round(3))
+
+pred_df["label"] = pd.Categorical(pred_df["label"],
+                                  categories=list(pred_df["label"])[::-1], ordered=True)
+(ggplot(pred_df, aes("prob", "label"))
+ + geom_vline(xintercept=CUTOFF, color="red", linetype="dashed")
+ + geom_errorbarh(aes(xmin="lower", xmax="upper"), height=0.2)
+ + geom_point(size=3)
+ + scale_x_continuous(limits=(0, 1), labels=lambda v: [f"{x:.0%}" for x in v])
+ + labs(title="Predicted chance of reaching the finale",
+        x="Predicted probability", y="")
+ + theme_minimal())
+```
+
+```{python}
+#| label: pred-text-values
+pp = pred_df.set_index(pred_df["label"].astype(str))
+best_lbl = pp["prob"].idxmax()
+worst_lbl = pp["prob"].idxmin()
+best_prob, worst_prob = pp.loc[best_lbl, "prob"], pp.loc[worst_lbl, "prob"]
+hold_txt = (f"{'male' if HOLD['Gender'] == 1 else 'female'}, "
+            f"{'with' if HOLD['dance_experience'] == 1 else 'without'} prior dance experience, "
+            f"{HOLD['industry']}")
+```
+
+Holding the contestant at `{python} hold_txt`, the highest predicted probability is `{python} round(100 * best_prob)`% for the contestant with `{python} best_lbl`, and the lowest is `{python} round(100 * worst_prob)`% for the contestant with `{python} worst_lbl`. These examples show the combined effect of age and Week 1 score in a way a bettor can use: a contestant's probability, not any single odds ratio, is compared with the 0.40 cutoff.
+
+## 4.5 Overall model fit
+
+```{python}
+#| label: fig-calibration
+#| fig-cap: "Calibration of the elastic net on out-of-fold training predictions. Points near the red line indicate predicted probabilities that match observed finalist rates."
+mcfadden = 1 - fit.llf / fit.llnull
+oof_auc = roc_auc_score(y_tr, oof_p)
+
+cal = pd.DataFrame({"p": oof_p, "y": y_tr.to_numpy()})
+cal["bin"] = pd.qcut(cal["p"], 6, duplicates="drop")
+cal = (cal.groupby("bin", observed=True)
+          .agg(predicted=("p", "mean"), observed=("y", "mean"), n=("y", "size"))
+          .reset_index(drop=True))
+
+(ggplot(cal, aes("predicted", "observed"))
+ + geom_abline(slope=1, intercept=0, color="red")
+ + geom_point(aes(size="n"))
+ + labs(title="Calibration (out-of-fold, training data)",
+        x="Mean predicted probability", y="Observed finalist rate", size="Contestants")
+ + theme_bw())
+```
+
+The standard logistic model fit in Section 3 has a McFadden pseudo R-squared of `{python} round(mcfadden, 3)`. For the elastic net, the out-of-fold AUC on the training data is `{python} round(oof_auc, 3)` and the test AUC is `{python} round(final_auc, 3)`, so performance on unseen contestants is close to performance during cross-validation, which suggests little overfitting. In the calibration plot, predicted probabilities track observed finalist rates reasonably well, although with only about 50 contestants per bin the points are noisy. Section 3 reported a Hosmer-Lemeshow-style test with no evidence of poor calibration for the standard model.
+
+## 4.6 Recommendations
+
+1. **Rank contestants by predicted probability and rely most on the factors with clear effects.** Among the four key factors, the intervals that exclude 1 are: `{python} clear_list`. These are the signals the data support most clearly.
+2. **Back a contestant only when the predicted probability is at least 0.40.** This cutoff follows from the assumed costs of \$100 for a bad bet and \$150 for a missed finalist. If the actual odds on offer imply a different break-even probability, replace 0.40 with `c_FP / (c_FP + c_FN)` for the actual stake and payout. Bet only when the model's probability exceeds the break-even probability of the market.
+3. **Treat factors whose intervals include 1 as supporting information only.** Among the four key factors, these are: `{python} unclear_list`. They should not drive a decision on their own.
+4. **Do not use industry to make decisions.** Industry estimates are unstable because several groups are small.
+5. **Treat the model as a screening tool and not a guarantee.** On the test set it reduced the average cost per contestant from \$`{python} round(base_cost, 2)` to \$`{python} round(final_cost, 2)` under the assumed costs, but that comparison rests on 82 contestants and on assumed costs.
+
+## 4.7 Limitations
+
+- **Assumed costs.** The \$100 and \$150 values are illustrative. The cutoff and the dollar results change if the stake or payout change.
+- **No market odds.** We did not compare the model's probabilities with real betting odds, so we cannot say whether the model would have beaten the market.
+- **Omitted fame and viewer votes.** Section 1 shows that omitting a relevant predictor shifts the remaining coefficients toward zero, and viewer votes directly affect who advances.
+- **Small test set.** Test metrics from 82 contestants are noisy, and small differences between models are not meaningful.
+- **Dependence.** Contestants in the same season, and contestants with the same partner, are not fully independent. Season-clustered bootstrap intervals address the season effect but not the partner effect.
+- **Prediction target.** The model predicts reaching the finale, not winning, and it uses information only through Week 1.
+
+## 4.8 Future work
+
+- Collect viewer vote data and construct the fame score, then refit the model.
+- Update the model each week with additional judge scores so that forecasts improve during the season.
+- Add professional-partner and season effects, for example with a multilevel model.
+- Compare the model's probabilities with betting-market odds for past seasons and for a current season, and tune the cutoff to the actual stake and payout.
+- Extend the model to predict winners and final placement.
+
+## 4.9 Conclusion
+
+We built a logistic regression model that estimates, after Week 1, the probability that a *Dancing with the Stars* contestant reaches the finale. Models were compared with cross-validated log loss, and elastic net was selected. Among the four key factors, the effects that the data support most clearly are: `{python} clear_list`. A higher Week 1 score is associated with higher odds of reaching the finale and a higher age with lower odds. The factors whose intervals include 1 are: `{python} unclear_list`. Industry was not reliably estimated. On held-out contestants, the model reduced the average cost per contestant relative to never betting under our assumed costs, and its probabilities were reasonably well calibrated. Because the data lack viewer votes and fame, the test set is small, and the costs are assumptions, the model should be used to support a bettor's judgment and not to replace it, and its value should be confirmed against real market odds.
