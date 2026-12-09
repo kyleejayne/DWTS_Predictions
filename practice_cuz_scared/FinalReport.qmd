@@ -13,7 +13,7 @@ format: typst
 #4 - Results and business implications. 
     Model comparison and selection, final coefficient interpetations, confidence intervals, overall fit, test perfomance, predictions, recommendations and conclusion 
 
-## Section 1: Detailing the Business Objective - Kylee?
+## Section 1: Detailing the Business Objective
 
 
 
