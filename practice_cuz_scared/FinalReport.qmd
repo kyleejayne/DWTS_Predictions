@@ -185,9 +185,97 @@ fr_fit.conf_int()
 
 ## Section 2: Summarizing the Data
 
+# Data source and coverage
+We started with a Kaggle dataset that contained contestant and judges’ scoring records for seasons 1–32 of Dancing with the Stars. We extended the dataset through season 34 by adding [number of records added] contestant records from seasons 33 and 34 using various sources and research. Adding the two most recent seasons gave us a more complete record of the competition through the end of our study period. We also did not include the most recent season, season 35 because the season was happening as we were completing the project. 
 
+We excluded season 15 because it was an All-Stars season featuring celebrities who had competed on the show before. Those contestants entered the season with experience performing and being judged on Dancing with the Stars. That made season 15 different from a regular season and gave us a reason to exclude it from the analysis.
 
+# Data cleaning and preparation
+The original dataset included separate scores from individual judges. We kept the average and total judges’ scores to summarize each performance. When a contestant performed more than one dance in a week, we retained their highest-scoring dance for that week. This gave us one scoring record per contestant per week and made the scoring records consistent across weeks with different numbers of performances. For the prediction analysis, we used the resulting Week 1 average judges’ score. Under this rule, if a contestant had multiple scored Week 1 dances, their Week 1 score represents the average judges’ score for their highest-scoring dance.
 
+We also created two fields: prior dance experience and finalist status. For finalist status, we identified the final competitive episode of each season and marked the celebrities who competed in that episode as finalists. Using each season’s finale allowed the number of finalists to vary by season. We converted age and Week 1 judges’ scores to numeric values and excluded [number of rows dropped] records with missing values in fields required for the analysis. The report lists 326 training observations and 82 test observations, for a combined analysis sample of 408 contestant records.
+
+# Descriptive statistics
+Table 1 compares the observed characteristics of contestants who reached the finale with those who did not. Age is reported in years so the group averages are easy to interpret. Week 1 judges’ scores are reported in their original points, and prior dance experience is reported as the percentage of contestants in each group who had it. The table also gives the size of each group so readers can see how many contestants contributed to each summary.
+
+```{python}
+#| label: fig-week1-scores
+#| fig-cap: "Distribution of Week 1 judges’ scores by finalist status."
+
+from plotnine import aes, geom_boxplot, ggplot, labs, theme_minimal
+
+plot_data = model_dwts_data.assign(
+    finalist_status=model_dwts_data["Finalist"].map(
+        {0: "Non-finalist", 1: "Finalist"}
+    )
+)
+
+(
+    ggplot(plot_data, aes(x="finalist_status", y="week1_avg_judge_score"))
+    + geom_boxplot(fill="#D9E6F2")
+    + labs(x="Finalist status", y="Average Week 1 judges’ score")
+    + theme_minimal()
+)
+```
+
+```{python}
+#| label: fig-age-distribution
+#| fig-cap: "Age distribution of finalists and non-finalists. Each panel shows percentages within that group."
+
+from plotnine import (
+    aes, after_stat, facet_wrap, geom_histogram,
+    ggplot, labs, scale_y_continuous, theme_minimal
+)
+
+(
+    ggplot(plot_data, aes(x="celebrity_age_during_season"))
+    + geom_histogram(
+        aes(y=after_stat("count / sum(count)")),
+        binwidth=10,
+        boundary=0,
+        fill="#6B8EAE",
+        color="white"
+    )
+    + facet_wrap("~finalist_status")
+    + scale_y_continuous(labels=lambda values: [f"{v:.0%}" for v in values])
+    + labs(x="Age during the season (years)", y="Share of contestants")
+    + theme_minimal()
+)
+```
+
+```{python}
+#| label: tbl-contestant-summary
+#| tbl-cap: "Contestant characteristics by finalist status"
+
+from IPython.display import Markdown, display
+
+summary = model_dwts_data.groupby("Finalist").agg(
+    count=("Finalist", "size"),
+    average_age=("celebrity_age_during_season", "mean"),
+    average_week1_score=("week1_avg_judge_score", "mean"),
+    dance_experience_share=("dance_experience", "mean"),
+)
+
+table = pd.DataFrame({
+    "Characteristic": [
+        "Number of contestant records",
+        "Average age (years)",
+        "Average Week 1 judges’ score",
+        "Prior dance experience",
+    ]
+})
+
+for code, group in [(1, "Finalists"), (0, "Non-finalists")]:
+    values = summary.loc[code]
+    table[group] = [
+        f"{values['count']:,.0f}",
+        f"{values['average_age']:.1f}",
+        f"{values['average_week1_score']:.2f}",
+        f"{values['dance_experience_share']:.1%}",
+    ]
+
+display(Markdown(table.to_markdown(index=False)))
+```
 
 
 ## Section 3: Specifying the Model - Molly 
