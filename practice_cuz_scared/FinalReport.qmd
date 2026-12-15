@@ -701,6 +701,7 @@ No multicollinearity concerns. The largest VIF is 1.46 (Athlete) and every predi
 Three two-way interactions are tested against the main-effects model with a likelihood-ratio test and compared by cross-validated log loss, using the same stratified 5-fold scheme as the cutoff tuning in Milestone 15. Because a single 5-fold split is noisy with 326 rows, the folds are repeated over five seeds and averaged.
 
 ```{python}
+#| warning: false
 # Interaction candidates, CV loop reused from the Milestone 15 cutoff-tuning chunk
 candidates = {
     "Baseline (main effects)": formula,
@@ -785,9 +786,10 @@ The main-effects logistic model with cluster-robust standard errors by season is
 
 # Section 4: Interpreting Model Results
 
-This section compares the candidate models, evaluates the selected model on held-out data using the loss function from Section 1, interprets the final estimates, and turns the results into recommendations. All models use the training and test split and the predictors specified in Section 3. Every number below is computed in the code and inserted into the text.
+This section compares the candidate models, evaluates the selected model on held-out data using the loss function from Section 1, interprets the final estimates, and turns the results into recommendations. All models use the training and test split and the predictors specified in Section 3. 
 
 ```{python}
+#| warning: false
 #| label: s4-setup
 import warnings
 import numpy as np
@@ -825,6 +827,7 @@ CUTOFF = C_FP / (C_FP + C_FN)
 We compared five logistic models that use the same predictors: standard (unpenalized) logistic regression, ridge, LASSO, elastic net, and principal components regression (PCR). Penalized models can help here because the data have only about nine finalists per estimated slope (Section 3). Each model's tuning parameters were chosen by 5-fold cross-validation inside the training data. To compare the models fairly, we wrapped that tuning in an outer 5-fold cross-validation and scored each model on the outer folds it never saw. Log loss was the selection criterion because the decision rule uses predicted probabilities, and log loss scores the probabilities themselves, whereas accuracy depends on a single cutoff.
 
 ```{python}
+#| warning: false
 #| label: cv-compare
 c_values = np.logspace(-3, 2, 12)
 inner_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=43)
@@ -871,6 +874,7 @@ cv_table.round(4)
 ```
 
 ```{python}
+#| warning: false
 #| label: fig-cv-compare
 #| fig-cap: "Cross-validated log loss by model (lower is better). Bars show plus or minus one fold-to-fold standard deviation."
 cv_plot = cv_table.copy()
@@ -889,6 +893,7 @@ cv_plot["Model"] = pd.Categorical(cv_plot["Model"],
 ```
 
 ```{python}
+#| warning: false
 #| label: cv-summary-values
 best_cv_name = cv_table.loc[0, "Model"]
 best_cv_ll = cv_table.loc[0, "Mean CV log loss"]
@@ -906,6 +911,7 @@ if best_cv_name != "Elastic net":
 We refit every model on the full training set and scored it once on the 82 held-out contestants. Predictions are converted into actions at the loss-minimizing cutoff of 0.40, and each model is charged \$150 for each missed finalist and \$100 for each bad bet. The baseline always predicts the training finalist rate, which never reaches the cutoff and therefore never bets.
 
 ```{python}
+#| warning: false
 #| label: test-performance
 def score(p):
     pred = (p >= CUTOFF).astype(int)
@@ -929,6 +935,7 @@ test_table.round(3)
 ```
 
 ```{python}
+#| warning: false
 #| label: test-summary-values
 final_name = "Elastic net"
 final_search = models[final_name]
@@ -951,6 +958,7 @@ On the test set, the elastic net had a log loss of `{python} round(final_ll, 3)`
 
 ```{python}
 #| label: fig-confusion
+#| warning: false
 #| fig-cap: "Decisions on the 82 test contestants at the 0.40 cutoff, with the loss of each kind of error."
 cm_df = pd.DataFrame({
     "Actual": ["Reached finale", "Reached finale", "Did not reach finale", "Did not reach finale"],
@@ -976,6 +984,7 @@ The model backed `{python} int(tp + fp)` contestants, of whom `{python} int(tp)`
 To check that 0.40 is also a sensible cutoff empirically, we compute out-of-fold predictions on the training data and plot the average loss at each cutoff.
 
 ```{python}
+#| warning: false
 #| label: fig-cutoff-curve
 #| fig-cap: "Average loss per contestant by cutoff, using out-of-fold training predictions from the elastic net."
 oof_p = cross_val_predict(clone(models[final_name]), X_tr, y_tr, cv=outer_cv,
@@ -1009,6 +1018,7 @@ On the out-of-fold predictions, the average loss is lowest near a cutoff of `{py
 The selected elastic net is the model used for prediction. Because penalized models do not produce classical standard errors, we estimate uncertainty with a bootstrap that resamples whole seasons, which respects the dependence between contestants in the same season (Section 3). The tuning parameters are held fixed at their selected values in each resample. The coefficients are converted back to the original units (per point of Week 1 score, per decade of age, and from 0 to 1 for indicator variables) and exponentiated into odds ratios. The same resamples also give uncertainty for the predicted probabilities in Section 4.4.
 
 ```{python}
+#| warning: false
 #| label: en-bootstrap
 N_BOOT = 1000     # lower to about 200 while testing
 rng = np.random.default_rng(42)
@@ -1052,6 +1062,7 @@ sd_coef = best_pipe.named_steps["model"].coef_.ravel()   # per 1 SD of each pred
 ```
 
 ```{python}
+#| warning: false
 #| label: or-table
 ref_industry = sorted(train["industry"].unique())[0]
 core_labels = {"week1_avg_judge_score": "Week 1 Judge Score",
@@ -1109,6 +1120,7 @@ or_plot(or_df, core_order)
 ```
 
 ```{python}
+#| warning: false
 #| label: fig-or-all
 #| fig-cap: "Odds ratios for all model terms (log scale): elastic net with bootstrap intervals, and standard logistic regression with season-clustered intervals."
 all_order = core_order + [l for l in or_df["label"] if l not in core_order]
@@ -1132,6 +1144,7 @@ long_df["label"] = pd.Categorical(long_df["label"], categories=all_order[::-1], 
 ```
 
 ```{python}
+#| warning: false
 #| label: or-text-values
 def row(label):
     return or_df.set_index("label").loc[label]
@@ -1185,6 +1198,7 @@ Penalization shrinks coefficients toward zero, so the elastic net odds ratios ar
 Odds ratios are hard to translate into decisions, so we convert the model into predicted probabilities for four example contestants. They combine a young or older age with a high or low Week 1 score, using the 10th and 90th percentiles of each in the training data. All other characteristics are held at their most common values.
 
 ```{python}
+#| warning: false
 #| label: fig-predictions
 #| fig-cap: "Predicted probability of reaching the finale for four example contestants, with 95% season-clustered bootstrap intervals. The dashed line is the 0.40 betting cutoff."
 pred_df = profiles[["label"]].copy()
@@ -1207,6 +1221,7 @@ pred_df["label"] = pd.Categorical(pred_df["label"],
 ```
 
 ```{python}
+#| warning: false
 #| label: pred-text-values
 pp = pred_df.set_index(pred_df["label"].astype(str))
 best_lbl = pp["prob"].idxmax()
@@ -1222,6 +1237,7 @@ Holding the contestant at `{python} hold_txt`, the highest predicted probability
 ## 4.5 Overall model fit
 
 ```{python}
+#| warning: false
 #| label: fig-calibration
 #| fig-cap: "Calibration of the elastic net on out-of-fold training predictions. Points near the red line indicate predicted probabilities that match observed finalist rates."
 mcfadden = 1 - fit.llf / fit.llnull
