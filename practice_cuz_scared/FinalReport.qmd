@@ -26,117 +26,57 @@ from sklearn.metrics import roc_auc_score, log_loss
 
 dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
 ```
-```{python}
-#| warning: false
-# FameScore is left untouched (no data collected yet), so it is not used below
-for col in ["celebrity_age_during_season", "week1_avg_judge_score"]:
-    dwts_data[col] = pd.to_numeric(dwts_data[col], errors="coerce")
 
-dwts_data["Finalist"] = dwts_data["Finalist"].replace({True: 1, False: 0, "Yes": 1, "No": 0}).astype(int)
-dwts_data["dance_experience"] = dwts_data["dance_experience"].replace({True: 1, False: 0, "Yes": 1, "No": 0}).astype(int)
+### Executive Summary
+After Week 1 scores are in on *Dancing with the Stars* (DWTS), we want to estimate each contestant's probability of reaching the finale to guide a disciplined betting decision[cite: 34, 38, 43]. Evaluating models under an asymmetric cost structure—where a false-positive bet costs $\$100$ and a missed finalist costs $\$150$—supports backing a contestant when their predicted finale probability reaches at least the $40\%$ break-even threshold[cite: 37, 38]. Across our candidate specifications (including penalized models such as LASSO and Elastic Net alongside standard logistic regression), the selected model improves on the baseline across accuracy, log loss, and average cost per contestant—cutting expected test cost from $\$42$ to $\$25$ per contestant ($\$17$ saved) while keeping predictions well-calibrated enough to inform early-season wagering[cite: 37, 43, 44, 51].
 
-dwts_data["age_decade"] = dwts_data["celebrity_age_during_season"] / 10
+### 1.1 Introduction and Business Objective
+In plain terms, our business objective is to predict—right after Week 1—which *Dancing with the Stars* contestants are likely to reach the finale so a bettor can decide whether to back them or pass without taking on unnecessary losses[cite: 34, 38]. Every season pairs celebrities with professional dancers and eliminates contestants week by week based on judges' scores and viewer votes until a finalist group remains[cite: 34]. Rather than trying to pick the outright winner or waiting until late in the season, focusing on finale advancement after Week 1 gives a practical decision point when early performance and cast information first come together[cite: 38, 43].
 
-# Collapse rare industries into "Other"
-top_ind = dwts_data["celebrity_industry"].value_counts().loc[lambda s: s >= 10].index
-dwts_data["industry"] = np.where(dwts_data["celebrity_industry"].isin(top_ind), dwts_data["celebrity_industry"], "Other")
+Let $Y_i \in \{0, 1\}$ indicate whether contestant $i$ reaches the finale ($Y_i = 1$) or is eliminated prior to the finale ($Y_i = 0$). Using post-Week 1 predictors $X_i$, our model estimates a predicted probability $\hat{p}_i = \mathbb{P}(Y_i = 1 \mid X_i)$[cite: 38, 43]. A decision-maker uses $\hat{p}_i$ to choose a binary action $\hat{y}_i \in \{0, 1\}$ ($\hat{y}_i = 1$ to **Back**, $\hat{y}_i = 0$ to **Pass**)[cite: 38, 46]. Because historical DWTS outcomes reflect multi-week competition, pro-partner pairings, season dynamics, and unmeasured audience appeal, calibrated probabilities are much more useful than hard $0/1$ guesses alone—especially when betting mistakes have unequal costs[cite: 34, 37, 39, 42, 49].
 
-print(dwts_data.shape, dwts_data["Finalist"].mean())
-```
+### 1.2 Loss Function
+In a betting setting, false positives and false negatives penalize the bettor differently. Backing a contestant who does not make the finale costs $c_{\text{FP}} = \$100$ (a lost stake), whereas passing on a contestant who does make the finale costs $c_{\text{FN}} = \$150$ (a missed gain)[cite: 37, 38, 45, 46]. For a binary decision $\hat{y}_i \in \{0, 1\}$ and true outcome $y_i \in \{0, 1\}$, the realized asymmetric cost for contestant $i$ is:
 
-# Train/test split (80/20)
+$$
+L(\hat{y}_i, y_i) =
+\begin{cases}
+\$100, & \text{if } \hat{y}_i = 1 \text{ and } y_i = 0 \text{ (False Positive)} \\
+\$150, & \text{if } \hat{y}_i = 0 \text{ and } y_i = 1 \text{ (False Negative)} \\
+\$0, & \text{if } \hat{y}_i = y_i
+\end{cases}
+$$
 
-Stratifying on `Finalist` keeps the finalist rate similar in both sets. The seed is fixed so results are reproducible.
+Given a predicted probability $\hat{p}_i$, the expected cost of backing versus passing is:
 
-```{python}
-#| warning: false
-# FameScore stays in dwts_data but is ignored for now (column is empty)
-needed = ["Finalist", "Gender", "age_decade", "week1_avg_judge_score",
-          "dance_experience", "industry"]
-model_dwts_data = dwts_data.dropna(subset=needed)
+$$
+\mathbb{E}[L(\hat{y}_i, Y_i) \mid \hat{p}_i] =
+\begin{cases}
+(1 - \hat{p}_i)(100), & \text{if } \hat{y}_i = 1 \text{ (Back)} \\
+\hat{p}_i(150), & \text{if } \hat{y}_i = 0 \text{ (Pass)}
+\end{cases}
+$$
 
-train, test = train_test_split(model_dwts_data, test_size=0.2, random_state=42,
-                               stratify=model_dwts_data["Finalist"])
-print(len(train), len(test), train["Finalist"].mean(), test["Finalist"].mean())
-```
+Backing has lower expected cost than passing whenever $(1 - \hat{p}_i)(100) \le \hat{p}_i(150)$, which gives the break-even probability threshold:
 
-# Fit the MLE on the training set
+$$
+\hat{p}_i \ge \frac{100}{100 + 150} = 0.40 \quad (40\%)
+$$
 
-```{python}
-#| warning: false
-formula = ("Finalist ~ C(Gender) + age_decade + week1_avg_judge_score "
-           "+ dance_experience + C(industry)")
+We pair this cost-based decision loss with **log loss** to evaluate probability quality across all contestants before applying the $0.40$ cutoff, since proper scoring rules penalize overconfident errors and reward well-calibrated probabilities[cite: 38, 51].
 
-fit = smf.glm(formula, data=train, family=sm.families.Binomial()).fit()
-print(fit.summary())
-```
+### 1.3 Ideal Data
+Ideally, forecasting finale advancement would include rich contestant- and season-level signals covering both dance ability and fan support[cite: 34, 39, 42, 49]:
 
-```{python}
-#| warning: false
-ci = fit.conf_int()
-results = pd.DataFrame({
-    "coef": fit.params,
-    "odds_ratio": np.exp(fit.params),
-    "OR_lower": np.exp(ci[0]),
-    "OR_upper": np.exp(ci[1]),
-    "p_value": fit.pvalues,
-}).round(3)
-results
-```
+* **Fan and popularity signals:** Viewer vote totals or shares by week, along with a pre-season or Week 1 **FameScore** capturing public visibility, social media following, and media buzz[cite: 34, 39, 49].
+* **Dance and scoring signals:** Individual judge scores, dance styles, week-by-week score progression, and prior formal dance experience[cite: 34, 39, 43].
+* **Partner and season context:** Professional partner history, cast strength within each season, and voting or elimination rule differences across seasons[cite: 34, 42, 49].
 
+In our actual DWTS dataset, viewer votes and a populated `FameScore` are unavailable, several industry categories have small counts, and Season 15 is excluded as an all-winner season[cite: 39, 43]. We therefore simulate synthetic data first—including ideal-style latent appeal and partner features (`popularity`, `pro`, and `hotness`) alongside demographic and background variables—to verify that our logistic model can recover known parameters before fitting on real data.
 
-# Evaluate on the test set
+### 1.4 Simulation and Parameter Recovery
+We simulate $n = 500$ synthetic contestants using `sim_data(...)` with random seed `42` from a known logistic data-generating process on the log-odds scale. Each simulated contestant receives binary indicators for `gender`, `athlete`, `actor`, `musician`, and `influencer`, a continuous `age` draw ($\mathcal{N}(40, 12^2)$), and ideal-style features representing `popularity` ($\mathcal{N}(5, 2^2)$), `pro` experience ($\text{Binomial}(10, 0.3)$), and `hotness` ($\mathcal{N}(5.5, 1.5^2)$). The true log-odds combine these predictors with known coefficients ($\beta_0 = -4.0$, $\beta_{\text{gender}} = 0.15$, $\beta_{\text{age}} = 0.025$, $\beta_{\text{athlete}} = 0.25$, $\beta_{\text{actor}} = 0.10$, $\beta_{\text{musician}} = 0.10$, $\beta_{\text{influencer}} = 0.20$, $\beta_{\text{popularity}} = 2.0$, $\beta_{\text{pro}} = 0.15$, and $\beta_{\text{hotness}} = 0.20$), map to true finale probabilities via the logistic function $\pi_i = \frac{e^{\eta_i}}{1 + e^{\eta_i}}$, and generate binary outcomes $\text{finale}_i \sim \text{Bernoulli}(\pi_i)$.
 
-```{python}
-#| warning: false
-def evaluate(data, name):
-    p = fit.predict(data)
-    y = data["Finalist"]
-    # Loss function from the earlier assignment (set c1, c2 to your costs)
-    c1, c2 = 1, 1
-    loss = np.where(p < y, c1 * (y - p), c2 * (p - y)).mean()
-    return pd.Series({
-        "AUC": roc_auc_score(y, p),
-        "log_loss": log_loss(y, p),
-        "accuracy@0.5": ((p >= 0.5).astype(int) == y).mean(),
-        "avg_asymmetric_loss": loss,
-    }, name=name)
-
-pd.concat([evaluate(train, "train"), evaluate(test, "test")], axis=1).round(3)
-```
-
-```{python}
-#| warning: false
-# Baseline: always predict the training finalist rate
-base = train["Finalist"].mean()
-print("Baseline accuracy:", max(test["Finalist"].mean(), 1 - test["Finalist"].mean()))
-print("Baseline log loss:", log_loss(test["Finalist"], np.full(len(test), base)))
-```
-
-# Interpretation
-- Baseline: About 28% of contestants are finalists, so always guessing “not a finalist” is right 72% of the time. Your model beats that by about 10 points of accuracy and clearly beats the baseline on log loss, which scores the predicted probabilities, not just the 0/1 call.
-- AUC of 0.81: If you pick one finalist and one non-finalist at random, the model gives the finalist the higher probability about 81% of the time.
-- Little overfitting: Train and test are close (AUC 0.835 vs 0.809, log loss 0.442 vs 0.468). The test set is only 82 people, so its accuracy has roughly a ±4 point margin of error. Read the comparison to the baseline as “clearly better,” not as an exact number.
-- Asymmetric loss: With c1 = c2 = 1 the average loss is about 0.30, which is just the average gap between your predicted probability and the actual outcome. It becomes more informative once you pick c1 and c2 to reflect which mistake matters more.
-
-# Parameter estimates
-
-Odds ratios are per one-unit change, holding the other variables fixed.
-multiple logistic regression model interpretation:
-- Age (OR 0.48, CI 0.36 to 0.64): Each additional decade of age cuts the odds of reaching the finale by about half. For a contestant at a 28% chance, ten extra years lowers it to roughly 16%. This is the clearest effect in the model.
-- Week 1 average score (OR 2.07, CI 1.53 to 2.80): Each extra point on the week 1 average roughly doubles the odds. For the same 28% contestant, one more point lifts it to about 45%. This is the other clear effect.
-- Gender (OR 1.90, CI 1.02 to 3.52, p = 0.043): This is borderline. The interval barely excludes 1, so I’d call it suggestive. Male is coded as 1 and male contestants had higher odds of reaching the finale than female contestants. 
-- Dance experience (OR 2.63, CI 0.89 to 7.80, p = 0.081): The point estimate is large, but the interval is wide and includes 1. It’s a hint, not a finding.
-- Industry: No category is distinguishable from the reference group (likely Actor, the alphabetical first). Comedian (OR 3.8) and Model (OR 0.19) look large, but their intervals are enormous because those groups have few contestants.
-- Intercept: This is the log-odds for the reference contestant at age 0 and score 0, so it has no meaningful interpretation on its own.
-
-# Caveats
-- We deleted season 15 because it was an all star season made up of previous winners only.
-- FameScore is not in this model because the data has not been collected yet. Add it back once it is filled in.
-- With a few hundred contestants, an 80/20 split leaves a small test set, so test metrics will be noisy. Repeated cross-validation would be steadier.
-- Contestants within a season and with the same ballroom partner are not independent. A season effect is a natural next step for the Bayesian model.
-
-# Simulated Data
 ```{python}
 #| warning: false
 import arviz as az
@@ -169,18 +109,6 @@ def sim_data(n, beta_0, beta_gender, beta_age, beta_athlete, beta_actor, beta_mu
 
 data_arr = sim_data(n = 500, beta_0 = -4.0, beta_gender = 0.15, beta_age = 0.025, beta_athlete = 0.25, beta_actor = 0.1, beta_musician = 0.1, beta_influencer = 0.2, beta_popularity = 2.0, beta_pro = 0.15, beta_hotness = 0.2)
 ```
-
-
-```{python}
-#| warning: false
-# Convert array to a dataframe
-data_df = pl.DataFrame(data_arr, schema = ['finale', 'gender', 'age', 'athlete', 'actor', 'musician', 'influencer', 'popularity', 'pro', 'hotness']).to_pandas()
-
-# Fit a frequentist logistic regression
-fr_fit = smf.glm('finale ~ gender + age + athlete + actor + musician + influencer + popularity + pro + hotness', data = data_df, family = sm.families.Binomial()).fit()
-fr_fit.conf_int()
-```
-
 
 
 ## Section 2: Summarizing the Data
