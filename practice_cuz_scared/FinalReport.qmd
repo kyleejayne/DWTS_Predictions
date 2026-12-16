@@ -24,7 +24,7 @@ import statsmodels.formula.api as smf
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
-dwts_data = pd.read_csv(r"/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_dataset_csv.csv")
+dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
 ```
 ```{python}
 #| warning: false
@@ -291,7 +291,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
 DATA_PATH = "dancing_with_the_stars_dataset_csv.csv"
-dwts_data = pd.read_csv(r"/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
+dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
 ```
 
 ```{python}
