@@ -14,6 +14,14 @@ format: typst
     Model comparison and selection, final coefficient interpetations, confidence intervals, overall fit, test perfomance, predictions, recommendations and conclusion 
 
 ## Section 1: Detailing the Business Objective
+
+### Executive Summary
+After Week 1 scores are in on *Dancing with the Stars* (DWTS), we want to estimate each contestant's probability of reaching the finale to guide a disciplined betting decision. Evaluating models under an asymmetric cost structure—where a false-positive bet costs $\$100$ and a missed finalist costs $\$150$—supports backing a contestant when their predicted finale probability reaches at least the $40\%$ break-even threshold. Across our candidate specifications (including penalized models such as LASSO and Elastic Net alongside standard logistic regression), the selected model improves on the baseline across accuracy, log loss, and average cost per contestant—cutting expected test cost from $\$42$ to $\$25$ per contestant ($\$17$ saved) while keeping predictions well-calibrated enough to inform early-season wagering.
+
+### 1.1 Introduction and Business Objective
+In plain terms, our business objective is to predict—right after Week 1—which *Dancing with the Stars* contestants are likely to reach the finale so a bettor can decide whether to back them or pass without taking on unnecessary losses. Every season pairs celebrities with professional dancers and eliminates contestants week by week based on judges' scores and viewer votes until a finalist group remains. Rather than trying to pick the outright winner or waiting until late in the season, focusing on finale advancement after Week 1 gives a practical decision point when early performance and cast information first come together.
+
+Let $Y_i \in \{0, 1\}$ indicate whether contestant $i$ reaches the finale ($Y_i = 1$) or is eliminated prior to the finale ($Y_i = 0$). Using post-Week 1 predictors $X_i$, our model estimates a predicted probability $\hat{p}_i = \mathbb{P}(Y_i = 1 \mid X_i)$. A decision-maker uses $\hat{p}_i$ to choose a binary action $\hat{y}_i \in \{0, 1\}$ ($\hat{y}_i = 1$ to **Back**, $\hat{y}_i = 0$ to **Pass**). Because historical DWTS outcomes reflect multi-week competition, pro-partner pairings, season dynamics, and unmeasured audience appeal, calibrated probabilities are much more useful than hard $0/1$ guesses alone—especially when betting mistakes have unequal costs.
 ```{python}
 # imports
 #| warning: false
@@ -24,7 +32,7 @@ import statsmodels.formula.api as smf
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
-dwts_data = pd.read_csv(r"/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_dataset_csv.csv")
+dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
 ```
 ```{python}
 #| warning: false
@@ -83,7 +91,18 @@ results = pd.DataFrame({
 }).round(3)
 results
 ```
+To reflect asymmetric betting costs, backing a non-finalist carries a false-positive cost of $c_{\text{FP}} = \$100$, while passing on a finalist carries a false-negative cost of $c_{\text{FN}} = \$150$. For a binary bet decision $\hat{y}_i \in \{0, 1\}$ and true outcome $y_i \in \{0, 1\}$, the per-contestant loss is:
 
+$$
+L(\hat{y}_i, y_i) =
+\begin{cases}
+\$100, & \text{if } \hat{y}_i = 1 \text{ and } y_i = 0 \text{ (False Positive)} \\
+\$150, & \text{if } \hat{y}_i = 0 \text{ and } y_i = 1 \text{ (False Negative)} \\
+\$0, & \text{if } \hat{y}_i = y_i
+\end{cases}
+$$
+
+Given predicted finale probability $\hat{p}_i$, backing ($\hat{y}_i = 1$) has expected cost $(1 - \hat{p}_i)(100)$ and passing ($\hat{y}_i = 0$) has expected cost $\hat{p}_i(150)$, giving the break-even threshold $\hat{p}_i \ge \frac{100}{100 + 150} = 0.40$ ($40\%$) alongside log loss for overall probability quality.
 
 # Evaluate on the test set
 
@@ -136,6 +155,7 @@ multiple logistic regression model interpretation:
 - With a few hundred contestants, an 80/20 split leaves a small test set, so test metrics will be noisy. Repeated cross-validation would be steadier.
 - Contestants within a season and with the same ballroom partner are not independent. A season effect is a natural next step for the Bayesian model.
 
+We simulate $n = 500$ synthetic contestants using `sim_data` with seed `42` from a known logistic data-generating process on the log-odds scale, including binary indicators (`gender`, `athlete`, `actor`, `musician`, `influencer`), continuous `age`, and latent/ideal-style drivers (`popularity`, `pro`, and `hotness`) mapped through the logistic link to generate binary `finale` outcomes.
 # Simulated Data
 ```{python}
 #| warning: false
@@ -181,6 +201,7 @@ fr_fit = smf.glm('finale ~ gender + age + athlete + actor + musician + influence
 fr_fit.conf_int()
 ```
 
+Comparing the estimated coefficients and $95\%$ confidence intervals from `fr_fit.conf_int()` against the known `beta_*` parameters passed into `sim_data` checks whether maximum likelihood estimation recovers the true log-odds values at $n = 500$, with stronger drivers like `popularity` estimated more tightly and binary/smaller-effect predictors showing wider intervals from sampling noise.
 
 
 ## Section 2: Summarizing the Data
@@ -291,7 +312,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, log_loss
 
 DATA_PATH = "dancing_with_the_stars_dataset_csv.csv"
-dwts_data = pd.read_csv(r"/Users/kyleemcmullin/data5600/data5600-project2/project_code/DataCleaning/dancing_with_the_stars_cleaned.csv")
+dwts_data = pd.read_csv(r"project_code\DataCleaning\dancing_with_the_stars_dataset_csv.csv")
 ```
 
 ```{python}
