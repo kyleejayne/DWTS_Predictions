@@ -133,10 +133,10 @@ print("Baseline log loss:", log_loss(test["Finalist"], np.full(len(test), base))
 ```
 
 # Interpretation
-- Baseline: About 28% of contestants are finalists, so always guessing “not a finalist” is right 72% of the time. Your model beats that by about 10 points of accuracy and clearly beats the baseline on log loss, which scores the predicted probabilities, not just the 0/1 call.
+- Baseline: About 28% of contestants are finalists, so always guessing “not a finalist” is right 72% of the time. Our model beats that by about 10 points of accuracy and clearly beats the baseline on log loss, which scores the predicted probabilities, not just the 0/1 call.
 - AUC of 0.81: If you pick one finalist and one non-finalist at random, the model gives the finalist the higher probability about 81% of the time.
 - Little overfitting: Train and test are close (AUC 0.835 vs 0.809, log loss 0.442 vs 0.468). The test set is only 82 people, so its accuracy has roughly a ±4 point margin of error. Read the comparison to the baseline as “clearly better,” not as an exact number.
-- Asymmetric loss: With c1 = c2 = 1 the average loss is about 0.30, which is just the average gap between your predicted probability and the actual outcome. It becomes more informative once you pick c1 and c2 to reflect which mistake matters more.
+- Asymmetric loss: With c1 = c2 = 1 the average loss is about 0.30, which is the average gap between the predicted probability and the actual outcome.
 
 # Parameter estimates
 
