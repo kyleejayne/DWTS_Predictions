@@ -517,6 +517,7 @@ Cook's distance flags 20 of 326 contestants (6.1%) at the 4/n cutoff of 0.0123. 
 The Milestone 14 residual plot is kept, then two checks designed for a binary outcome are added. A residuals-versus-fitted plot for a 0/1 outcome separates into two bands, so it is not a reliable test on its own.
 
 ```{python}
+#| warning: false
 # Extract residuals and fitted values
 dwts_diag = dwts_diag.copy()
 
@@ -846,14 +847,16 @@ warnings.filterwarnings("ignore")   # keeps sklearn/statsmodels warnings out of 
  
 # Design matrices from the Section 3 formula
 # the test matrix reuses the training encoding
-y_design, X_design = patsy.dmatrices(formula, data=train, return_type="dataframe")
+y_design, X_design = patsy.dmatrices(formula, data=train, 
+                                        return_type="dataframe")
 X_tr = X_design.drop(columns="Intercept")
 y_tr = y_design["Finalist"].astype(int)
-X_te = (build_design_matrices([X_design.design_info], test, return_type="dataframe")[0]
-        .drop(columns="Intercept"))
+X_te = (build_design_matrices([X_design.design_info], test, 
+        return_type="dataframe")[0].drop(columns="Intercept"))
 y_te = test["Finalist"].astype(int).to_numpy()
  
-# All contestants (training + test), using the training encoding, used for the final refit in Section 4.3
+# All contestants (training + test), using the training encoding,
+# used for the final refit in Section 4.3
 X_all = pd.concat([X_tr, X_te]).reset_index(drop=True)
 y_all = pd.Series(np.concatenate([y_tr.to_numpy(), y_te]))
 season_all = np.concatenate([train.loc[X_tr.index, "season"].to_numpy(),
@@ -875,8 +878,9 @@ We compared five logistic models that use the same predictors: standard (unpenal
 #| warning: false
 c_values = np.logspace(-3, 2, 12)
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-scores = {"log_loss": "neg_log_loss", "auc": "roc_auc"}   # log loss is used to select tuning parameters
- 
+# log loss is used to select tuning parameters
+scores = {"log_loss": "neg_log_loss", "auc": "roc_auc"}
+
 def tuned(penalty, solver, extra=None):
     """Penalized logistic regression with tuning inside the pipeline."""
     grid = {"model__C": c_values}
@@ -886,7 +890,8 @@ def tuned(penalty, solver, extra=None):
         ("model", LogisticRegression(penalty=penalty, solver=solver,
                                      max_iter=10000, random_state=42)),
     ])
-    return GridSearchCV(pipe, grid, cv=cv, scoring=scores, refit="log_loss", n_jobs=1)
+    return GridSearchCV(pipe, grid, cv=cv, scoring=scores, refit="log_loss", 
+                        n_jobs=1)
  
 models = {
     "Standard logistic": Pipeline([
@@ -894,10 +899,12 @@ models = {
         ("model", LogisticRegression(penalty=None, max_iter=10000))]),
     "Ridge": tuned("l2", "lbfgs"),
     "LASSO": tuned("l1", "saga"),
-    "Elastic net": tuned("elasticnet", "saga", {"model__l1_ratio": [0.25, 0.5, 0.75]}),
+    "Elastic net": tuned("elasticnet", "saga", 
+        {"model__l1_ratio": [0.25, 0.5, 0.75]}),
     "PCR": GridSearchCV(
         Pipeline([("scale", StandardScaler()), ("pca", PCA()),
-                  ("model", LogisticRegression(penalty=None, max_iter=10000))]),
+                  ("model", 
+                  LogisticRegression(penalty=None, max_iter=10000))]),
         {"pca__n_components": list(range(1, X_tr.shape[1]))},
         cv=cv, scoring=scores, refit="log_loss", n_jobs=1),
 }
@@ -905,7 +912,7 @@ models = {
 rows = []
 for name, m in models.items():
     if isinstance(m, GridSearchCV):
-        # Tuned models: score at the best tuning parameters from the grid search
+        # Tuned models: score at best tuning parameters from the grid search
         m.fit(X_tr, y_tr)
         i = m.best_index_
         res = m.cv_results_
@@ -921,7 +928,9 @@ for name, m in models.items():
                      "Fold SD": sc["test_log_loss"].std(),
                      "Mean CV AUC": sc["test_auc"].mean()})
  
-cv_table = pd.DataFrame(rows).sort_values("Mean CV log loss").reset_index(drop=True)
+cv_table = (pd.DataFrame(rows)
+            .sort_values("Mean CV log loss")
+            .reset_index(drop=True))
 cv_table.round(4)
 ```
  
@@ -932,7 +941,8 @@ cv_plot = cv_table.copy()
 cv_plot["lo"] = cv_plot["Mean CV log loss"] - cv_plot["Fold SD"]
 cv_plot["hi"] = cv_plot["Mean CV log loss"] + cv_plot["Fold SD"]
 cv_plot["Model"] = pd.Categorical(cv_plot["Model"],
-                                  categories=list(cv_plot["Model"])[::-1], ordered=True)
+                                  categories=list(cv_plot["Model"])[::-1], 
+                                    ordered=True)
  
 (ggplot(cv_plot, aes("Model", "Mean CV log loss"))
  + geom_errorbar(aes(ymin="lo", ymax="hi"), width=0.2)
@@ -949,7 +959,8 @@ best_cv_name = cv_table.loc[0, "Model"]
 best_cv_ll = float(cv_table.loc[0, "Mean CV log loss"])
 top3_gap = float(cv_table.loc[2, "Mean CV log loss"]) - best_cv_ll
 mean_fold_sd = float(cv_table["Fold SD"].mean())
-std_ll = float(cv_table.set_index("Model").loc["Standard logistic", "Mean CV log loss"])
+std_ll = float(cv_table.set_index("Model").loc["Standard logistic", 
+                                                "Mean CV log loss"])
 ```
  
 `{python} best_cv_name` had the lowest cross-validated log loss (`{python} round(best_cv_ll, 3)`), compared with `{python} round(std_ll, 3)` for standard logistic regression. The three best models are within `{python} round(top3_gap, 3)` of each other, while the log loss of a single model varies by about `{python} round(mean_fold_sd, 3)` from fold to fold, so the differences among the leading penalized models are small relatively. Therefore, we cannot claim that any of the three is truly better than the others. When performance is tied, we follow the convention and simplicity of preferring the simpler model. We select **LASSO**. Its penalty can set coefficients exactly to zero, so it performs variable selection as well as shrinkage, which suits a data set with only about nine finalists per estimated slope and with industry estimates that Section 3 showed to be unstable. Elastic net had the lowest cross-validated log loss by a margin that is far smaller than the fold-to-fold variation, so we had originally chosen it and presented it. However, Section 4.2 shows that the two models perform almost identically on the test set. This final choice was made after the test results were available, although the test set was not used to fit or tune any model, so the test metrics for the final model should be read as just descriptive. The standard logistic value here is lower than the roughly 0.60 in Section 3.7 because that table averaged five random fold assignments, while this comparison uses one common set of folds with scaled inputs. Both fall within the fold-to-fold variation of a single model. PCR is harder to interpret because each component mixes several predictors, so it offers no advantage for a decision that depends on understanding which characteristics matter.
@@ -994,17 +1005,21 @@ pred_te = (p_te >= CUTOFF).astype(int)
 tn, fp, fn, tp = confusion_matrix(y_te, pred_te).ravel()
  
 final_cost = float(test_table.loc[final_name, "Avg cost per contestant ($)"])
-base_cost = float(test_table.loc["Baseline (never bet)", "Avg cost per contestant ($)"])
+base_cost = float(test_table.loc["Baseline (never bet)", 
+                                    "Avg cost per contestant ($)"])
 final_auc = float(test_table.loc[final_name, "Test AUC"])
 final_ll = float(test_table.loc[final_name, "Test log loss"])
 base_ll = float(test_table.loc["Baseline (never bet)", "Test log loss"])
 en_cost = float(test_table.loc["Elastic net", "Avg cost per contestant ($)"])
 en_ll = float(test_table.loc["Elastic net", "Test log loss"])
-final_cost_txt, base_cost_txt, en_cost_txt = (f"{c:.2f}" for c in (final_cost, base_cost, en_cost))
+final_cost_txt, base_cost_txt, en_cost_txt = (
+    f"{c:.2f}" for c in (final_cost, base_cost, en_cost))
 tn, fp, fn, tp = int(tn), int(fp), int(fn), int(tp)
-net_if_followed = C_FN * tp - C_FP * fp          # $100 stakes at the assumed 3:2 payout
+net_if_followed = C_FN * tp - C_FP * fp          
+# $100 stakes at the assumed 3:2 payout
 net_txt = f"{int(net_if_followed):,}"
-print("Selected model tuning:", {k: round(float(v), 3) for k, v in final_search.best_params_.items()})
+print("Selected model tuning:",
+      {k: round(float(v), 3) for k, v in final_search.best_params_.items()})
 ```
  
 On the test set, LASSO had a log loss of `{python} round(final_ll, 3)` (baseline `{python} round(base_ll, 3)`) and an AUC of `{python} round(final_auc, 3)`. This means that when we pick one finalist and one non-finalist at random, the model assigns the finalist the higher probability about `{python} round(100 * final_auc)`% of the time. Its average cost was \$`{python} final_cost_txt` per contestant, compared with \$`{python} base_cost_txt` for never betting. The test set has only 82 contestants, so a difference of one or two contestants moves these numbers noticeably. The cost column in particular can reorder models that are statistically indistinguishable, so differences among the penalized models in that column are not meaningful. For reference, elastic net had an average cost of \$`{python} en_cost_txt` and a log loss of `{python} round(en_ll, 3)` on the same contestants.
@@ -1013,19 +1028,24 @@ On the test set, LASSO had a log loss of `{python} round(final_ll, 3)` (baseline
 #| label: fig-confusion
 #| fig-cap: "Decisions on the 82 test contestants at the 0.40 cutoff, with the loss of each kind of error."
 cm_df = pd.DataFrame({
-    "Actual": ["Reached finale", "Reached finale", "Did not reach finale", "Did not reach finale"],
+    "Actual": ["Reached finale", "Reached finale",
+               "Did not reach finale", "Did not reach finale"],
     "Action": ["Back", "Pass", "Back", "Pass"],
     "n": [tp, fn, fp, tn],
-    "note": ["Correct bet", f"Missed: ${C_FN} each", f"Lost bet: ${C_FP} each", "Correct pass"],
+    "note": ["Correct bet", f"Missed: ${C_FN} each",
+             f"Lost bet: ${C_FP} each", "Correct pass"],
 })
 cm_df["label"] = cm_df["n"].astype(str) + "\n" + cm_df["note"]
-cm_df["Action"] = pd.Categorical(cm_df["Action"], categories=["Pass", "Back"], ordered=True)
+cm_df["Action"] = pd.Categorical(cm_df["Action"], 
+                                    categories=["Pass", "Back"], 
+                                    ordered=True)
  
 (ggplot(cm_df, aes("Action", "Actual", fill="n"))
  + geom_tile(color="white")
  + geom_text(aes(label="label"), size=11)
  + scale_fill_gradient(low="#f0f4fa", high="#6a8fc7", guide=None)
- + labs(title="Decisions at the 0.40 cutoff (test set)", x="Action", y="Actual outcome")
+ + labs(title="Decisions at the 0.40 cutoff (test set)", x="Action", 
+                y="Actual outcome")
  + theme_minimal())
 ```
  
@@ -1045,10 +1065,14 @@ oof_p = cross_val_predict(clone(models[final_name]), X_tr, y_tr, cv=cv,
 cutoffs = np.linspace(0.05, 0.95, 91)
 def avg_loss(p, y, c):
     pred = p >= c
-    return np.mean(np.where(pred & (y == 0), C_FP, 0) + np.where(~pred & (y == 1), C_FN, 0))
+    return np.mean(np.where(pred & (y == 0), 
+            C_FP, 0) + np.where(~pred & (y == 1), 
+            C_FN, 
+            0))
  
 curve = pd.DataFrame({"cutoff": cutoffs,
-                      "avg_loss": [avg_loss(oof_p, y_tr.to_numpy(), c) for c in cutoffs]})
+                      "avg_loss": [avg_loss(oof_p, 
+                      y_tr.to_numpy(), c) for c in cutoffs]})
 empirical_best = float(curve.loc[curve["avg_loss"].idxmin(), "cutoff"])
 loss_at_cutoff = float(avg_loss(oof_p, y_tr.to_numpy(), CUTOFF))
 min_loss = float(curve["avg_loss"].min())
@@ -1079,15 +1103,18 @@ rng = np.random.default_rng(42)
  
 def coefs_original_scale(pipe):
     """Coefficients on the original predictor scale."""
-    return pipe.named_steps["model"].coef_.ravel() / pipe.named_steps["scale"].scale_
+    coef = pipe.named_steps["model"].coef_.ravel()
+    return coef / pipe.named_steps["scale"].scale_
  
-# Final model: refit on all contestants with the tuning parameters already selected
+# Final model: refit on all contestants with the tuning parameters selected
 final_pipe = clone(best_pipe).fit(X_all, y_all)
  
-# Example contestants for Section 4.4: 10th and 90th percentiles of age and Week 1 score,
+# Example contestants: 10th and 90th percentiles of age and Week 1 score,
 # with all other characteristics held at their most common value
 age_lo, age_hi = np.round(np.quantile(full["age_decade"], [0.10, 0.90]), 1)
-wk_lo, wk_hi = np.round(np.quantile(full["week1_avg_judge_score"], [0.10, 0.90]), 0)
+wk_lo, wk_hi = np.round(np.quantile(full["week1_avg_judge_score"], 
+                                        [0.10, 0.90]), 
+                                        0)
 HOLD = {"Gender": full["Gender"].mode()[0],
         "dance_experience": full["dance_experience"].mode()[0],
         "industry": full["industry"].mode()[0]}
@@ -1096,7 +1123,8 @@ profiles = pd.DataFrame([
      "label": f"Age {a * 10:.0f}, Week 1 score {w:.0f}"}
     for a in (age_lo, age_hi) for w in (wk_hi, wk_lo)
 ])
-X_prof = (build_design_matrices([X_design.design_info], profiles, return_type="dataframe")[0]
+X_prof = (build_design_matrices([X_design.design_info], profiles,
+                                return_type="dataframe")[0]
           .drop(columns="Intercept"))
  
 # Resample whole seasons with replacement
@@ -1114,7 +1142,8 @@ for b in range(N_BOOT):
  
 ci_low, ci_high = np.percentile(boot_coef, [2.5, 97.5], axis=0)
 point_coef = coefs_original_scale(final_pipe)
-sd_coef = final_pipe.named_steps["model"].coef_.ravel()   # per 1 SD of each predictor
+sd_coef = final_pipe.named_steps["model"].coef_.ravel()   
+# per 1 SD of each predictor
 ```
  
 ```{python}
@@ -1125,13 +1154,17 @@ core_labels = {"week1_avg_judge_score": "Week 1 Judge Score",
                "C(Gender)[T.1]": "Gender (Male)",
                "dance_experience": "Dance Experience",
                "age_decade": "Age (per decade)"}
-core_order = ["Week 1 Judge Score", "Gender (Male)", "Dance Experience", "Age (per decade)"]
+core_order = ["Week 1 Judge Score", 
+                "Gender (Male)", 
+                "Dance Experience", 
+                "Age (per decade)"]
  
 def nice(term):
     if term in core_labels:
         return core_labels[term]
     if term.startswith("C(industry)[T."):
-        return f"Industry: {term[len('C(industry)[T.'):-1]} (vs. {ref_industry})"
+        name = term[len("C(industry)[T."):-1]
+        return f"Industry: {name} (vs. {ref_industry})"
     return term
  
 or_df = pd.DataFrame({
@@ -1143,7 +1176,7 @@ or_df = pd.DataFrame({
     "OR_per_1SD": np.exp(sd_coef),
 })
  
-# Standard logistic regression with season-clustered standard errors (Section 3), for comparison
+# Standard logistic regression with season-clustered standard errors
 ci_plain = fit_final.conf_int()
 plain_df = pd.DataFrame({
     "term": fit_final.params.index,
@@ -1153,7 +1186,8 @@ plain_df = pd.DataFrame({
 })
 or_df = or_df.merge(plain_df, on="term", how="left")
  
-# LASSO fit on the training data only (the evaluation fit), to show how much the refit changes the estimates
+# LASSO fit on the training data only (the evaluation fit),
+# to show how much the refit changes the estimates
 or_df["OR_train_fit"] = np.exp(coefs_original_scale(best_pipe))
  
  
@@ -1167,15 +1201,18 @@ or_df[["label", "OR", "lower", "upper", "OR_train_fit", "OR_plain"]].round(3)
 ```{python}
 #| label: fig-or-core
 #| fig-cap: "LASSO odds ratios for the four key factors, with 95% season-clustered bootstrap intervals. The dashed line marks no effect."
-def or_plot(df, order, log_x=False, title="Impact of Key Factors on Odds of Reaching DWTS Finals"):
+def or_plot(df, order, log_x=False,
+            title="Impact of Key Factors on Odds of Reaching DWTS Finals"):
     d = df[df["label"].isin(order)].copy()
-    d["label"] = pd.Categorical(d["label"], categories=order[::-1], ordered=True)
+    d["label"] = pd.Categorical(d["label"], 
+                                categories=order[::-1], 
+                                ordered=True)
     p = (ggplot(d, aes(x="OR", y="label"))
          + geom_vline(xintercept=1, color="red", linetype="dashed")
          + geom_errorbarh(aes(xmin="lower", xmax="upper"), height=0.15)
          + geom_point(size=3)
          + labs(title=title,
-                subtitle="LASSO. Odds ratios > 1 indicate increased odds of being a finalist",
+                 subtitle="LASSO. Odds ratios > 1 mean higher odds of finalist",
                 x="Odds ratio (95% bootstrap interval)", y="")
          + theme_minimal()
          + theme(figure_size=(7, 4.5)))
@@ -1191,11 +1228,14 @@ all_order = core_order + [l for l in or_df["label"] if l not in core_order]
 long_df = pd.concat([
     or_df[["label", "OR", "lower", "upper"]].assign(Method="LASSO (bootstrap)"),
     or_df[["label", "OR_plain", "lower_plain", "upper_plain"]]
-        .rename(columns={"OR_plain": "OR", "lower_plain": "lower", "upper_plain": "upper"})
+        .rename(columns={"OR_plain": "OR", 
+                            "lower_plain": "lower", 
+                            "upper_plain": "upper"})
         .assign(Method="Standard logistic (cluster-robust)"),
 ])
 
-# One row per term; each method is nudged up or down by hand so the two never overlap
+# One row per term; each method is nudged up or down by hand 
+# so the two never overlap
 row_pos = {lab: i for i, lab in enumerate(all_order[::-1])}
 long_df["y"] = long_df["label"].map(row_pos) + np.where(
     long_df["Method"] == "LASSO (bootstrap)", 0.15, -0.15)
@@ -1257,7 +1297,8 @@ male_ci, dance_ci = ci_txt("Gender (Male)"), ci_txt("Dance Experience")
 wk_or, age_or = or_txt("Week 1 Judge Score"), or_txt("Age (per decade)")
 male_or, dance_or = or_txt("Gender (Male)"), or_txt("Dance Experience")
 
-sd_table = core_df.sort_values("strength", ascending=False)[["label", "OR_per_1SD"]].round(2)
+sd_table = core_df.sort_values("strength", ascending=False)
+sd_table = sd_table[["label", "OR_per_1SD"]].round(2)
 sd_table
 ```
  
@@ -1284,7 +1325,9 @@ pred_df = profiles[["label"]].copy()
 pred_df["prob"] = final_pipe.predict_proba(X_prof)[:, 1]
 pred_df["lower"] = np.percentile(boot_prob, 2.5, axis=0)
 pred_df["upper"] = np.percentile(boot_prob, 97.5, axis=0)
-pred_df["Decision at 0.40"] = np.where(pred_df["prob"] >= CUTOFF, "Back", "Pass")
+pred_df["Decision at 0.40"] = np.where(pred_df["prob"] >= CUTOFF, 
+                                                            "Back", 
+                                                            "Pass")
 pred_df.round(3)
 ```
 
@@ -1293,7 +1336,8 @@ pred_df.round(3)
 #| warning: false
 #| fig-cap: "Predicted probability of reaching the finale for four example contestants, with 95% season-clustered bootstrap intervals. The dashed line is the 0.40 betting cutoff."
 pred_df["label"] = pd.Categorical(pred_df["label"],
-                                  categories=list(pred_df["label"])[::-1], ordered=True)
+                                  categories=list(pred_df["label"])[::-1], 
+                                                    ordered=True)
 (ggplot(pred_df, aes("prob", "label"))
  + geom_vline(xintercept=CUTOFF, color="red", linetype="dashed")
  + geom_errorbarh(aes(xmin="lower", xmax="upper"), height=0.2)
@@ -1309,9 +1353,11 @@ pred_df["label"] = pd.Categorical(pred_df["label"],
 pp = pred_df.set_index(pred_df["label"].astype(str))
 best_lbl = pp["prob"].idxmax()
 worst_lbl = pp["prob"].idxmin()
-best_prob, worst_prob = float(pp.loc[best_lbl, "prob"]), float(pp.loc[worst_lbl, "prob"])
+best_prob = float(pp.loc[best_lbl, "prob"])
+worst_prob = float(pp.loc[worst_lbl, "prob"])
 hold_txt = (f"{'male' if HOLD['Gender'] == 1 else 'female'}, "
-            f"{'with' if HOLD['dance_experience'] == 1 else 'without'} prior dance experience, "
+            f"{'with' if HOLD['dance_experience'] == 1 else 'without'} "
+            f"prior dance experience, "
             f"{HOLD['industry']}")
 ```
  
