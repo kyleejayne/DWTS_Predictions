@@ -1,42 +1,31 @@
-# Project Template
+# Predicting Dancing with the Stars Finalists
 
+Which *Dancing with the Stars* (DWTS) contestants will reach the finale, judging only by what is known after Week 1? This project estimates each contestant's probability with logistic regression, then turns it into a back-or-pass betting decision.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-mollit anim id est laborum.
+**Authors:** Erika James, Mia Cardon, Kylee McMullin, Molly Staheli
 
-## Project Organization
+## Key results
 
-- `/code` Scripts with prefixes (e.g., `01_import-data.py`,
-  `02_clean-data.py`) and functions in `/code/src`.
-- `/data` Simulated and real data, the latter not pushed.
-- `/figures` PNG images and plots.
-- `/output` Output from model runs, not pushed.
-- `/presentations` Presentation slides.
-- `/private` A catch-all folder for miscellaneous files, not pushed.
-- `/writing` Paper, report, and case studies.
-- `/.quarto` Hidden Quarto project library, not pushed.
-- `/.venv` Hidden Python project library, not pushed.
-- `.gitignore` Hidden Git instructions file.
-- `.python-version` Hidden Python version file.
-- `LICENSE` MIT License for “as is” permission.
-- `README.md` GitHub-flavored markdown README rendered from
-  `README.qmd`.
-- `README.qmd` Quarto markdown README to edit and render into
-  `README.md`.
-- `_quarto.yml` Quarto project configuration file.
-- `pyproject.toml` Python project environment configuration file.
-- `uv.lock` Python project environment lockfile.
+The final model is a LASSO logistic regression. On 82 held-out contestants:
 
-## Project Environment
+| Metric | LASSO | Baseline (never bet) |
+|---|---|---|
+| Log loss | 0.452 | 0.593 |
+| AUC | 0.828 | 0.500 |
+| Accuracy at 0.40 cutoff | 79.3% | 72.0% |
+| Average cost per contestant | $25.00 | $42.07 |
 
-After cloning this repository, go to the project’s terminal in Positron
-and run `uv run` to create the `/.venv` project library and install the
-specified Python and library versions.
+- **Week 1 score and age are the clearest signals.** Each extra judge point multiplies the odds of reaching the finale by about 1.90 (95% interval 1.49 to 2.60). Each extra decade of age multiplies them by about 0.58 (0.47 to 0.69).
+- **Gender and prior dance experience are only suggestive.** Their intervals include 1.
+- **Industry should not drive decisions.** Several groups are too small to estimate reliably.
 
-For more details on using Positron, Python, Quarto, and GitHub see the
-[data stack](https://github.com/marcdotson/data-stack) repository.
+## Decision rule
+
+A bad bet is assumed to cost $100 and a missed finalist $150, so the break-even probability is 100 / (100 + 150) = 0.40. **Back a contestant only when the predicted probability is at least 0.40.** For a different stake or payout, recompute the cutoff as `C_FP / (C_FP + C_FN)`.
+
+## Data
+
+- **Source:** a Kaggle dataset covering seasons 1–32, extended by the team with 27 contestants from seasons 33 and 34
+- **Excluded:** season 15 (All-Stars, returning celebrities) and season 35 (still airing during the project)
+- **Sample:** 408 contestants, of whom 115 (28%) were finalists
+- **Outcome:** `Finalist`, meaning the contestant competed in the season's
