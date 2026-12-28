@@ -26,14 +26,14 @@ from sklearn.metrics import roc_auc_score, log_loss
 from pathlib import Path
 
 def find_data(name="dancing_with_the_stars_dataset_csv.csv"):
-    """Look for project_code/DataCleaning/<name> in the working folder and its parents."""
+    """Look for project_data/DataCleaning/<name> in the working folder and its parents."""
     here = Path.cwd()
     for base in [here, *here.parents]:
-        candidate = base / "project_code" / "DataCleaning" / name
+        candidate = base / "project_data" / "DataCleaning" / name
         if candidate.exists():
             return candidate
     raise FileNotFoundError(
-        f"Could not find project_code/DataCleaning/{name} above {here}")
+        f"Could not find project_data/DataCleaning/{name} above {here}")
 
 DATA_FILE = find_data()
 dwts_data = pd.read_csv(DATA_FILE)
@@ -318,14 +318,14 @@ from sklearn.metrics import roc_auc_score, log_loss
 from pathlib import Path
 
 def find_data(name="dancing_with_the_stars_dataset_csv.csv"):
-    """Look for project_code/DataCleaning/<name> in the working folder and its parents."""
+    """Look for project_data/DataCleaning/<name> in the working folder and its parents."""
     here = Path.cwd()
     for base in [here, *here.parents]:
-        candidate = base / "project_code" / "DataCleaning" / name
+        candidate = base / "project_data" / "DataCleaning" / name
         if candidate.exists():
             return candidate
     raise FileNotFoundError(
-        f"Could not find project_code/DataCleaning/{name} above {here}")
+        f"Could not find project_data/DataCleaning/{name} above {here}")
 
 DATA_FILE = find_data()
 dwts_data = pd.read_csv(DATA_FILE)
